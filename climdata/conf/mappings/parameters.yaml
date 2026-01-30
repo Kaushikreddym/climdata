@@ -361,3 +361,50 @@ cmip_w5e5:
       long_name: Sea Level Pressure
       units: Pa
   Description: "CMIP6 climate projections in W5E5 format from ISIMIP3b. Provides daily climate data at 0.5° resolution for various CMIP6 models and scenarios (historical, ssp126, ssp245, ssp370, ssp585). Data is bias-adjusted to W5E5 observations and used for climate impact assessments in the Inter-Sectoral Impact Model Intercomparison Project (ISIMIP3b)."
+nexgddp:
+  type: gridded
+  subsetting: None
+  params:
+    base_url: https://ds.nccs.nasa.gov/thredds/ncss/grid/AMES/NEX/GDDP-CMIP6
+    resolution: 0.25deg
+  experiment_id: historical
+  source_id: GFDL-ESM4
+  member_id: r1i1p1f1
+  variables:
+    tas:
+      name: tas
+      long_name: Near-Surface Air Temperature
+      units: K
+    tasmax:
+      name: tasmax
+      long_name: Daily Maximum Near-Surface Air Temperature
+      units: K
+    tasmin:
+      name: tasmin
+      long_name: Daily Minimum Near-Surface Air Temperature
+      units: K
+    pr:
+      name: pr
+      long_name: Precipitation
+      units: kg m-2 s-1
+    hurs:
+      name: hurs
+      long_name: Near-Surface Relative Humidity
+      units: "%"
+    huss:
+      name: huss
+      long_name: Near-Surface Specific Humidity
+      units: "1"
+    sfcWind:
+      name: sfcWind
+      long_name: Near-Surface Wind Speed
+      units: m s-1
+    rsds:
+      name: rsds
+      long_name: Surface Downwelling Shortwave Radiation
+      units: W m-2
+    rlds:
+      name: rlds
+      long_name: Surface Downwelling Longwave Radiation
+      units: W m-2
+  Description: "NASA Earth Exchange Global Daily Downscaled Projections (NEX-GDDP-CMIP6). Provides statistically downscaled CMIP6 climate projections at 0.25° resolution (~25km) globally. Available for multiple CMIP6 models and scenarios (historical: 1950-2014, ssp126, ssp245, ssp370, ssp585: 2015-2100) with daily temporal resolution."
