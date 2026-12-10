@@ -114,6 +114,8 @@ nav:
             - Multi-Dataset Comparison: examples/datasets/multi_dataset_comparison.ipynb
             - CMIP vs Observations: examples/advanced/cmip_obs_comparison.ipynb
             - Bias Correction & Downscaling: examples/sdba/sdba.ipynb
+        - Climate Assistant (LLM):
+            - Testing the Assistant: examples/llm/climate_assistant_test.ipynb
     - Reference:
         - API: api.md
         - Concepts: common.md

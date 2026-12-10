@@ -27,6 +27,17 @@ def main() -> int:
     from utils.certs import configure_ca_bundle
     configure_ca_bundle()
 
+    # Local, git-ignored secrets (SAIA_API_KEY for the Assistant tab).
+    from utils.secrets import load_local_env
+    load_local_env()
+
+    # Headless check of the packaged backend: climdata_gui --self-test REPORT
+    if "--self-test" in sys.argv:
+        i = sys.argv.index("--self-test")
+        report = sys.argv[i + 1] if len(sys.argv) > i + 1 else "climdata_selftest.txt"
+        from utils.selftest import run as run_self_test
+        return run_self_test(os.path.abspath(report))
+
     from app import create_app
     from gui.main_window import MainWindow
 
@@ -37,4 +48,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # A frozen Windows build starts worker processes (BCSD's process pool,
+    # Dask's LocalCluster) by re-running this exe: without this each worker
+    # would open another dashboard instead of running its task.
+    import multiprocessing
+    multiprocessing.freeze_support()
     sys.exit(main())

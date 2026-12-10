@@ -143,7 +143,8 @@ def spatial_coverage(ds: xr.Dataset) -> Optional[Dict[str, float]]:
     """Lat/lon bounding box of ``ds``, from 1-D or 2-D coordinates.
 
     Returns ``None`` when the dataset carries no geographic coordinates (a
-    projected grid without auxiliary ``lat``/``lon``).
+    projected grid without auxiliary ``lat``/``lon``), or when they are empty
+    or all-NaN (a selection that matched no grid cells).
     """
     lat = _coord(ds, ("lat", "latitude"))
     lon = _coord(ds, ("lon", "longitude"))
@@ -151,6 +152,8 @@ def spatial_coverage(ds: xr.Dataset) -> Optional[Dict[str, float]]:
         return None
     lat_v = np.asarray(lat.values, dtype=float)
     lon_v = np.asarray(lon.values, dtype=float)
+    if not (np.isfinite(lat_v).any() and np.isfinite(lon_v).any()):
+        return None
     return {
         "lat_min": round(float(np.nanmin(lat_v)), 6),
         "lat_max": round(float(np.nanmax(lat_v)), 6),

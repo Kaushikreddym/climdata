@@ -583,11 +583,8 @@ class AGRI_ISIMIP:
             return extracted
         
         elif self._extract_mode == "box":
-            box = self._extract_params
-            extracted = self.ds.sel(
-                lon=slice(box['lon_min'], box['lon_max']),
-                lat=slice(box['lat_min'], box['lat_max'])
-            )
+            from climdata.utils.geo import select_box_dict
+            extracted = select_box_dict(self.ds, self._extract_params)
             print(f"✅ Extracted box data")
             return extracted
         

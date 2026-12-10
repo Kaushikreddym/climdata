@@ -527,19 +527,17 @@ class CMIPW5E5:
             lon, lat, buffer_deg = self._extract_params
             
             if buffer_deg > 0:
-                self.ds = self.ds.sel(
-                    lon=slice(lon - buffer_deg, lon + buffer_deg),
-                    lat=slice(lat - buffer_deg, lat + buffer_deg)
-                ).mean(["lat", "lon"])
+                from climdata.utils.geo import select_window
+                self.ds = select_window(self.ds, lon, lat, buffer_deg).mean(["lat", "lon"])
             else:
-                self.ds = self.ds.sel(lon=lon, lat=lat, method="nearest")
-        
+                self.ds = self.ds.sel(lon=lon % 360 if float(self.ds.lon.max()) > 180 else lon,
+                                      lat=lat, method="nearest")
+
         elif self._extract_mode == "box":
-            box = self._extract_params
-            self.ds = self.ds.sel(
-                lon=slice(box["lon_min"], box["lon_max"]),
-                lat=slice(box["lat_min"], box["lat_max"])
-            )
+            # ISIMIP stores latitude north-to-south and this class puts
+            # longitude on 0..360: a plain slice box is empty.
+            from climdata.utils.geo import select_box_dict
+            self.ds = select_box_dict(self.ds, self._extract_params)
         
         elif self._extract_mode == "shapefile":
             import rioxarray  # noqa: F401 — registers the .rio accessor

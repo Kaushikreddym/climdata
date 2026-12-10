@@ -19,7 +19,10 @@ from backend.runner import (
     is_cmip_dataset,
     render_variable,
 )
+from backend.assistant import assistant_info
 from backend.worker import (
+    AssistantInfoWorker,
+    AssistantWorker,
     BasdWorker,
     CmipOptionsWorker,
     ComparisonWorker,
@@ -62,6 +65,12 @@ class MainWindow(QMainWindow):
         self._cmp_thread: Optional[QThread] = None
         self._cmp_worker: Optional[ComparisonWorker] = None
 
+        # Climate-Assistant (LLM) job
+        self._ai_thread: Optional[QThread] = None
+        self._ai_worker: Optional[AssistantWorker] = None
+        self._ai_info_thread: Optional[QThread] = None
+        self._ai_info_worker: Optional[AssistantInfoWorker] = None
+
         self._map = MapWidget()
         self.setCentralWidget(self._map)
         self.setStatusBar(QStatusBar(self))
@@ -81,6 +90,7 @@ class MainWindow(QMainWindow):
         self._map.model_changed.connect(self._on_model_changed)
         self._map.basd_run_requested.connect(self._on_basd_run)
         self._map.comparison_run_requested.connect(self._on_comparison_run)
+        self._map.assistant_run_requested.connect(self._on_assistant_run)
         self._map.restart_requested.connect(self._on_restart_requested)
         self._map.run_clicked.connect(self._on_run_clicked)
         self._map.plot_clicked.connect(self._on_plot_clicked)
@@ -107,6 +117,8 @@ class MainWindow(QMainWindow):
             cmip_datasets=list(CMIP_DATASETS),
         )
         self._map.send_plot_enabled(False)
+        self._map.set_assistant_info(assistant_info())   # static, instant
+        self._load_assistant_models()                     # live list, async
         self.log("climdata dashboard ready.")
         self.log(f"TLS {ca_bundle_status()}")
 
@@ -297,6 +309,9 @@ class MainWindow(QMainWindow):
         self.log("✓ Pipeline completed.")
         if result is not None and hasattr(result, "filename") and result.filename:
             self.log(f"Output: {result.filename}")
+        crate_dir = getattr(result, "crate_dir", None)
+        if crate_dir:
+            self.log(f"Provenance (meta.json + RO-Crate): {crate_dir}")
         self._last_result = result
         self._map.send_plot_enabled(result is not None)
 
@@ -534,6 +549,114 @@ class MainWindow(QMainWindow):
             self._cmp_thread = None
         self._map.send_comparison_run_state(False)
 
+    # ── Assistant (LLM) tab ───────────────────────────────────────────
+    def _load_assistant_models(self) -> None:
+        """Ask the LLM endpoint which models this key may use (background)."""
+        if self._ai_info_thread is not None:
+            return
+        self._ai_info_thread = QThread(self)
+        self._ai_info_worker = AssistantInfoWorker()
+        self._ai_info_worker.moveToThread(self._ai_info_thread)
+        self._ai_info_thread.started.connect(self._ai_info_worker.run)
+        self._ai_info_worker.finished.connect(self._on_assistant_models)
+        self._ai_info_worker.finished.connect(self._ai_info_thread.quit)
+        self._ai_info_thread.finished.connect(self._cleanup_ai_info_worker)
+        self._ai_info_thread.start()
+
+    def _on_assistant_models(self, info: dict) -> None:
+        self._map.set_assistant_info(info)
+        if info.get("live"):
+            self.log(f"Assistant: {len(info['models'])} LLM models available; "
+                     f"default {info['default_model']}.")
+        elif info.get("note"):
+            self.log(f"Assistant: {info['note']}")
+
+    def _cleanup_ai_info_worker(self) -> None:
+        if self._ai_info_worker is not None:
+            self._ai_info_worker.deleteLater()
+            self._ai_info_worker = None
+        if self._ai_info_thread is not None:
+            self._ai_info_thread.deleteLater()
+            self._ai_info_thread = None
+
+    def _on_assistant_run(self, payload_json: str) -> None:
+        if self._ai_thread is not None:
+            self.log("Assistant is already working on a question.")
+            return
+        try:
+            form = json.loads(payload_json)
+        except ValueError as exc:
+            self.log(f"✗ Could not read the assistant form: {exc}")
+            return
+
+        question = (form.get("question") or "").strip()
+        if not question:
+            self.log("Assistant: type a question first.")
+            return
+
+        use_aoi = bool(form.get("use_aoi", True))
+        aoi = {"lat": None, "lon": None, "box": None}
+        if use_aoi:
+            if self._state.box is not None:
+                aoi = {"lat": None, "lon": None, "box": self._state.box}
+            elif self._state.lat is not None and self._state.lon is not None:
+                aoi = {"lat": self._state.lat, "lon": self._state.lon, "box": None}
+            else:
+                # Not fatal: the question may carry its own coordinates, and
+                # the planner asks for clarification when it does not.
+                self.log("Assistant: no AOI on the map — relying on coordinates "
+                         "in the question.")
+
+        params = dict(
+            question=question,
+            use_aoi=use_aoi,
+            api_key=form.get("api_key") or None,
+            model=form.get("model") or None,
+            synthetic=bool(form.get("synthetic", False)),
+            data_dir=self._state.data_dir,
+            **aoi,
+        )
+
+        self._ai_thread = QThread(self)
+        self._ai_worker = AssistantWorker(params)
+        self._ai_worker.moveToThread(self._ai_thread)
+
+        self._ai_thread.started.connect(self._ai_worker.run)
+        self._ai_worker.log.connect(self.log)
+        self._ai_worker.finished.connect(self._on_assistant_finished)
+        self._ai_worker.error.connect(self._on_assistant_error)
+        self._ai_worker.finished.connect(self._ai_thread.quit)
+        self._ai_worker.error.connect(self._ai_thread.quit)
+        self._ai_thread.finished.connect(self._cleanup_ai_worker)
+
+        self._map.send_assistant_run_state(True)
+        self.log("▶ Asking the climate assistant…")
+        self._ai_thread.start()
+
+    def _on_assistant_finished(self, result: dict) -> None:
+        self.log(f"✓ Assistant finished (status: {result.get('status')}).")
+        self._map.set_assistant_result(result)
+
+    def _on_assistant_error(self, tb: str) -> None:
+        self.log("✗ Assistant failed:")
+        self.log(tb)
+        # Surface the last line (usually the actionable message, e.g. a
+        # missing API key) in the panel itself, not only in the log.
+        last = [ln for ln in tb.strip().splitlines() if ln.strip()]
+        self._map.set_assistant_result({
+            "status": "failed",
+            "error": last[-1] if last else "Unknown error",
+        })
+
+    def _cleanup_ai_worker(self) -> None:
+        if self._ai_worker is not None:
+            self._ai_worker.deleteLater()
+            self._ai_worker = None
+        if self._ai_thread is not None:
+            self._ai_thread.deleteLater()
+            self._ai_thread = None
+        self._map.send_assistant_run_state(False)
+
     # ── Shared helpers ────────────────────────────────────────────────
     def _aoi_or_warning(self, what: str) -> Optional[dict]:
         """Return the current AOI as kwargs, or None (with a log line) if unset."""
@@ -558,6 +681,8 @@ class MainWindow(QMainWindow):
             running.append("BASD run")
         if self._cmp_thread is not None:
             running.append("comparison")
+        if self._ai_thread is not None:
+            running.append("assistant question")
         if self._opt_thread is not None:
             running.append("CMIP6 catalogue lookup")
         return running
@@ -616,7 +741,8 @@ class MainWindow(QMainWindow):
     def closeEvent(self, event) -> None:
         """Let in-flight background jobs unwind before the window dies."""
         self._opt_queue.clear()
-        for thread in (self._opt_thread, self._basd_thread, self._cmp_thread):
+        for thread in (self._opt_thread, self._basd_thread, self._cmp_thread,
+                       self._ai_thread, self._ai_info_thread):
             if thread is not None:
                 thread.quit()
                 thread.wait(3000)

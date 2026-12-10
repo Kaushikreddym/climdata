@@ -7,6 +7,7 @@ from typing import Dict, List, Optional, Sequence
 
 from PySide6.QtCore import QObject, Signal, Slot
 
+from .assistant import assistant_info, run_assistant
 from .basd import run_basd
 from .comparison import run_comparison
 from .runner import get_cmip_experiments, get_cmip_models, run_pipeline
@@ -102,6 +103,48 @@ class ComparisonWorker(QObject):
             self.error.emit(traceback.format_exc())
             return
         self.finished.emit(result)
+
+
+class AssistantWorker(QObject):
+    """Run a Climate-Assistant (LLM) question off the GUI thread.
+
+    Signals:
+        finished(object): emitted with the JSON-safe result dict.
+        error(str): emitted with a traceback string on failure.
+        log(str): emitted for human-readable progress messages.
+    """
+
+    finished = Signal(object)
+    error = Signal(str)
+    log = Signal(str)
+
+    def __init__(self, params: Dict, parent: Optional[QObject] = None) -> None:
+        super().__init__(parent)
+        self._params = dict(params)
+
+    @Slot()
+    def run(self) -> None:
+        try:
+            result = run_assistant(log=self.log.emit, **self._params)
+        except Exception:
+            self.error.emit(traceback.format_exc())
+            return
+        self.finished.emit(result)
+
+
+class AssistantInfoWorker(QObject):
+    """Fetch the LLM models this API key may use, off the GUI thread.
+
+    Signals:
+        finished(object): emitted with the ``assistant_info`` dict (never
+            fails — a network error yields the static fallback list).
+    """
+
+    finished = Signal(object)
+
+    @Slot()
+    def run(self) -> None:
+        self.finished.emit(assistant_info(fetch=True))
 
 
 class CmipOptionsWorker(QObject):

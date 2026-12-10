@@ -12,36 +12,85 @@
 # target_arch, and adds Windows-only DLL/plugin handling.
 
 import os
+import sys
 
-from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules
+# ── Bundle THIS checkout of climdata, not whatever the env has installed ──
+# The build env may carry an (editable) install of an older climdata checkout;
+# PyInstaller would then freeze that copy, silently dropping newer modules
+# such as climdata.LLM and the provenance/RO-Crate writer. Putting the repo
+# root first on sys.path makes both the collect_* helpers below (which import
+# in this interpreter) and Analysis (via pathex) resolve the local package.
+_REPO_ROOT = os.path.abspath(SPECPATH)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+for _mod in [m for m in sys.modules if m == 'climdata' or m.startswith('climdata.')]:
+    del sys.modules[_mod]
+
+from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules, copy_metadata
 
 block_cipher = None
 
+# ── Skip test/testing submodules when walking a package's tree ────────────
+# The scientific stack ships its test suites inside the installed package
+# (xarray.tests, pandas.tests, scipy...tests, pint.testsuite, ...). None of
+# that code ever runs in the frozen app, but collect_all()/collect_submodules()
+# walk it unconditionally and hand PyInstaller thousands of extra modules to
+# statically analyze — a large chunk of both build time and bundle size.
+def _skip_tests(name: str) -> bool:
+    parts = name.lower().split('.')
+    return not any(
+        p in ('tests', 'testing', 'testsuite', 'conftest') or p.startswith('test_')
+        for p in parts
+    )
+
 # ── Collect packages that ship non-Python data files ──────────────────────
 # collect_all() returns (datas, binaries, hiddenimports) for each package.
-hydra_datas,     hydra_bins,     hydra_hidden     = collect_all('hydra')
-omegaconf_datas, omegaconf_bins, omegaconf_hidden = collect_all('omegaconf')
-mpl_datas,       mpl_bins,       mpl_hidden       = collect_all('matplotlib')
-cartopy_datas,   cartopy_bins,   cartopy_hidden    = collect_all('cartopy')
-pyproj_datas,    pyproj_bins,    pyproj_hidden     = collect_all('pyproj')
-xclim_datas,     xclim_bins,     xclim_hidden      = collect_all('xclim')
-climdata_datas,  climdata_bins,  climdata_hidden   = collect_all('climdata')
+hydra_datas,     hydra_bins,     hydra_hidden     = collect_all('hydra', filter_submodules=_skip_tests)
+omegaconf_datas, omegaconf_bins, omegaconf_hidden = collect_all('omegaconf', filter_submodules=_skip_tests)
+mpl_datas,       mpl_bins,       mpl_hidden       = collect_all('matplotlib', filter_submodules=_skip_tests)
+cartopy_datas,   cartopy_bins,   cartopy_hidden    = collect_all('cartopy', filter_submodules=_skip_tests)
+pyproj_datas,    pyproj_bins,    pyproj_hidden     = collect_all('pyproj', filter_submodules=_skip_tests)
+xclim_datas,     xclim_bins,     xclim_hidden      = collect_all('xclim', filter_submodules=_skip_tests)
+climdata_datas,  climdata_bins,  climdata_hidden   = collect_all('climdata', filter_submodules=_skip_tests)
 
 # ── Dataset-specific packages (namespace / plugin / data-file heavy) ───────
 # google-api-python-client + google-auth are namespace packages; PyInstaller's
 # static tracer cannot follow them without explicit collect_all.
-google_datas,       google_bins,       google_hidden       = collect_all('googleapiclient')
+google_datas,       google_bins,       google_hidden       = collect_all('googleapiclient', filter_submodules=_skip_tests)
 # google.auth / google.oauth2 live in the same namespace; collect via submodules
-googleauth_datas,   googleauth_bins,   googleauth_hidden   = [], [], collect_submodules('google.auth')
-googleoauth_datas,  googleoauth_bins,  googleoauth_hidden  = [], [], collect_submodules('google.oauth2')
+googleauth_datas,   googleauth_bins,   googleauth_hidden   = [], [], collect_submodules('google.auth', filter=_skip_tests)
+googleoauth_datas,  googleoauth_bins,  googleoauth_hidden  = [], [], collect_submodules('google.oauth2', filter=_skip_tests)
 
-intake_datas,       intake_bins,       intake_hidden       = collect_all('intake')
-intakeesm_datas,    intakeesm_bins,    intakeesm_hidden    = collect_all('intake_esm')
-wetterdienst_datas, wetterdienst_bins, wetterdienst_hidden = collect_all('wetterdienst')
-cdsapi_datas,       cdsapi_bins,       cdsapi_hidden       = collect_all('cdsapi')
-rasterio_datas,     rasterio_bins,     rasterio_hidden     = collect_all('rasterio')
-cfxarray_datas,     cfxarray_bins,     cfxarray_hidden     = collect_all('cf_xarray')
-yamale_datas,       yamale_bins,       yamale_hidden       = collect_all('yamale')
+intake_datas,       intake_bins,       intake_hidden       = collect_all('intake', filter_submodules=_skip_tests)
+intakeesm_datas,    intakeesm_bins,    intakeesm_hidden    = collect_all('intake_esm', filter_submodules=_skip_tests)
+wetterdienst_datas, wetterdienst_bins, wetterdienst_hidden = collect_all('wetterdienst', filter_submodules=_skip_tests)
+cdsapi_datas,       cdsapi_bins,       cdsapi_hidden       = collect_all('cdsapi', filter_submodules=_skip_tests)
+rasterio_datas,     rasterio_bins,     rasterio_hidden     = collect_all('rasterio', filter_submodules=_skip_tests)
+cfxarray_datas,     cfxarray_bins,     cfxarray_hidden     = collect_all('cf_xarray', filter_submodules=_skip_tests)
+yamale_datas,       yamale_bins,       yamale_hidden       = collect_all('yamale', filter_submodules=_skip_tests)
+
+# ── Package metadata (dist-info) read at runtime ───────────────────────────
+# PyInstaller bundles a package's code but not its dist-info. Code that asks
+# importlib.metadata about a package then believes it is not installed:
+# dask's optional-dependency check raises "Missing optional dependency
+# 'pandas'" inside xsdba's map_blocks, and provenance's software_environment
+# silently drops the versions it records. Missing packages are skipped.
+metadata_datas = []
+for _dist in (
+    # dask.import_optional_dependency
+    'pandas', 'numpy', 'xarray', 'pyarrow', 'bottleneck', 'bokeh',
+    # provenance._TRACKED_PACKAGES
+    'xclim', 'dask', 'netCDF4', 'h5netcdf', 'rioxarray', 'rasterio', 'pyproj',
+    'hydra-core',
+    # version-checked elsewhere in the stack (xsdba, xarray backends, numba)
+    'distributed', 'scipy', 'xsdba', 'cftime', 'numba', 'numbagg', 'flox',
+    'fsspec', 'zarr', 'pint', 'scitools-iris', 'polars', 'intake-esm',
+    'wetterdienst', 'openai',
+):
+    try:
+        metadata_datas += copy_metadata(_dist)
+    except Exception:
+        pass
 
 # ── Windows-only: pull in the GDAL/PROJ data trees that conda ships in the
 # environment root (Library/share) rather than inside the wheel. rasterio and
@@ -69,7 +118,8 @@ a = Analysis(
     # Add climdata_gui/ to sys.path so top-level imports like
     # "from app import create_app" and "from gui.main_window import …" work.
     # Mirrors what _ensure_on_path() does at runtime.
-    pathex=['climdata_gui'],
+    # The repo root comes first so `import climdata` resolves to this checkout.
+    pathex=[_REPO_ROOT, 'climdata_gui'],
 
     binaries=(
         hydra_bins + omegaconf_bins + mpl_bins +
@@ -99,6 +149,7 @@ a = Analysis(
       + wetterdienst_datas + cdsapi_datas
       + rasterio_datas + cfxarray_datas
       + yamale_datas
+      + metadata_datas
       + conda_datas,
 
     hiddenimports=[
@@ -130,6 +181,8 @@ a = Analysis(
         'models.app_state',
         'utils',
         'utils.paths',
+        'utils.secrets',
+        'utils.selftest',
 
         # ── Windows-only stdlib bits pulled in dynamically ────────────────
         # multiprocessing uses the spawn start method on Windows; dask and
@@ -140,31 +193,38 @@ a = Analysis(
         'win32timezone',
 
         # ── Scientific stack — lazy/plugin-loaded submodules ──────────────
-        *collect_submodules('geopandas'),
-        *collect_submodules('rioxarray'),
-        *collect_submodules('xarray'),
-        *collect_submodules('dask'),
-        *collect_submodules('dask.dataframe'),
-        *collect_submodules('fiona'),
-        *collect_submodules('shapely'),
-        *collect_submodules('pandas'),
-        *collect_submodules('numpy'),
-        *collect_submodules('scipy'),
-        *collect_submodules('zarr'),
-        *collect_submodules('wetterdienst'),
-        *collect_submodules('pint'),
-        *collect_submodules('cdsapi'),
-        *collect_submodules('aiohttp'),
-        *collect_submodules('rasterio'),
-        *collect_submodules('cf_xarray'),
-        *collect_submodules('intake'),
-        *collect_submodules('intake_esm'),
-        *collect_submodules('seaborn'),
-        *collect_submodules('sklearn'),
-        *collect_submodules('statsmodels'),
-        *collect_submodules('xsdba'),          # BASD tab: QDM / DQM / QM
+        *collect_submodules('geopandas', filter=_skip_tests),
+        *collect_submodules('rioxarray', filter=_skip_tests),
+        *collect_submodules('xarray', filter=_skip_tests),
+        *collect_submodules('dask', filter=_skip_tests),
+        *collect_submodules('dask.dataframe', filter=_skip_tests),
+        *collect_submodules('fiona', filter=_skip_tests),
+        *collect_submodules('shapely', filter=_skip_tests),
+        *collect_submodules('pandas', filter=_skip_tests),
+        *collect_submodules('numpy', filter=_skip_tests),
+        *collect_submodules('scipy', filter=_skip_tests),
+        *collect_submodules('zarr', filter=_skip_tests),
+        *collect_submodules('wetterdienst', filter=_skip_tests),
+        *collect_submodules('pint', filter=_skip_tests),
+        *collect_submodules('cdsapi', filter=_skip_tests),
+        *collect_submodules('aiohttp', filter=_skip_tests),
+        *collect_submodules('rasterio', filter=_skip_tests),
+        *collect_submodules('cf_xarray', filter=_skip_tests),
+        *collect_submodules('intake', filter=_skip_tests),
+        *collect_submodules('intake_esm', filter=_skip_tests),
+        *collect_submodules('seaborn', filter=_skip_tests),
+        *collect_submodules('sklearn', filter=_skip_tests),
+        *collect_submodules('statsmodels', filter=_skip_tests),
+        *collect_submodules('xsdba', filter=_skip_tests),          # BASD tab: QDM / DQM / QM
         'certifi',                             # TLS trust store (utils/certs.py)
-        *collect_submodules('pyarrow'),
+        *collect_submodules('pyarrow', filter=_skip_tests),
+
+        # ── Assistant tab (climdata.LLM) ──────────────────────────────────
+        # The SAIA client is built lazily inside build_client(), so the static
+        # tracer never sees `from openai import OpenAI`.
+        *collect_submodules('climdata.LLM', filter=_skip_tests),
+        *collect_submodules('openai', filter=_skip_tests),
+        'backend.assistant',
 
     ] + hydra_hidden + omegaconf_hidden + mpl_hidden
       + cartopy_hidden + pyproj_hidden + xclim_hidden + climdata_hidden
@@ -179,7 +239,23 @@ a = Analysis(
     runtime_hooks=[],
 
     # Strip unused GUI toolkits to reduce bundle size
-    excludes=['tkinter', 'PyQt5', 'PyQt6', 'wx', '_tkinter'],
+    #
+    # The deep-learning imputation methods below (transformers/timm/cv2/
+    # tensorflow/lightning/datasets and friends) are pulled in transitively
+    # by vendored climdata/_vendor/imputegap algorithm wrappers — NuwaTS,
+    # GPT4TS, GAIN, GRIN, MRNN. climdata_gui only exposes BRITS, XGBOOST,
+    # CDRec and SoftImpute (see climdata_gui/conf/mappings/imputation.yaml),
+    # so those algorithms — and their heavy dependencies — are unreachable
+    # from the GUI and safe to drop. torch itself stays: BRITS needs it.
+    excludes=[
+        'tkinter', 'PyQt5', 'PyQt6', 'wx', '_tkinter',
+        'transformers', 'tokenizers', 'huggingface_hub', 'safetensors',
+        'sentencepiece', 'accelerate',
+        'timm', 'torchvision', 'torchaudio',
+        'cv2', 'tensorflow', 'tensorboard',
+        'lightning', 'pytorch_lightning',
+        'datasets',
+    ],
 
     win_no_prefer_redirects=False,
     win_private_assemblies=False,

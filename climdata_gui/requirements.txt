@@ -3,3 +3,4 @@ PySide6-Essentials>=6.5  # QtWidgets, QtCore, QtGui, ...
 PySide6-Addons>=6.5      # QtWebEngineWidgets, QtWebChannel (map_widget.py)
 xsdba                    # BASD tab: QDM / DQM / QM quantile mapping
 matplotlib               # Comparison tab figures, raster overlays
+openai>=1.40              # Assistant tab: SAIA / OpenAI-compatible LLM client

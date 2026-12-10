@@ -22,6 +22,7 @@
       <button class="tab-btn" data-tab="download">⬇ Download</button>
       <button class="tab-btn" data-tab="basd">🔧 BASD</button>
       <button class="tab-btn" data-tab="comparison">⚖ Comparison</button>
+      <button class="tab-btn" data-tab="assistant">🤖 Assistant</button>
     </nav>
     <div class="tb-flex-gap"></div>
     <button id="restartBtn" class="tb-icon-btn tb-restart"
@@ -175,6 +176,8 @@
             <li><code>xarray.Dataset</code> → long-form <code>pandas.DataFrame</code> with one call</li>
             <li>Bias Adjustment &amp; Statistical Downscaling (BCSD, QDM, DQM, QM)</li>
             <li>Fully reproducible runs via Hydra configuration</li>
+            <li>FAIR provenance — every processing step is recorded; outputs ship with a <code>meta.json</code> record and an RO-Crate</li>
+            <li>Climate Assistant — ask questions in plain language; an LLM plans the analysis, climdata computes it, and a grounded narrative is written</li>
           </ul>
         </section>
 
@@ -226,6 +229,10 @@ extractor.to_csv(df)</pre>
             <div class="home-step">
               <span class="home-step-num">3</span>
               <div class="home-step-body"><strong>Comparison</strong> — Compare two climate datasets side-by-side across variables, time periods, or sources to visualise differences.</div>
+            </div>
+            <div class="home-step">
+              <span class="home-step-num">4</span>
+              <div class="home-step-body"><strong>Assistant</strong> — Select a point or box, then ask a question such as “how has daily maximum temperature changed here, and do CMIP models capture it?”. Needs a SAIA (Academic Cloud) API key, or try it offline with synthetic data.</div>
             </div>
           </div>
         </section>
@@ -605,6 +612,98 @@ extractor.to_csv(df)</pre>
       </div><!-- /panel-body -->
     </div><!-- /panel-content -->
   </div><!-- /panel-comparison -->
+
+  <!-- ── Assistant (LLM) panel ──────────────────────────────────────── -->
+  <div id="panel-assistant" class="tab-panel">
+    <div class="panel-content">
+      <div class="panel-header">
+        <h2 class="panel-title">🤖 Climate Assistant</h2>
+        <p class="panel-subtitle">Ask a climate question in plain language — the assistant plans the analysis, extracts the data with climdata, computes the statistics and writes a grounded assessment.</p>
+      </div>
+      <div class="panel-body">
+
+        <div class="panel-form">
+
+          <div class="form-section">
+            <div class="form-section-title">Question</div>
+            <textarea id="ai-question" class="field-input ai-question" rows="5"
+              placeholder="e.g. Describe the historical trend of daily maximum temperature here, check whether CMIP models capture the signal, and describe plausible future conditions."></textarea>
+            <div class="ai-examples">
+              <span class="form-label">Try:</span>
+              <button class="ai-example" data-q="Describe the historical trend of daily maximum temperature observations at this location.">Historical trend</button>
+              <button class="ai-example" data-q="Describe the historical trend of daily maximum temperature observations. Check whether CMIP models capture the broad climate change signal. Also describe plausible future climate conditions.">Obs vs. CMIP + future</button>
+              <button class="ai-example" data-q="How has total precipitation changed between 1991 and 2020?">Precipitation change</button>
+            </div>
+            <label class="ai-check">
+              <input type="checkbox" id="ai-use-aoi" checked>
+              Use the map selection as the location
+            </label>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Model &amp; data</div>
+            <div class="form-row">
+              <div class="form-field form-field-wide">
+                <label class="form-label">LLM model</label>
+                <input id="ai-model" class="field-input" list="ai-model-list" value="qwen3-30b-a3b-instruct-2507">
+                <datalist id="ai-model-list"></datalist>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Data</label>
+                <select id="ai-data" class="field-select">
+                  <option value="real">Real extraction</option>
+                  <option value="synthetic">Synthetic (offline demo)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field form-field-wide">
+                <label class="form-label">API key (SAIA / OpenAI-compatible)</label>
+                <input id="ai-key" type="password" class="field-input" autocomplete="off"
+                       placeholder="Leave blank to use SAIA_API_KEY from the environment">
+              </div>
+            </div>
+            <div id="ai-key-note" class="form-note"></div>
+          </div>
+
+          <div class="form-actions">
+            <div class="form-actions-right">
+              <button id="ai-run-btn" class="tb-action-btn tb-run">✨ Ask</button>
+            </div>
+          </div>
+
+          <!-- Results (populated after a run) -->
+          <div class="form-section" id="ai-results" style="display:none">
+            <div class="form-section-title">Assessment</div>
+            <div id="ai-result-body" class="result-body"></div>
+          </div>
+
+        </div><!-- /panel-form -->
+
+        <div class="panel-side">
+          <div class="panel-info-box">
+            <div class="info-box-icon">📍</div>
+            <div class="info-box-title">Area of Interest</div>
+            <div class="info-box-body">Select a <strong>point</strong> or <strong>bounding box</strong> on the map. Its coordinates are added to your question — the assistant never guesses or geocodes a location.</div>
+            <div id="ai-aoi-status" class="aoi-status">No AOI selected</div>
+          </div>
+
+          <div class="panel-info-box">
+            <div class="info-box-icon">🧭</div>
+            <div class="info-box-title">How it works</div>
+            <div class="info-box-body">
+              <strong>Planner → Execution → climdata → Analytics → Narrator.</strong>
+              <br><br>
+              The LLM only plans and writes. All numbers come from climdata extractions and are checked against the narrative; ungrounded numbers are flagged.
+              <br><br>
+              <em>Synthetic</em> data runs offline with a known toy signal — use it to try the assistant, not for real conclusions.
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /panel-body -->
+    </div><!-- /panel-content -->
+  </div><!-- /panel-assistant -->
 
   <!-- ── Log panel ───────────────────────────────────────────────── -->
   <div id="log-panel" class="log-panel">

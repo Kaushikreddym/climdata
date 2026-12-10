@@ -675,19 +675,14 @@ class NEXGDDP:
         if self._extract_mode == "point":
             lon, lat, buffer_deg = self._extract_params
             if buffer_deg > 0:
-                ds = ds.sel(
-                    lat=slice(lat - buffer_deg, lat + buffer_deg),
-                    lon=slice(lon - buffer_deg, lon + buffer_deg),
-                ).mean(["lat", "lon"])
+                from climdata.utils.geo import select_window
+                ds = select_window(ds, lon, lat, buffer_deg).mean(["lat", "lon"])
             else:
                 ds = ds.sel(lat=lat, lon=lon, method="nearest")
 
         elif self._extract_mode == "box":
-            box = self._extract_params
-            ds = ds.sel(
-                lat=slice(box["lat_min"], box["lat_max"]),
-                lon=slice(box["lon_min"], box["lon_max"]),
-            )
+            from climdata.utils.geo import select_box_dict
+            ds = select_box_dict(ds, self._extract_params)
 
         elif self._extract_mode == "shapefile":
             import rioxarray
@@ -906,10 +901,8 @@ class NEXGDDP:
             if lon_name not in self.ds.dims:
                 return
 
-            self.ds = self.ds.sel(
-                {lon_name: slice(box["lon_min"], box["lon_max"]),
-                 lat_name: slice(box["lat_min"], box["lat_max"])}
-            )
+            from climdata.utils.geo import select_box_dict
+            self.ds = select_box_dict(self.ds, box, lat=lat_name, lon=lon_name)
         
         elif self._extract_mode == "shapefile":
             import rioxarray

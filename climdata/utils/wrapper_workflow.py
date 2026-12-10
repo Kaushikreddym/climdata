@@ -351,7 +351,13 @@ class ClimateExtractor:
         if step["results"]:
             entry["results"] = list(step["results"])
         if output is not None:
-            entry["output"] = prov.summarize_output(output)
+            # A summary is a courtesy: it must never fail the step it describes.
+            try:
+                entry["output"] = prov.summarize_output(output)
+            except Exception as exc:
+                log = getattr(self, "logger", logger)
+                log.warning("Could not summarise output of %s: %s", step["action"], exc)
+                entry["output"] = {"type": type(output).__name__, "summary_error": str(exc)}
         if error:
             entry["error"] = error
         return entry
@@ -992,6 +998,19 @@ class ClimateExtractor:
                 f"   ERA5 is available as climdata.ERA5, but it mirrors whole "
                 f"months to Zarr rather than extracting, so it is driven directly "
                 f"rather than through this workflow."
+            )
+        empty = [d for d in ("lat", "latitude", "lon", "longitude", "x", "y", "time")
+                 if d in ds.sizes and ds.sizes[d] == 0]
+        if empty:
+            where = (f"point {extract_kwargs['point']}" if "point" in extract_kwargs
+                     else f"box {extract_kwargs['box']}" if "box" in extract_kwargs
+                     else "the requested area")
+            raise ValueError(
+                f"{cfg.dataset} returned no data for {where} "
+                f"({cfg.time_range.start_date} → {cfg.time_range.end_date}): "
+                f"dimension(s) {', '.join(empty)} are empty. The area is probably "
+                f"outside {cfg.dataset}'s coverage, or the box is smaller than one "
+                f"grid cell; try a point or a larger box."
             )
         units = {var: cfg.varinfo[var].units for var in cfg.variables}
         for var in cfg.variables:

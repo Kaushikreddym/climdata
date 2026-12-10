@@ -118,7 +118,7 @@ function initSidebar() {
 /*  Tab navigation                                                     */
 /* ================================================================== */
 /* Tabs that show the map and share the area-of-interest selection. */
-const MAP_TABS = ['download', 'basd', 'comparison'];
+const MAP_TABS = ['download', 'basd', 'comparison', 'assistant'];
 
 function initTabs() {
   document.body.classList.add('tab-home');
@@ -408,7 +408,7 @@ function setCoordText(text) {
 
 /** Mirror the current AOI into every tab that consumes it. */
 function updateAoiStatus(text) {
-  ['dl-aoi-status', 'basd-aoi-status', 'cmp-aoi-status'].forEach(id => {
+  ['dl-aoi-status', 'basd-aoi-status', 'cmp-aoi-status', 'ai-aoi-status'].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
     el.textContent = text;
@@ -629,6 +629,160 @@ function setComparisonResult(payload) {
     n.textContent = 'The two periods do not overlap — no paired metrics.';
     body.appendChild(n);
   }
+
+  box.style.display = '';
+}
+
+/* ================================================================== */
+/*  Assistant (LLM) panel                                              */
+/* ================================================================== */
+function initAssistant() {
+  state.aiDefaultModel = document.getElementById('ai-model').value;
+  document.querySelectorAll('.ai-example').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('ai-question').value = btn.dataset.q;
+    });
+  });
+  const send = () => {
+    if (!state.bridge) return;
+    state.bridge.on_assistant_run(JSON.stringify({
+      question:  document.getElementById('ai-question').value,
+      use_aoi:   document.getElementById('ai-use-aoi').checked,
+      model:     document.getElementById('ai-model').value,
+      synthetic: document.getElementById('ai-data').value === 'synthetic',
+      api_key:   document.getElementById('ai-key').value,
+    }));
+  };
+  document.getElementById('ai-run-btn').addEventListener('click', send);
+  // Ctrl/⌘ + Enter in the question box asks, like a chat input
+  document.getElementById('ai-question').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); }
+  });
+}
+
+/** Model list and API-key status  ← called by Python on page ready. */
+function setAssistantInfo(info) {
+  const list = document.getElementById('ai-model-list');
+  if (list) {
+    list.innerHTML = '';
+    (info.models || []).forEach(m => {
+      const o = document.createElement('option');
+      o.value = m;
+      list.appendChild(o);
+    });
+  }
+  // Called twice (static list, then the live one): only move the selection
+  // if the user has not typed a model of their own in between.
+  const model = document.getElementById('ai-model');
+  if (model && info.default_model &&
+      (!model.value || model.value === state.aiDefaultModel)) {
+    model.value = info.default_model;
+  }
+  state.aiDefaultModel = info.default_model;
+  const note = document.getElementById('ai-key-note');
+  if (note) {
+    let text = info.env_key
+      ? '✓ An API key was found (environment or .env) — the field above is optional.'
+      : 'No SAIA_API_KEY found — enter a key above (kept in memory only), or put it in a .env file. Endpoint: ' + (info.base_url || '');
+    if (info.live) text += ` ${(info.models || []).length} models available to this key.`;
+    else if (info.note) text += ' ' + info.note;
+    note.textContent = text;
+  }
+}
+
+function setAssistantRunState(running) {
+  const btn = document.getElementById('ai-run-btn');
+  if (!btn) return;
+  btn.disabled    = running;
+  btn.textContent = running ? '⏳ Thinking…' : '✨ Ask';
+  btn.classList.toggle('running', running);
+}
+
+/**
+ * Show a finished assistant run  ← called by Python.
+ * payload = { status, narrative, clarification, plan, execution, summary,
+ *             provenance, stages:[{name,status,seconds,error}], synthetic,
+ *             model, error }
+ */
+function setAssistantResult(payload) {
+  const box  = document.getElementById('ai-results');
+  const body = document.getElementById('ai-result-body');
+  if (!box || !body) return;
+  body.innerHTML = '';
+
+  const banner = (cls, html) => {
+    const d = document.createElement('div');
+    d.className = 'ai-banner ' + cls;
+    d.innerHTML = html;
+    body.appendChild(d);
+  };
+
+  if (payload.error) {
+    banner('error', '<strong>The assistant could not run.</strong><br>' +
+                    escapeHtml(payload.error));
+  }
+  if (payload.synthetic) {
+    banner('warn', '⚠ <strong>Synthetic data</strong> — these numbers come from ' +
+                   'a toy signal, not from a real dataset.');
+  }
+
+  if (payload.clarification) {
+    const c = payload.clarification;
+    banner('warn', '<strong>The assistant needs more information.</strong><br>' +
+                   escapeHtml(c.message || c.reason || ''));
+  }
+
+  if (payload.narrative) {
+    const n = document.createElement('div');
+    n.className = 'ai-narrative';
+    String(payload.narrative).split(/\n\s*\n/).forEach(par => {
+      if (!par.trim()) return;
+      const p = document.createElement('p');
+      p.textContent = par.trim();
+      n.appendChild(p);
+    });
+    body.appendChild(n);
+  } else if (payload.status === 'ok') {
+    banner('warn', 'Analysis finished, but the narrator produced no text — see the summary below.');
+  } else if (payload.status === 'failed' && !payload.error) {
+    banner('error', 'The pipeline failed — see the stages below and the log.');
+  }
+
+  const prov = payload.provenance || {};
+  if (prov.narrative_grounded === false) {
+    banner('warn', 'Some numbers in the narrative could not be traced to the computed statistics — check them against the summary.');
+  }
+
+  if (payload.stages && payload.stages.length) {
+    const s = document.createElement('div');
+    s.className = 'ai-stages';
+    payload.stages.forEach(st => {
+      const chip = document.createElement('span');
+      chip.className = 'ai-stage ' + (st.status || '');
+      chip.textContent = `${st.name} · ${st.status} · ${st.seconds}s`;
+      if (st.error) chip.title = st.error;
+      s.appendChild(chip);
+    });
+    body.appendChild(s);
+  }
+
+  const details = (title, obj) => {
+    if (obj === null || obj === undefined) return;
+    if (typeof obj === 'object' && Object.keys(obj).length === 0) return;
+    const d = document.createElement('details');
+    d.className = 'ai-details';
+    const sm = document.createElement('summary');
+    sm.textContent = title;
+    const pre = document.createElement('pre');
+    pre.textContent = JSON.stringify(obj, null, 2);
+    d.appendChild(sm);
+    d.appendChild(pre);
+    body.appendChild(d);
+  };
+  details('Computed summary', payload.summary);
+  details('Analysis plan', payload.plan);
+  details('Extraction plan (climdata overrides)', payload.execution);
+  details('Provenance', Object.assign({ model: payload.model }, prov));
 
   box.style.display = '';
 }
@@ -947,6 +1101,7 @@ function initBridge() {
       state.bridge.data_dir_chosen.connect(setDataDir);
       state.bridge.basd_run_state_changed.connect(setBasdRunState);
       state.bridge.comparison_run_state_changed.connect(setComparisonRunState);
+      state.bridge.assistant_run_state_changed.connect(setAssistantRunState);
       state.bridge.restarting.connect(setRestarting);
 
       /* Notify Python that the page is ready (deferred on Python side) */
@@ -974,6 +1129,7 @@ function initBridge() {
   initCmipSlots();
   initBasd();
   initComparison();
+  initAssistant();
   initLog();
   initBridge();
 })();

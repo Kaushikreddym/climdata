@@ -104,6 +104,7 @@ a = Analysis(
         'models.app_state',
         'utils',
         'utils.paths',
+        'utils.secrets',
 
         # ── Scientific stack — lazy/plugin-loaded submodules ──────────────
         *collect_submodules('geopandas'),
@@ -131,6 +132,11 @@ a = Analysis(
         *collect_submodules('xsdba'),          # BASD tab: QDM / DQM / QM
         'certifi',                             # TLS trust store (utils/certs.py)
         *collect_submodules('pyarrow'),
+
+        # Assistant tab (climdata.LLM) — openai is imported lazily in build_client()
+        *collect_submodules('climdata.LLM'),
+        *collect_submodules('openai'),
+        'backend.assistant',
 
     ] + hydra_hidden + omegaconf_hidden + mpl_hidden
       + cartopy_hidden + pyproj_hidden + xclim_hidden + climdata_hidden

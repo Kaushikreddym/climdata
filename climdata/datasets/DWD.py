@@ -240,17 +240,41 @@ class DWDmirror:
             raise ValueError("Must provide either point, box, or shapefile.")
 
         # ---- Download data from selected stations ----
-        station_ids = subset.index.tolist()
-        if not station_ids:
+        if not len(subset):
             raise ValueError("No stations found in selection.")
+        # Keep stations whose record overlaps the requested period: a closed
+        # station inside the box contributes nothing and empties the request.
+        if {"start_date", "end_date"} <= set(subset.columns):
+            s0 = pd.Timestamp(self.start_date)
+            s1 = pd.Timestamp(self.end_date)
+            st_start = pd.to_datetime(subset["start_date"], utc=True).dt.tz_localize(None)
+            st_end = pd.to_datetime(subset["end_date"], utc=True).dt.tz_localize(None)
+            active = subset[(st_start <= s1) & (st_end >= s0)]
+            if not len(active):
+                raise ValueError(
+                    f"None of the {len(subset)} DWD station(s) in the selection "
+                    f"reported '{variable}' between {s0.date()} and {s1.date()}."
+                )
+            subset = active
+        # Newer wetterdienst returns station_id as a column on a RangeIndex;
+        # the index then holds row numbers, not station IDs.
+        if "station_id" in subset.columns:
+            station_ids = subset["station_id"].astype(str).tolist()
+        else:
+            station_ids = subset.index.astype(str).tolist()
 
         request = DwdObservationRequest(
             parameters=(resolution, dataset, variable_name),
             start_date=self.start_date,
             end_date=self.end_date,
         ).filter_by_station_id(station_id=station_ids)
-        print(point)
         data = request.values.all().df.to_pandas()  # pandas DataFrame
+        if data.empty:
+            raise ValueError(
+                f"DWD returned no '{variable}' observations for "
+                f"{len(station_ids)} station(s) between {self.start_date} and "
+                f"{self.end_date}."
+            )
 
         # Normalise column names across wetterdienst versions
         col_map = {}
@@ -265,7 +289,6 @@ class DWDmirror:
             data = data.reset_index()
 
         # Strip timezone and cast to nanosecond precision so xarray won't warn
-        import pandas as pd
         if isinstance(data["date"].dtype, pd.DatetimeTZDtype):
             data["date"] = data["date"].dt.tz_localize(None)
         data["date"] = data["date"].astype("datetime64[ns]")

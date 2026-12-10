@@ -122,6 +122,11 @@ def _match_grid(sim, ref, notes: List[str], log):
     sim_dims, ref_dims = _spatial_dims(sim), _spatial_dims(ref)
     if not sim_dims and not ref_dims:
         return sim                                    # point vs point
+    if sim_dims and not ref_dims:
+        # Reference is one series (a point, or stations already averaged):
+        # compare it with the model's mean over the same area.
+        log("  averaging the model over the area to match the reference series…")
+        return sim.mean(sim_dims, keep_attrs=True)
     if sorted(sim_dims) == sorted(ref_dims) and all(
         sim.sizes[d] == ref.sizes[d] for d in sim_dims
     ):
@@ -145,14 +150,101 @@ def _match_grid(sim, ref, notes: List[str], log):
     return sim.interp(coords, method="linear")
 
 
-def _match_calendar(arrays: List, notes: List[str]):
-    """Convert every array to one calendar so quantile mapping can group them."""
-    calendars = {getattr(a["time"].dt, "calendar", "standard") for a in arrays}
-    if len(calendars) <= 1:
+def _calendar(da) -> str:
+    cal = getattr(da["time"].dt, "calendar", "standard")
+    return "standard" if cal in ("proleptic_gregorian", "gregorian") else cal
+
+
+def _match_calendar(arrays: List, notes: List[str], *, real_calendar: bool = False):
+    """Put every array on the model's calendar so quantile mapping can group them.
+
+    ``arrays`` is ``[ref, hist, fut]``; the model's (``fut``) calendar wins,
+    so the corrected output stays in the calendar the model was run in.
+    Converting a 360-day model to 365 days instead would leave days of the
+    year (every 31st) the model never has, which breaks QDM's per-day
+    statistics. To or from ``360_day``, ``align_on="year"`` spreads the
+    dropped days evenly through the year; otherwise dates are matched
+    (only Feb 29 is lost).
+
+    With ``real_calendar`` (BCSD, whose ISIMIP3BASD core rejects 360-day
+    input) a 360-day model is put on ``noleap`` instead.
+    """
+    target = _calendar(arrays[-1])
+    if real_calendar and target == "360_day":
+        target = "noleap"
+    if all(_calendar(a) == target for a in arrays):
         return arrays
-    notes.append(f"Calendars differed ({', '.join(sorted(calendars))}); "
-                 f"all series converted to 'noleap'.")
-    return [a.convert_calendar("noleap", align_on="date") for a in arrays]
+    out = []
+    for a in arrays:
+        src = _calendar(a)
+        if src == target:
+            out.append(a)
+            continue
+        align = "year" if "360_day" in (src, target) else "date"
+        out.append(a.convert_calendar(target, align_on=align))
+    notes.append(f"Calendars differed; all series converted to the model's "
+                 f"'{target}' calendar.")
+    return out
+
+
+def _drop_singletons(da):
+    """Drop size-1 bookkeeping dims such as CMIP's ``source_id``/``member_id``.
+
+    They carry one label, not data, but every method would otherwise treat
+    them as an extra axis (BCSD as a spatial one) and the output keeps them.
+    """
+    keep = set(_SPATIAL_DIMS) | {"time", "station_id"}
+    extra = [d for d in da.dims if d not in keep and da.sizes[d] == 1]
+    return da.squeeze(extra, drop=True) if extra else da
+
+
+def _share_location(ref, da):
+    """Give a model series the reference's non-dimension coordinates.
+
+    For a point, each dataset stamps the series with *its own* nearest cell
+    (e.g. HYRAS 5 km vs a ~100 km GCM cell), and xsdba refuses to merge
+    series whose scalar ``lat``/``lon`` disagree. The values describe the same
+    requested location, so the reference's labels are used for all three.
+    """
+    extra = [c for c in da.coords if c not in da.dims and c != "time"]
+    da = da.drop_vars(extra)
+    keep = {c: ref.coords[c] for c in ref.coords
+            if c not in ref.dims and c != "time"
+            and set(ref.coords[c].dims) <= set(da.dims)}
+    return da.assign_coords(keep) if keep else da
+
+
+def _floor_days(da):
+    """Stamp daily values at midnight: CMIP uses 12:00, observations 00:00."""
+    return da.assign_coords(time=da["time"].dt.floor("D"))
+
+
+def _match_days(ref, hist, notes: List[str], log):
+    """Restrict the calibration pair to the days both series cover.
+
+    xsdba trains on ``ref`` and ``hist`` element by element and refuses series
+    of different lengths; a record gap or a calendar conversion on one side
+    leaves them unequal even over the same window.
+    """
+    import xarray as xr
+
+    ref, hist = _floor_days(ref), _floor_days(hist)
+    other = [d for d in set(ref.dims) | set(hist.dims) if d != "time"]
+    ref_c, hist_c = xr.align(ref, hist, join="inner", exclude=other)
+    n = ref_c.sizes["time"]
+    if n == 0:
+        raise ValueError(
+            "The reference observations and the model's historical run share "
+            "no days. Choose a reference period inside both records "
+            "(CMIP6 historical ends 2014-12-31)."
+        )
+    dropped = max(ref.sizes["time"], hist.sizes["time"]) - n
+    if dropped:
+        notes.append(f"Calibration restricted to the {n} days both the "
+                     f"reference and the historical run cover ({dropped} "
+                     f"unmatched day(s) dropped).")
+        log(f"  calibrating on {n} shared days ({dropped} unmatched dropped)…")
+    return ref_c, hist_c
 
 
 # ---------------------------------------------------------------------------
@@ -185,16 +277,47 @@ def _adjust_xsdba(method: str, ref, hist, sim, variable: str,
     # xsdba refuses to group over a dimension split across dask chunks.
     ref, hist, sim = (_single_time_chunk(a) for a in (ref, hist, sim))
 
+    extra = {}
+    if kind == "*":
+        # Dry days are exact zeros: a multiplicative factor ref_q / hist_q
+        # is then 0/0 = NaN over every dry quantile. Standard xsdba practice:
+        # jitter values under a trace threshold into tiny random positives,
+        # adapt the model's dry-day frequency to the reference, and set
+        # values under the threshold back to zero afterwards.
+        extra = dict(jitter_under_thresh_value=_PR_TRACE,
+                     adapt_freq_thresh=_PR_WET_DAY)
+        sim = _jitter(sim)
+        notes.append(f"Dry days handled with jitter under {_PR_TRACE} and "
+                     f"wet-day frequency adaptation at {_PR_WET_DAY}.")
+
     log(f"  training {method.upper()} (kind='{kind}', "
         f"{n_quantiles} quantiles, day-of-year ±15)…")
     adjuster = classes[method].train(
-        ref, hist, nquantiles=n_quantiles, group=group, kind=kind,
+        ref, hist, nquantiles=n_quantiles, group=group, kind=kind, **extra,
     )
     log("  adjusting the target period…")
     corrected_fut = adjuster.adjust(sim, interp="linear")
     log("  adjusting the reference period (for validation)…")
-    corrected_hist = adjuster.adjust(hist, interp="linear")
+    corrected_hist = adjuster.adjust(_jitter(hist) if extra else hist, interp="linear")
+    if extra:
+        corrected_fut, corrected_hist = (_zero_trace(a) for a in (corrected_fut, corrected_hist))
     return corrected_fut, corrected_hist
+
+
+_PR_TRACE = "0.01 mm d-1"     # below this a day is dry; jittered for training
+_PR_WET_DAY = "0.1 mm d-1"    # wet-day threshold for frequency adaptation
+
+
+def _jitter(da):
+    from xsdba.processing import jitter_under_thresh
+    return jitter_under_thresh(da, thresh=_PR_TRACE)
+
+
+def _zero_trace(da):
+    """Undo the jitter: values under the trace threshold become dry (0)."""
+    from xsdba.units import convert_units_to
+    thr = convert_units_to(_PR_TRACE, da)
+    return da.where((da >= thr) | da.isnull(), 0.0)
 
 
 def _adjust_bcsd(ref_ds, hist_ds, sim_ds, variable: str, log):
@@ -307,8 +430,11 @@ def run_basd(
             fut_start, fut_end, fut_experiment, notes, "Target period")
 
     # ── 1. Extract the three series ───────────────────────────────────
+    # Observations and the model's historical run are the calibration pair:
+    # quantile mapping needs them over the *same* days, so the observations
+    # use the (possibly clipped) historical window too.
     log("Extracting reference observations…")
-    obs_ds = _extract(ref_dataset, variable, ref_start, ref_end,
+    obs_ds = _extract(ref_dataset, variable, hist_start, hist_end,
                       lat, lon, box, data_dir, None, None, log)
     log("Extracting model output over the reference period…")
     hist_ds = _extract(target_dataset, variable, hist_start, hist_end,
@@ -318,10 +444,23 @@ def run_basd(
                       lat, lon, box, data_dir, fut_experiment, source_id, log)
 
     # ── 2. Harmonise grid & calendar ──────────────────────────────────
-    ref_da = obs_ds[variable]
+    ref_da = _drop_singletons(obs_ds[variable])
+    hist_ds = hist_ds.assign({variable: _drop_singletons(hist_ds[variable])})
+    fut_ds = fut_ds.assign({variable: _drop_singletons(fut_ds[variable])})
+    if "station_id" in ref_da.dims:
+        # Station observations (DWD): one regional series, the mean of all
+        # stations in the selection, matched to the model's area mean.
+        n_st = ref_da.sizes["station_id"]
+        ref_da = ref_da.mean("station_id", skipna=True, keep_attrs=True)
+        notes.append(f"Reference is the mean of {n_st} {ref_dataset.upper()} "
+                     f"station(s); the model is averaged over the same area.")
+        log(f"  averaging {n_st} reference station(s) into one series…")
     hist_da = _match_grid(hist_ds[variable], ref_da, notes, log)
     fut_da = _match_grid(fut_ds[variable], ref_da, notes, log)
-    ref_da, hist_da, fut_da = _match_calendar([ref_da, hist_da, fut_da], notes)
+    ref_da, hist_da, fut_da = _match_calendar(
+        [ref_da, hist_da, fut_da], notes, real_calendar=(method == "bcsd"))
+    ref_da, hist_da = _match_days(ref_da, hist_da, notes, log)
+    hist_da, fut_da = (_share_location(ref_da, a) for a in (hist_da, fut_da))
 
     # ── 3. Correct ────────────────────────────────────────────────────
     metrics: Dict[str, Dict[str, float]] = {}

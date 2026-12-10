@@ -499,12 +499,45 @@ class BiasCorrection:
 
     # ------------------------------------------------------------------ helpers
 
+    @staticmethod
+    def _to_time_lat_lon(da):
+        """Reorder ``da`` to ``(time, lat, lon)``, as ISIMIP3BASD requires.
+
+        The vendored code asserts ``time`` is axis 0 and loops over the
+        trailing spatial axes, but extraction and interpolation can leave
+        ``time`` anywhere (e.g. ``(lat, lon, time)`` after ``interp``). A
+        point series with only scalar ``lat``/``lon`` becomes a 1x1 grid.
+        """
+        # Size-1 bookkeeping dims (CMIP's source_id / member_id) would be read
+        # as an extra spatial axis; larger ones cannot be guessed at.
+        spatial = {"time", "lat", "latitude", "lon", "longitude"}
+        extra = [d for d in da.dims if d not in spatial]
+        if any(da.sizes[d] > 1 for d in extra):
+            raise ValueError(
+                f"BCSD needs (time, lat, lon) data; '{da.name}' also has "
+                f"{ {d: da.sizes[d] for d in extra} }. Select one member/model "
+                f"or average those dimensions first."
+            )
+        if extra:
+            da = da.squeeze(extra, drop=True)
+        lat = next((n for n in ("lat", "latitude") if n in da.coords or n in da.dims), None)
+        lon = next((n for n in ("lon", "longitude") if n in da.coords or n in da.dims), None)
+        for name in (lat, lon):
+            if name is not None and name not in da.dims:
+                da = da.expand_dims(name)
+        if lat is None or lon is None:
+            missing = [n for n, v in (("lat", lat), ("lon", lon)) if v is None]
+            for n in missing:
+                da = da.expand_dims({n: [0.0]})
+            lat, lon = lat or "lat", lon or "lon"
+        return da.transpose("time", lat, lon, ...)
+
     def _to_iris_cubes(self, obs_hist, sim_hist, sim_fut):
         """Convert three xarray Datasets to per-variable iris cube lists."""
         obs_cubes, sh_cubes, sf_cubes = [], [], []
         for var in self.variables:
             for ds, out in [(obs_hist, obs_cubes), (sim_hist, sh_cubes), (sim_fut, sf_cubes)]:
-                out.append(_xda_to_cube(ds[var]))
+                out.append(_xda_to_cube(self._to_time_lat_lon(ds[var])))
         return obs_cubes, sh_cubes, sf_cubes
 
     def _ba_vendor_kwargs(self) -> dict:
@@ -646,8 +679,10 @@ class BiasCorrection:
         print(f"  sim_hist : {sim_hist.time.values[0]} → {sim_hist.time.values[-1]}")
         print(f"  sim_fut  : {sim_fut.time.values[0]} → {sim_fut.time.values[-1]}")
 
-        tmpdir = Path.cwd() / "tmp_bcsd"
-        tmpdir.mkdir(parents=True, exist_ok=True)
+        # A private scratch directory per call: a fixed ./tmp_bcsd was shared,
+        # and deleted, by concurrent runs, and fails in a read-only cwd.
+        import tempfile
+        tmpdir = Path(tempfile.mkdtemp(prefix="climdata_bcsd_"))
         try:
             print("  Converting to iris cubes...")
             obs_cubes, sh_cubes, sf_cubes = self._to_iris_cubes(obs_hist, sim_hist, sim_fut)
@@ -702,6 +737,11 @@ class BiasCorrection:
                     xr.DataArray.from_iris(out_cube).to_dataset(name=var))
 
             result = xr.merge(result_datasets)
+            # A point series went in as a 1x1 grid: hand it back as a point.
+            for name in ("lat", "latitude", "lon", "longitude"):
+                if (name in result.dims and result.sizes[name] == 1
+                        and name not in sim_fut[self.variables[0]].dims):
+                    result = result.squeeze(name)
             result.attrs['bias_correction_method'] = (
                 'ISIMIP3BASD-MBCn' if self.n_iterations > 0 else 'ISIMIP3BASD')
             result.attrs['n_iterations'] = self.n_iterations
@@ -837,8 +877,8 @@ class StatisticalDownscaling:
 
         print(f"\nStatistical downscaling: {self.variable}")
 
-        tmpdir = Path.cwd() / "tmp_bcsd_downscale"
-        tmpdir.mkdir(parents=True, exist_ok=True)
+        import tempfile
+        tmpdir = Path(tempfile.mkdtemp(prefix="climdata_bcsd_downscale_"))
         try:
             # Convert to iris cubes
             obs_fine_cube   = _xda_to_cube(obs_fine[self.variable])

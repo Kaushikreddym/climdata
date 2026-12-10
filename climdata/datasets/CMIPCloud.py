@@ -484,18 +484,14 @@ class CMIPCloud:
             lon, lat = point
             if buffer_km > 0:
                 buffer_deg = buffer_km / 111
-                ds_subset = ds.sel(
-                    lon=slice(lon - buffer_deg, lon + buffer_deg),
-                    lat=slice(lat - buffer_deg, lat + buffer_deg),
-                )
+                from climdata.utils.geo import select_window
+                ds_subset = select_window(ds, lon, lat, buffer_deg)
             else:
                 ds_subset = ds.sel(lon=lon, lat=lat, method="nearest")
 
         elif box is not None:
-            ds_subset = ds.sel(
-                lon=slice(box["lon_min"], box["lon_max"]),
-                lat=slice(box["lat_min"], box["lat_max"]),
-            )
+            from climdata.utils.geo import select_box_dict
+            ds_subset = select_box_dict(ds, box)
 
         elif shapefile is not None:
             if isinstance(shapefile, str):

@@ -88,6 +88,7 @@ required = [
     "PySide6", "hydra", "omegaconf", "matplotlib", "cartopy", "pyproj",
     "xclim", "climdata", "googleapiclient", "intake", "intake_esm",
     "wetterdienst", "cdsapi", "rasterio", "cf_xarray", "yamale",
+    "openai", "pydantic",   # Assistant tab (climdata.LLM)
 ]
 missing = [m for m in required if importlib.util.find_spec(m) is None]
 for m in required:

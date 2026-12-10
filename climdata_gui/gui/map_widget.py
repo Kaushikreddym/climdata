@@ -35,6 +35,7 @@ class _Bridge(QObject):
     data_dir_chosen   = Signal(str)    # path from QFileDialog
     basd_run_state_changed       = Signal(bool)
     comparison_run_state_changed = Signal(bool)
+    assistant_run_state_changed  = Signal(bool)
     restarting                   = Signal(bool)
 
     # ── Relay signals (bubble up through MapWidget to MainWindow) ─────
@@ -49,6 +50,7 @@ class _Bridge(QObject):
     model_changed             = Signal(str, str)   # slot, CMIP6 source_id
     basd_run_requested        = Signal(str)        # JSON form payload
     comparison_run_requested  = Signal(str)        # JSON form payload
+    assistant_run_requested   = Signal(str)        # JSON form payload
     restart_requested         = Signal()
     run_clicked               = Signal()
     plot_clicked              = Signal()
@@ -103,6 +105,10 @@ class _Bridge(QObject):
     def on_comparison_run(self, payload_json: str) -> None:
         self.comparison_run_requested.emit(payload_json)
 
+    @Slot(str)
+    def on_assistant_run(self, payload_json: str) -> None:
+        self.assistant_run_requested.emit(payload_json)
+
     @Slot()
     def on_restart_requested(self) -> None:
         self.restart_requested.emit()
@@ -144,6 +150,7 @@ class MapWidget(QWidget):
     model_changed             = Signal(str, str)
     basd_run_requested        = Signal(str)
     comparison_run_requested  = Signal(str)
+    assistant_run_requested   = Signal(str)
     restart_requested         = Signal()
     run_clicked               = Signal()
     plot_clicked              = Signal()
@@ -169,7 +176,8 @@ class MapWidget(QWidget):
             "point_selected", "box_selected", "render_requested",
             "dataset_changed", "dates_changed", "format_changed",
             "slot_dataset_changed", "experiment_changed", "model_changed",
-            "basd_run_requested", "comparison_run_requested", "restart_requested",
+            "basd_run_requested", "comparison_run_requested",
+            "assistant_run_requested", "restart_requested",
             "run_clicked", "plot_clicked", "advanced_clicked",
             "data_dir_browse_requested", "page_ready",
         ):
@@ -241,6 +249,15 @@ class MapWidget(QWidget):
 
     def send_comparison_run_state(self, running: bool) -> None:
         self._bridge.comparison_run_state_changed.emit(running)
+
+    def send_assistant_run_state(self, running: bool) -> None:
+        self._bridge.assistant_run_state_changed.emit(running)
+
+    def set_assistant_info(self, payload: dict) -> None:
+        self._page.runJavaScript(f"setAssistantInfo({json.dumps(payload)});")
+
+    def set_assistant_result(self, payload: dict) -> None:
+        self._page.runJavaScript(f"setAssistantResult({json.dumps(payload)});")
 
     def send_restarting(self, pending: bool) -> None:
         self._bridge.restarting.emit(pending)
