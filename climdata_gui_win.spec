@@ -111,6 +111,18 @@ if _env_root:
 _icon = os.path.join('climdata_gui', 'resources', 'icons', 'climdata.ico')
 icon_path = _icon if os.path.isfile(_icon) else None
 
+# CA bundle for utils/certs.py, shipped as certifi/cacert.pem. conda-forge's
+# certifi no longer carries its own cacert.pem: where() points at the
+# ca-certificates file (Library/ssl/cacert.pem on Windows, ssl/cacert.pem
+# elsewhere), which collect_data_files('certifi') does not pick up. Bundle
+# whichever file where() names, so either certifi flavour works.
+import certifi as _certifi
+_ca_file = _certifi.where()
+if not os.path.isfile(_ca_file):
+    raise SystemExit(f"certifi.where() names {_ca_file}, which does not exist; "
+                     "HTTPS in the frozen app would fail. Install ca-certificates.")
+ca_datas = [(_ca_file, 'certifi')]
+
 a = Analysis(
     # Entry point — climdata_gui/main.py
     ['climdata_gui/main.py'],
@@ -141,7 +153,7 @@ a = Analysis(
 
         # QSS theme loaded by app.py via resource_path("gui/styles/theme.qss")
         ('climdata_gui/gui/styles',  'gui/styles'),
-    ] + collect_data_files('certifi')   # CA bundle — see utils/certs.py
+    ] + collect_data_files('certifi') + ca_datas   # CA bundle — see utils/certs.py
       + hydra_datas + omegaconf_datas + mpl_datas
       + cartopy_datas + pyproj_datas + xclim_datas + climdata_datas
       + google_datas + googleauth_datas + googleoauth_datas

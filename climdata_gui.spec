@@ -1,3 +1,4 @@
+import os
 # -*- mode: python ; coding: utf-8 -*-
 # PyInstaller spec for climdata_gui — macOS arm64 .app bundle
 #
@@ -37,6 +38,18 @@ rasterio_datas,     rasterio_bins,     rasterio_hidden     = collect_all('raster
 cfxarray_datas,     cfxarray_bins,     cfxarray_hidden     = collect_all('cf_xarray')
 yamale_datas,       yamale_bins,       yamale_hidden       = collect_all('yamale')
 
+# CA bundle for utils/certs.py, shipped as certifi/cacert.pem. conda-forge's
+# certifi no longer carries its own cacert.pem: where() points at the
+# ca-certificates file (Library/ssl/cacert.pem on Windows, ssl/cacert.pem
+# elsewhere), which collect_data_files('certifi') does not pick up. Bundle
+# whichever file where() names, so either certifi flavour works.
+import certifi as _certifi
+_ca_file = _certifi.where()
+if not os.path.isfile(_ca_file):
+    raise SystemExit(f"certifi.where() names {_ca_file}, which does not exist; "
+                     "HTTPS in the frozen app would fail. Install ca-certificates.")
+ca_datas = [(_ca_file, 'certifi')]
+
 a = Analysis(
     # Entry point — climdata_gui/main.py
     ['climdata_gui/main.py'],
@@ -66,7 +79,7 @@ a = Analysis(
 
         # QSS theme loaded by app.py via resource_path("gui/styles/theme.qss")
         ('climdata_gui/gui/styles',  'gui/styles'),
-    ] + collect_data_files('certifi')   # CA bundle — see utils/certs.py
+    ] + collect_data_files('certifi') + ca_datas   # CA bundle — see utils/certs.py
       + hydra_datas + omegaconf_datas + mpl_datas
       + cartopy_datas + pyproj_datas + xclim_datas + climdata_datas
       + google_datas + googleauth_datas + googleoauth_datas

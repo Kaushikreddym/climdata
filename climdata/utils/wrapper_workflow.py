@@ -82,6 +82,40 @@ _FAIR_DEFAULTS = {
     "creator": None, "license": None, "zip": False,
 }
 
+def _coord(v) -> str:
+    """A coordinate as it appears in an output filename: at most 4 decimals (~11 m).
+
+    A box drawn on a map arrives as e.g. ``7.558593750000001``; written out in
+    full, the crate folder plus the file inside it pass Windows' 260-character
+    path limit, and netCDF-C then fails with "Permission denied".
+    """
+    try:
+        return str(round(float(v), 4))
+    except (TypeError, ValueError):
+        return str(v)
+
+
+#: Windows' classic path limit (MAX_PATH, 260 including the terminator).
+_WIN_MAX_PATH = 259
+
+
+def _check_path_length(path: Path) -> None:
+    """Fail with a clear message on Windows when ``path`` is too long to write.
+
+    netCDF-C does not use long-path APIs, so a path past MAX_PATH surfaces as a
+    misleading ``PermissionError`` even with long paths enabled in Windows.
+    """
+    if os.name != "nt":
+        return
+    full = str(Path(path).resolve())
+    if len(full) > _WIN_MAX_PATH:
+        raise OSError(
+            f"Output path is {len(full)} characters, over Windows' {_WIN_MAX_PATH}-character "
+            f"limit: {full}\nChoose a shorter output directory, or shorten "
+            "output.filename_nc / output.filename_csv in the configuration."
+        )
+
+
 #: Providers ``ClimateExtractor.extract()`` knows how to drive, for error messages.
 _EXTRACTABLE = (
     "MSWX", "CMIP", "POWER", "DWD", "HYRAS", "HOSTRADA",
@@ -502,6 +536,10 @@ class ClimateExtractor:
         # ------------------------
         # Format lat/lon strings
         # ------------------------
+        if lat_min is not None:
+            lat_min, lat_max = _coord(lat_min), _coord(lat_max)
+        if lon_min is not None:
+            lon_min, lon_max = _coord(lon_min), _coord(lon_max)
         if lat_min is None:
             lat_str = lat_range = "unknown"
         elif lat_min == lat_max:
@@ -575,12 +613,12 @@ class ClimateExtractor:
         # --------------------------------
         if cfg.lat is not None and cfg.lon is not None:
             lat_range = lon_range = None   # single point
-            lat_str = str(cfg.lat)
-            lon_str = str(cfg.lon)
+            lat_str = _coord(cfg.lat)
+            lon_str = _coord(cfg.lon)
         elif cfg.region is not None:
             b = cfg.bounds[cfg.region]
-            lat_min, lat_max = b["lat_min"], b["lat_max"]
-            lon_min, lon_max = b["lon_min"], b["lon_max"]
+            lat_min, lat_max = _coord(b["lat_min"]), _coord(b["lat_max"])
+            lon_min, lon_max = _coord(b["lon_min"]), _coord(b["lon_max"])
 
             lat_str = f"{lat_min}_{lat_max}"
             lon_str = f"{lon_min}_{lon_max}"
@@ -588,10 +626,12 @@ class ClimateExtractor:
             lon_range = f"{lon_min}-{lon_max}"
         elif (cfg.get("box") or {}).get("lat_min") is not None:
             b = cfg.box
-            lat_str = f"{b.lat_min}_{b.lat_max}"
-            lon_str = f"{b.lon_min}_{b.lon_max}"
-            lat_range = f"{b.lat_min}-{b.lat_max}"
-            lon_range = f"{b.lon_min}-{b.lon_max}"
+            lat_min, lat_max = _coord(b.lat_min), _coord(b.lat_max)
+            lon_min, lon_max = _coord(b.lon_min), _coord(b.lon_max)
+            lat_str = f"{lat_min}_{lat_max}"
+            lon_str = f"{lon_min}_{lon_max}"
+            lat_range = f"{lat_min}-{lat_max}"
+            lon_range = f"{lon_min}-{lon_max}"
         elif self.current_ds is not None and prov.spatial_coverage(self.current_ds):
             # No spatial selection configured (e.g. an uploaded file): describe the data.
             sc = prov.spatial_coverage(self.current_ds)
@@ -1205,6 +1245,7 @@ class ClimateExtractor:
             if filename is None:
                 raise ValueError("No filename provided and filename_csv is not set")
             crate, path = self._crate_paths(filename) if fair else (None, Path(filename))
+            _check_path_length(path)
             path.parent.mkdir(parents=True, exist_ok=True)
 
             df.to_csv(path, index=False, sep='\t')
@@ -1414,6 +1455,7 @@ class ClimateExtractor:
         fair = self._fair_enabled(fair)
         self._note(fair=fair)
         crate, path = self._crate_paths(filename) if fair else (None, Path(filename))
+        _check_path_length(path)
         path.parent.mkdir(parents=True, exist_ok=True)
 
         # -------------------------------

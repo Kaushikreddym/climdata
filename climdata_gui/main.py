@@ -10,6 +10,14 @@ from __future__ import annotations
 import os
 import sys
 
+# A windowed (console-less) build starts with sys.stdout/sys.stderr = None, in
+# the app and in every worker process it spawns. print() tolerates that, but
+# library code calling sys.stdout.flush() (ISIMIP3BASD's BCSD workers) raises.
+# Module level, so worker processes get it too before freeze_support() runs.
+for _name in ("stdout", "stderr"):
+    if getattr(sys, _name) is None:
+        setattr(sys, _name, open(os.devnull, "w", encoding="utf-8"))
+
 
 def _ensure_on_path() -> None:
     """Make sibling packages (gui/, backend/, ...) importable when launched
