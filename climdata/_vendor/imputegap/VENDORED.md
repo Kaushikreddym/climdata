@@ -36,3 +36,6 @@ algorithms; calling them raises `ModuleNotFoundError`.
   from an installed upstream `imputegap`. A library that fails to load raises
   an `OSError` that names the supported platforms and OpenBLAS.
 - `env/default_values.toml`: plot colours differ from upstream.
+- `algorithms/xgboost.py`: columns without gaps are skipped and a single
+  mask is used for prediction and assignment (pandas >= 3 rejected the
+  upstream code).

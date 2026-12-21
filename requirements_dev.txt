@@ -1,5 +1,6 @@
 # Testing and linting
 pytest
+setuptools       # tests/test_datasets_edge_cases.py checks package discovery
 ruff
 codespell
 ipdb

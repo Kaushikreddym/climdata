@@ -17,6 +17,18 @@ import importlib
 import xarray as xr
 
 
+
+def _unwrap_single_var(result):
+    """Return the lone variable of a one-variable Dataset, else ``result``.
+
+    xclim >= 1.0 indicators return an ``xr.Dataset`` holding a single output
+    variable; earlier versions (and ``xclim.indices`` functions) return an
+    ``xr.DataArray``. Normalising here keeps both working.
+    """
+    if isinstance(result, xr.Dataset) and len(result.data_vars) == 1:
+        return next(iter(result.data_vars.values()))
+    return result
+
 class extreme_index:
     """Evaluate a configured extreme index against a loaded dataset.
 
@@ -90,7 +102,9 @@ class extreme_index:
                     inputs = [self.climate_data[name] for name in link_cfg["inputs"]]
                     module_path, func_name = link_cfg["function_call"].rsplit(".", 1)
                     func = getattr(importlib.import_module(module_path), func_name)
-                    result = func(*inputs, **link_cfg.get("kwargs", {}))
+                    result = _unwrap_single_var(
+                        func(*inputs, **link_cfg.get("kwargs", {}))
+                    )
 
                 # --- Method call on single input ---
                 elif "operation" in link_cfg:
@@ -127,6 +141,7 @@ class extreme_index:
         else:
             result = func(self.climate_data["pr"], **args)
 
+        result = _unwrap_single_var(result)
         if isinstance(result, xr.DataArray):
             result.name = index
 
