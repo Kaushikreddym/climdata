@@ -51,10 +51,16 @@ def xgboost(incomp_data, n_estimators=10, seed=42, logs=True, verbose=True):
     start_time = time.time()  # Record start time
 
     for column in recov_data.columns:
+        # climdata: skip complete columns (pandas >= 3 rejects assigning an
+        # empty prediction array) and use one mask for predict and assign.
+        is_missing = incomp_data[column].isna()
+        if not is_missing.any():
+            continue
+
         model = XGBRegressor(n_estimators=n_estimators, random_state=seed)
 
-        non_missing = recov_data.loc[incomp_data[column].notna()]
-        missing = recov_data.loc[incomp_data[column].isna()]
+        non_missing = recov_data.loc[~is_missing]
+        missing = recov_data.loc[is_missing]
 
         X_train = non_missing.drop(columns=[column])
         y_train = non_missing[column]
@@ -67,7 +73,7 @@ def xgboost(incomp_data, n_estimators=10, seed=42, logs=True, verbose=True):
         predictions = model.predict(X_missing)
 
         # Assign the predicted values
-        recov_data.loc[recov_data[column].isna(), column] = predictions
+        recov_data.loc[is_missing, column] = predictions
 
     end_time = time.time()
     if logs and verbose:

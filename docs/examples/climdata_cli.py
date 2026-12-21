@@ -1,3 +1,7 @@
+# Since climdata 1.1.0 this script is installed as the `climdata` command
+# (climdata/cli.py), so `climdata dataset=mswx ...` does the same thing.
+# It is kept here as a minimal example of driving ClimData from a script.
+
 from climdata import ClimData
 import sys
 
@@ -11,7 +15,7 @@ import sys
 #       lon=13.137 \
 #       time_range.start_date=2000-01-01 \
 #       time_range.end_date=2000-12-31 \
-#       dsinfo.mswx.params.google_service_account=/home/muduchuru/.climdata_conf/service.json \
+#       dsinfo.MSWX.params.google_service_account=/path/to/service.json \
 #       data_dir=./data \
 #       variables=[tas]
 #

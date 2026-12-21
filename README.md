@@ -1,66 +1,59 @@
-# Welcome to climdata
+# climdata
 
-[![DOI](https://zenodo.org/badge/19554926/climdata.svg)](https://zenodo.org/record/19554926)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19554926.svg)](https://doi.org/10.5281/zenodo.19554926)
 [![image](https://img.shields.io/pypi/v/climdata.svg)](https://pypi.python.org/pypi/climdata)
 [![image](https://img.shields.io/conda/vn/conda-forge/climdata.svg)](https://anaconda.org/conda-forge/climdata)
 
-# ClimData — Quickstart & Overview
-
-ClimData provides a unified interface for extracting climate data from multiple providers (MSWX, CMIP, POWER, DWD, HYRAS), computing extreme indices, and converting results to tabular form. The ClimData (or ClimateExtractor) class is central: it manages configuration, extraction, index computation, and common I/O.
+climdata provides one interface for extracting climate data from many providers
+(MSWX, CMIP6, NASA POWER, DWD, HYRAS, ERA5, W5E5, NEX-GDDP and more), computing
+extreme indices, and converting results to tabular form. The `ClimData` class is
+central: it manages configuration, extraction, index computation and I/O.
 
 ## Key features
-- Provider-agnostic extraction (point / region / shapefile)
+
+- Provider-agnostic extraction for a point, a bounding box or a shapefile
 - Unit normalization via xclim
-- Compute extreme indices using package indices
-- Convert xarray Datasets → long-form pandas DataFrames
-- Simple workflow runner for chained actions
+- Extreme indices, bias correction (BCSD) and gap filling
+- Long-form pandas DataFrames from xarray Datasets
+- A workflow runner for chained actions, configured with Hydra
+- FAIR output crates that record provenance
 
 ## Installation
 
-1) Create and activate a conda environment:
+climdata needs Python 3.10 or newer.
+
 ```bash
-# create
 conda create -n climdata python=3.11 -y
-
-# activate
 conda activate climdata
-```
 
-2) Install via pip (PyPI, if available) or from source:
-```bash
-# from PyPI
-pip install climdata
+# conda-only: xesmf needs the ESMF C library, which pip cannot install
+conda install -c conda-forge xesmf
 
-# or from local source (editable)
-git clone <repo-url>
-cd climdata
+pip install climdata                # from PyPI
+# or, from a clone of this repository:
 pip install -e .
 ```
 
-Install optional extras as needed (e.g., xclim, shapely, hydra, dask):
-```bash
-pip install xarray xclim shapely hydra-core dask "pandas>=1.5"
-```
+`xesmf` is used for conservative regridding and BCSD bias correction
+(`climdata.sdba`). Everything else works without it.
 
-### Optional: Imputation Dependencies
-
-If you need the **imputation functionality** (gap filling with ML models), install PyTorch and related packages:
+Optional extras:
 
 ```bash
-# Install PyTorch CPU version (recommended for most users)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
-
-# Install additional ML packages for imputation
-pip install torch-cluster -f https://data.pyg.org/whl/torch-2.3.1+cpu.html
-pip install pytorch-lightning torchmetrics lightning torchcde reformer-pytorch
-pip install tensorflow darts sktime prophet tsfel tsfresh transformers timm
+pip install "climdata[impute]"   # gap filling with the vendored imputegap
+pip install "climdata[grid]"     # Dask-parallel reprojection (odc-geo)
+pip install "climdata[full]"     # impute + grid + all ML backends
 ```
 
-For GPU support, see [PyTorch installation guide](https://pytorch.org/get-started/locally/).
+`climdata[impute]` provides SoftImpute, CDRec and XGBOOST gap filling. SoftImpute
+and CDRec run on Linux x86-64 only and need OpenBLAS, which conda environments
+include. On macOS, XGBOOST needs `brew install libomp`. BRITS also needs PyTorch, which is
+not a pip extra. See [docs/installation.md](docs/installation.md#imputation-backends).
 
 ## Quick example
+
 ```python
-from climdata import ClimData  # or from climdata.utils.wrapper_workflow import ClimateExtractor
+from climdata import ClimData
 
 overrides = [
     "dataset=mswx",
@@ -73,182 +66,143 @@ overrides = [
     "index=tn10p",
 ]
 
-# initialize
 extractor = ClimData(overrides=overrides)
-
-# extract data (returns xarray.Dataset and updates internal state)
-ds = extractor.extract()
-
-# compute index (uses cfg.index)
-ds_index = extractor.calc_index(ds)
-
-# convert to long-form dataframe and save
+ds = extractor.extract()                 # xarray.Dataset
+ds_index = extractor.calc_index(ds)      # uses cfg.index
 df = extractor.to_dataframe(ds_index)
 extractor.to_csv(df, filename="index.csv")
 ```
 
+The same run from the command line:
+
+```bash
+climdata dataset=mswx lat=52.5 lon=13.4 \
+    time_range.start_date=2014-01-01 time_range.end_date=2014-12-31 \
+    "variables=[tasmin,tasmax,pr]" data_dir=/path/to/data index=tn10p
+```
+
+To see what is available before extracting anything:
+
+```python
+import climdata as cd
+
+cd.list_available_data()
+cd.explore("NEXGDDP")
+cd.find(variable="pr", frequency="daily")
+```
+
 ## Workflow runner
+
 Use `run_workflow` for multi-step sequences:
+
 ```python
 result = extractor.run_workflow(actions=["extract", "calc_index", "to_dataframe", "to_csv"])
 ```
-`WorkflowResult` contains produced dataset(s), dataframe(s), and filenames.
 
-## Documentation & API
-- See API docs under `docs/api/` for detailed descriptions of ClimData/ClimateExtractor methods.
-- Examples and notebooks are under `examples/`.
+`WorkflowResult` holds the dataset(s), dataframe(s) and filenames produced.
+
+## Documentation
+
+- Full documentation: https://Kaushikreddym.github.io/climdata
+- API reference: [docs/api.md](docs/api.md)
+- Example notebooks: [docs/examples/](docs/examples/)
+- Default configuration: [climdata/conf/](climdata/conf/)
 
 ## Contributing
-- Run tests and lint locally.
-- Follow project coding and documentation conventions; submit PRs with tests.
+
+See [docs/contributing.md](docs/contributing.md). Before opening a pull request, run:
+
+```bash
+pip install -r requirements_dev.txt
+ruff check .
+pytest
+```
 
 ## Citation
 
-If you use **climdata** in your research or projects, please cite it using the following formats:
+If you use climdata in your research, please cite it. GitHub's "Cite this
+repository" button reads [CITATION.cff](CITATION.cff).
 
-### BibTeX
+**DOI:** https://doi.org/10.5281/zenodo.19554926
+
 ```bibtex
-@software{muduchuru2024climdata,
-  title={climdata: Automated Climate Data Extraction and Processing},
-  author={Muduchuru, Kaushik},
-  year={2024},
-  version={0.5.0},
-  url={https://github.com/Kaushikreddym/climdata},
-  note={Available at https://Kaushikreddym.github.io/climdata}
+@software{muduchuru_climdata,
+  title   = {climdata: Automated Climate Data Extraction and Processing},
+  author  = {Muduchuru, Kaushik},
+  year    = {2026},
+  version = {1.1.0},
+  doi     = {10.5281/zenodo.19554926},
+  url     = {https://github.com/Kaushikreddym/climdata}
 }
 ```
 
-### APA
-Muduchuru, K. (2024). climdata: Automated climate data extraction and processing (v0.5.0). Retrieved from https://github.com/Kaushikreddym/climdata
+Muduchuru, K. (2026). *climdata: Automated climate data extraction and
+processing* (v1.1.0). https://doi.org/10.5281/zenodo.19554926
 
-### Citation.cff Format
-Our repository includes a `CITATION.cff` file. GitHub will automatically show a "Cite this repository" button with ready-to-use citation formats.
+## Acknowledgements
 
-### DOI (Zenodo)
-[![DOI](https://zenodo.org/badge/19554926/climdata.svg)](https://zenodo.org/record/19554926)
+climdata is developed within FAIRagro, funded by the Deutsche
+Forschungsgemeinschaft (DFG, German Research Foundation), project number
+501899475.
 
-**DOI**: https://doi.org/10.5281/zenodo.19554926  
-**Zenodo Record**: https://zenodo.org/record/19554926
+## Licensing
 
-For archival setup details, see [Zenodo & DOI Guide](docs/zenodo_guide.md).
+Code, vendored code and data are under different terms:
 
----
+- **climdata code:** MIT. See [LICENSE](LICENSE).
+- **Vendored code:** keeps its own licence.
+  - `climdata/_vendor/isimip3basd` is AGPL-3.0, see its [LICENSE.txt](climdata/_vendor/isimip3basd/LICENSE.txt).
+  - `climdata/_vendor/imputegap` is a trimmed copy of ImputeGAP 1.1.1 (MIT), see its [LICENSE.txt](climdata/_vendor/imputegap/LICENSE.txt) and [VENDORED.md](climdata/_vendor/imputegap/VENDORED.md).
+- **Data:** climdata only downloads data, and every dataset stays under its
+  provider's licence and terms of use. You are responsible for following them.
+  In particular:
 
-## License
-Refer to the repository LICENSE file for terms.
+### MSWX: non-commercial use only
 
-### ⚡️ Tip
+**MSWX** (Multi-Source Weather) is released under the **CC BY-NC 4.0** licence.
 
-- Make sure `yq` is installed:
-  ```bash
-  brew install yq   # macOS
-  # OR
-  pip install yq
-  ```
+- Allowed: academic research, non-profit scientific studies, personal
+  projects, non-commercial government or NGO applications.
+- Not allowed: commercial use, products or for-profit services.
 
-- To see available variables for a specific dataset (for example `mswx`), run:
-  ```bash
-  python download_location.py --cfg job | yq '.mappings.mswx.variables | keys'
-  ```
+To access MSWX data:
 
----
+1. Visit [https://www.gloh2o.org/mswx/](https://www.gloh2o.org/mswx/).
+2. Submit a data request for non-commercial use.
+3. Once approved, set up a Google Drive service account as described below.
 
----
+By using MSWX through climdata you agree to the CC BY-NC 4.0 terms.
 
-## ⚙️ **Key Features**
+## Credentials
 
-- **Supports multiple weather data providers**
-- **Uses `xarray` for robust gridded data extraction**
-- **Handles curvilinear and rectilinear grids**
-- **Uses a Google Drive Service Account for secure downloads**
-- **Easily reproducible runs using Hydra**
+### Google Drive service account (MSWX)
 
----
-## ⚖️ Data Licensing & Access
+climdata downloads MSWX files from a shared Google Drive folder using a
+**service account**.
 
-### MSWX Dataset — Non-Commercial Use Only
+1. In the [Google Cloud Console](https://console.cloud.google.com/), create a
+   project (Select Project, then New Project).
+2. Under **APIs & Services → Library**, enable the **Google Drive API**.
+3. Under **IAM & Admin → Service Accounts**, create a service account. No roles
+   are needed for read-only Drive access.
+4. Open the account, go to **Keys → Add Key → Create new key**, and choose
+   **JSON**.
+5. Store the key **outside the repository** and point climdata at it, for example
+   `dsinfo.MSWX.params.google_service_account=/path/to/service.json`.
 
-**MSWX** (Multi-Source Weather) is released under the **CC BY-NC 4.0 license**. This means:
+> Never commit a service-account key. `climdata/conf/service.json` is gitignored,
+> but a key outside the repository is safer.
 
-✅ **Allowed uses:**
-- Academic research
-- Non-profit scientific studies
-- Personal projects
-- Government or NGO applications (non-commercial)
+### Copernicus CDS API key (ERA5)
 
-❌ **Not allowed:**
-- Commercial use or products
-- For-profit services
+1. Create an account on the
+   [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/).
+2. Accept the licence on the ERA5 dataset page you want to use.
+3. Copy your API key from your CDS profile into `~/.cdsapirc`:
 
-**To access MSWX data:**
-1. Visit [https://www.gloh2o.org/mswx/](https://www.gloh2o.org/mswx/)
-2. Submit a data request for non-commercial use
-3. Once approved, follow the Google Drive API setup below to configure climdata
-
-> ⚠️ **Important:** By using MSWX via climdata, you agree to the CC BY-NC 4.0 license terms. Unauthorized commercial use is prohibited.
-
----
-
-## 📡 Google Drive API Setup
-
-This project uses the **Google Drive API** with a **Service Account** to securely download weather data files from a shared Google Drive folder.
-
-Follow these steps to set it up correctly:
-
----
-
-### ✅ 1. Create a Google Cloud Project
-
-- Go to [Google Cloud Console](https://console.cloud.google.com/).
-- Click **“Select Project”** → **“New Project”**.
-- Enter a project name (e.g. `WeatherDataDownloader`).
-- Click **“Create”**.
-
----
-
-### ✅ 2. Enable the Google Drive API
-
-- In the left sidebar, go to **APIs & Services → Library**.
-- Search for **“Google Drive API”**.
-- Click it, then click **“Enable”**.
-
----
-
-### ✅ 3. Create a Service Account
-
-- Go to **IAM & Admin → Service Accounts**.
-- Click **“Create Service Account”**.
-- Enter a name (e.g. `weather-downloader-sa`).
-- Click **“Create and Continue”**. You can skip assigning roles for read-only Drive access.
-- Click **“Done”** to finish.
-
----
-
-### ✅ 4. Create and Download a JSON Key
-
-- After creating the Service Account, click on its email address to open its details.
-- Go to the **“Keys”** tab.
-- Click **“Add Key” → “Create new key”** → choose **`JSON`** → click **“Create”**.
-- A `.json` key file will download automatically. **Store it securely!**
-
-### ✅ 5. Store the JSON Key Securely
-
-- Place the downloaded `.json` key in the conf folder with the name service.json. 
-
-
-## Setup Instructions from ERA5 api
-
-### 1. CDS API Key Setup
-
-1. Create a free account on the
-[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/user/register)
-2. Once logged in, go to your [user profile](https://cds.climate.copernicus.eu/user)
-3. Click on the "Show API key" button
-4. Create the file `~/.cdsapirc` with the following content:
-
-   ```bash
-   url: https://cds.climate.copernicus.eu/api/v2
-   key: <your-api-key-here>
+   ```text
+   url: https://cds.climate.copernicus.eu/api
+   key: <your-api-key>
    ```
 
-5. Make sure the file has the correct permissions: `chmod 600 ~/.cdsapirc`
+4. Restrict its permissions: `chmod 600 ~/.cdsapirc`.

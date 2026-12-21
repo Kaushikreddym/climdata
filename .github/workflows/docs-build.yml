@@ -26,14 +26,10 @@ jobs:
             - name: Install dependencies
               run: |
                   python -m pip install --upgrade pip
-                  pip install --no-cache-dir Cython numpy
-                  pip install -r requirements.txt -r requirements_dev.txt
-                  pip install . --no-build-isolation
+                  pip install -r requirements_dev.txt
+                  pip install ".[impute]"
             - name: Discover typos with codespell
-              run: codespell --skip="*.csv,*.geojson,*.json,*.js,*.html,*cff,*.pdf,*.yaml,*.ipynb,./.git" --ignore-words-list="aci,acount,hist"
-            - name: PKG-TEST
-              run: |
-                  python -m unittest discover tests/
+              run: codespell --skip="*.csv,*.geojson,*.json,*.js,*.css,*.html,*cff,*.pdf,*.yaml,*.ipynb,*.spec,./.git,./build,./dist,*.egg-info,./climdata/_vendor,./climdata_gui/resources" --ignore-words-list="aci,acount,hist,nd,datas"
             - name: Build docs
               run: |
                   mkdocs build

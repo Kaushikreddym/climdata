@@ -12,7 +12,6 @@ the caller from a service-account key.
 
 import os
 import io
-import warnings
 
 try:
     from google.oauth2 import service_account  # noqa: F401 — re-exported for callers
@@ -21,7 +20,6 @@ try:
 except ImportError:
     pass
 
-warnings.filterwarnings("ignore", category=Warning)
 
 
 def list_drive_files(folder_id, service):

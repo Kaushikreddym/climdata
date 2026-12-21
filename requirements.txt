@@ -1,89 +1,60 @@
+# Runtime dependencies of climdata (read by pyproject.toml as dynamic deps).
+# Development and docs tools live in requirements_dev.txt.
+
 # Core scientific stack
-# ipython
-# jupyter
-openpyxl
+numpy
 pandas
+scipy
+xarray
+dask[complete]
+matplotlib
+cartopy
+tqdm
+
+# Geospatial
 geopandas
+shapely
 rioxarray
 rasterio
 pyproj
 affine
-dask[complete]
-cartopy
-colormaps
-matplotlib
-scipy
-# h5netcdf
-# netCDF4
-pymannkendall
-tqdm
-zarr
-# ipyleaflet
-wetterdienst
-pint-pandas
-cdsapi
-isimip-client
 
-# Workflow + config
-hydra-core
+# File formats and remote storage
+netCDF4          # engine="netcdf4" (HYRAS, HOSTRADA)
+h5netcdf         # engine="h5netcdf" (NEXGDDP, MSWX)
+zarr
+fsspec
+gcsfs            # CMIP6 Zarr stores on Google Cloud via intake-esm
 aiohttp
 requests
-gcsfs
-dask-jobqueue
-seaborn
+urllib3
 
-# Earth Engine / remote sensing
-earthengine-api
-geemap
-xarray
-xesmf
+# Data providers
+wetterdienst
+cdsapi
+isimip-client
 intake
 intake-esm
-
-# Climate/statistics packages
-xsdba 
-xclim
-pyarrow
-fastparquet
-
-# ML stack — all optional, install manually if needed
-# pip install scikit-learn mlflow xgboost optuna
-
-# Dev tools
-gitpython
-beautifulsoup4
 google-auth
 google-api-python-client
-# ipdb
 
-# Basic dependencies for vendorized imputegap (non-ML parts)
-# NOTE: pycatch22 is NOT listed here — it cannot be reliably installed via pip
-# on all platforms.  Install it with conda before using imputation:
-#   conda install -c conda-forge pycatch22
-# All other imputation extras are available via:
-#   pip install climdata[impute]        # base imputation stack
-#   pip install climdata[torch]         # PyTorch-based methods (BRITS, GRIN, etc.)
-#   pip install climdata[ml]            # scikit-learn / mlflow / xgboost / optuna
-#   pip install climdata[impute,torch,ml]  # everything
-toml
-pytest
-xlsxwriter
-types-toml
-types-setuptools
-wheel
-statsmodels
-plotly
-ujson
-ipdb
-tables
-# Optional imputation backends — install via: pip install climdata[impute,torch,ml]
-pyqt5
+# Configuration
+hydra-core
+omegaconf
+pyyaml
 
-# Note: PyTorch packages (torch, torchvision, torchaudio, torch-geometric, etc.) 
-# and TensorFlow are OPTIONAL and only needed for advanced imputation functionality.
-# To install them with CPU support, run:
-#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
-#   pip install torch-cluster -f https://data.pyg.org/whl/torch-2.3.1+cpu.html
-#   pip install pytorch-lightning torchmetrics lightning torchcde reformer-pytorch
-#   pip install tensorflow darts sktime prophet tsfel tsfresh transformers timm
-# For full imputation support, see: docs/installation.md#optional-imputation-dependencies
+# Climate science
+xclim
+xsdba
+cf_xarray
+# xesmf is conda-only (needs the ESMF C library, which pip cannot provide):
+#   conda install -c conda-forge xesmf
+
+# Optional extras (see pyproject.toml):
+#   pip install climdata[impute]   # gap filling: scikit-learn, toml, ujson, xgboost
+#   pip install climdata[grid]     # dask-parallel reprojection (odc-geo)
+#   pip install climdata[full]     # impute + grid
+#
+# Not installable as pip extras; install manually when needed:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# See docs/installation.md for the full imputation setup.

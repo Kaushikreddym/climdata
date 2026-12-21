@@ -37,7 +37,6 @@ import numpy as np
 from pathlib import Path
 from typing import Optional, Union, Dict, List
 import shutil
-import warnings
 import subprocess
 import os
 
@@ -55,7 +54,6 @@ except ImportError:
     IRIS_AVAILABLE = False
     iris = None
 
-warnings.filterwarnings("ignore", category=Warning)
 
 
 # ---------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 import time
-from imputegap.wrapper.AlgoPython.BRITS.runnerBRITS import brits_recovery
+from climdata._vendor.imputegap.wrapper.AlgoPython.BRITS.runnerBRITS import brits_recovery
 
 
 def brits(incomp_data, model="brits", epoch=10, batch_size=7, nbr_features=1, hidden_layers=64, seq_length=32, num_workers=0, tr_ratio=0.9, logs=True, verbose=True):

@@ -31,19 +31,6 @@ except ImportError:
     TimeSeries = None
 
 try:
-    import pycatch22  # noqa: F401
-    _PYCATCH22_AVAILABLE = True
-except ImportError:
-    _PYCATCH22_AVAILABLE = False
-    warnings.warn(
-        "[climdata.impute] pycatch22 is not installed. "
-        "Some imputation feature-extraction methods will be unavailable. "
-        "Install it with: conda install -c conda-forge pycatch22",
-        ImportWarning,
-        stacklevel=2,
-    )
-
-try:
     from sklearn.metrics import mean_squared_error, mean_absolute_error
     _SKLEARN_AVAILABLE = True
 except ImportError:
@@ -175,15 +162,16 @@ class Imputer:
         da = self.ds[self.variables].to_array("variable")
         # dims: (variable, time, lat, lon)
 
+        # time last, so each row of the reshaped matrix is one grid-cell series
         da = da.transpose(
             "variable",
-            self.time_dim,
             self.lat_dim,
             self.lon_dim,
+            self.time_dim,
         )
 
         data = da.values
-        n_var, t, n_lat, n_lon = data.shape
+        n_var, n_lat, n_lon, t = data.shape
 
         self.shape_info = {
             "variables": np.array(self.variables, dtype=object),
@@ -202,12 +190,22 @@ class Imputer:
 
         self.mask = np.isnan(data_2d)
 
+        # NaN-aware z-score per series. imputegap's own z_score uses
+        # scipy.stats.zscore with nan_policy="propagate", which turns any
+        # series containing a gap into all-NaN.
+        if self.normalize:
+            mu = np.nanmean(data_2d, axis=1, keepdims=True)
+            sd = np.nanstd(data_2d, axis=1, keepdims=True)
+            sd = np.where((sd == 0) | ~np.isfinite(sd), 1.0, sd)
+            mu = np.where(np.isfinite(mu), mu, 0.0)
+            self._norm = (mu, sd)
+            data_2d = (data_2d - mu) / sd
+        else:
+            self._norm = None
+
         ts = TimeSeries()
         ts.data = data_2d
         ts.n_series, ts.seq_len = ts.data.shape
-
-        if self.normalize:
-            ts.normalize(normalizer="z_score")
 
         self.ts = ts
     def _from_timeseries(self, data_2d):
@@ -319,10 +317,9 @@ class Imputer:
         imputer.impute()
         rec = imputer.recov_data
 
-        if self.normalize:
-            mean = self.ts.data.mean(axis=1, keepdims=True)
-            std = self.ts.data.std(axis=1, keepdims=True)
-            rec = rec * std + mean
+        if self._norm is not None:
+            mu, sd = self._norm
+            rec = rec * sd + mu
 
         self.recovered_ds = self._from_timeseries(rec)
         return self.recovered_ds

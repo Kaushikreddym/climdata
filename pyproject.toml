@@ -1,32 +1,30 @@
 [project]
 name = "climdata"
-version = "1.0.1"
+version = "1.1.0"
 dynamic = [
     "dependencies",
 ]
 description = "This project automates the fetching and extraction of weather data from multiple sources — such as MSWX, DWD HYRAS, ERA5-Land, NASA-NEX-GDDP, and more — for a given location and time range."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 keywords = [
     "climdata",
 ]
-license = {text = "MIT License"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
   {name = "Kaushik Muduchuru", email = "kaushik.reddy.m@gmail.com"},
 ]
 classifiers = [
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
 
 [project.entry-points."console_scripts"]
-climdata = "climdata.main:run"
+climdata = "climdata.cli:run"
 
 [project.optional-dependencies]
 # pip install climdata[grid]
@@ -36,40 +34,35 @@ grid = [
     "odc-geo>=0.4",
 ]
 
-# pip install climdata[full]
-# Includes all optional imputation and ML backends.
-# NOTE: pycatch22 and PyTorch are NOT included here — install them separately:
-#   conda install -c conda-forge pycatch22
-#   pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu
-#   pip install torch-cluster -f https://data.pyg.org/whl/torch-2.3.1+cpu.html
-full = [
+# pip install climdata[impute]
+# Gap filling with the vendored imputegap: SoftImpute, CDRec, XGBOOST.
+# BRITS additionally needs PyTorch, which is NOT a pip extra; install it with:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+impute = [
     "scikit-learn",
-    "mlflow",
-    "xgboost",
-    "optuna",
-    "shap",
-    "scikit-optimize",
-    "pyswarms",
-    "statsmodels",
-    "MissForest",
-    "lightgbm",
-    "einops",
-    "ray",
-    "fire",
-    "fastdtw",
-    "pytorch-lightning",
-    "torchmetrics",
     "toml",
+    "ujson",
+    "xgboost",
+]
+
+# pip install climdata[full]
+full = [
+    "climdata[impute,grid]",
 ]
 
 
 [tool]
 
 [tool.setuptools.packages.find]
-include = ["climdata*"]
+include = ["climdata", "climdata.*"]  # not "climdata*": that also matches climdata_gui
 # sdba_usecase holds the research scripts, notebooks and geopackage behind the
 # BCSD example. Kept in the repository for provenance, kept out of the wheel.
-exclude = ["docs*", "climdata.sdba_usecase*"]
+exclude = [
+    "docs*",
+    "climdata.sdba_usecase*",
+    # untracked leftovers of trimmed imputegap algorithms in local checkouts
+    "climdata._vendor.imputegap.wrapper.AlgoPython.GRIN*",
+]
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}
@@ -78,14 +71,18 @@ dependencies = {file = ["requirements.txt"]}
 include-package-data = true
 
 [tool.setuptools.package-data]
-climdata = ["conf/**/*"]
-
-[tool.distutils.bdist_wheel]
-universal = true
-
+climdata = [
+    "conf/**/*",
+    # vendored imputegap runtime files (CDRec / SoftImpute)
+    "_vendor/imputegap/env/default_values.toml",
+    "_vendor/imputegap/algorithms/lib/lib_cdrec.so",
+    "_vendor/imputegap/algorithms/lib/lib_cdrec.dylib",
+    "_vendor/imputegap/algorithms/lib/lib_soft_impute.so",
+    "_vendor/imputegap/algorithms/lib/lib_soft_impute.dylib",
+]
 
 [tool.bumpversion]
-current_version = "1.0.1"
+current_version = "1.1.0"
 commit = true
 tag = true
 
@@ -99,12 +96,31 @@ filename = "climdata/__init__.py"
 search = '__version__ = "{current_version}"'
 replace = '__version__ = "{new_version}"'
 
+[[tool.bumpversion.files]]
+filename = "CITATION.cff"
+search = "version: {current_version}"
+replace = "version: {new_version}"
 
-[tool.flake8]
-exclude = [
-    "docs",
+[[tool.bumpversion.files]]
+filename = "codemeta.json"
+search = '"version": "{current_version}"'
+replace = '"version": "{new_version}"'
+
+
+[tool.ruff]
+line-length = 88
+extend-exclude = [
+    "build",
+    "dist",
+    "climdata/_vendor",
+    "climdata/sdba_usecase",
+    "climdata_gui/pyside-setup",
+    "*.ipynb",
 ]
-max-line-length = 88
+
+[tool.ruff.lint]
+# Syntax errors and pyflakes (unused imports/variables, undefined names).
+select = ["E9", "F"]
 
 
 [project.urls]
@@ -114,5 +130,5 @@ DOI = "https://doi.org/10.5281/zenodo.19554926"
 Zenodo = "https://zenodo.org/record/19554926"
 
 [build-system]
-requires = ["setuptools>=64", "setuptools_scm>=8"]
+requires = ["setuptools>=77", "setuptools_scm>=8"]
 build-backend = "setuptools.build_meta"

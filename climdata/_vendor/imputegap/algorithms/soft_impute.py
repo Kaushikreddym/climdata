@@ -1,7 +1,7 @@
 import time
 import ctypes as __native_c_types_import;
 
-from imputegap.tools import utils
+from climdata._vendor.imputegap.tools import utils
 
 def native_soft_impute(__py_matrix, __py_max_rank, __verbose=True):
     """

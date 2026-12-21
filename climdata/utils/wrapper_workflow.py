@@ -25,7 +25,6 @@ import numpy as np
 import xarray as xr
 from pathlib import Path
 import warnings
-warnings.filterwarnings("default")
 from dataclasses import dataclass
 from typing import Optional, List, Dict
 from functools import wraps
@@ -34,7 +33,6 @@ import xclim
 import climdata
 from climdata.utils.config import _ensure_local_conf
 from climdata.extremes.indices import extreme_index
-from climdata.impute.impute_xarray import Imputer
 from climdata.utils import provenance as prov
     
 from hydra import initialize_config_dir, compose
@@ -1921,6 +1919,10 @@ class ClimateExtractor:
         lat_dim = cfg.dsinfo[cfg.dataset.upper()].get("lat_dim", "lat")
         lon_dim = cfg.dsinfo[cfg.dataset.upper()].get("lon_dim", "lon")
         # epochs = impute_cfg[method].get("epochs", 300)
+
+        # Imported here so `import climdata` does not load the vendored
+        # imputegap (and its optional-dependency warnings) unless needed.
+        from climdata.impute.impute_xarray import Imputer
 
         # run imputer (Imputer expects dims (time, lat, lon))
         imputer = Imputer(

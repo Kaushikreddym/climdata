@@ -63,7 +63,7 @@ Ready to contribute? Here's how to set up climdata for local development.
     ```shell
     $ mkvirtualenv climdata
     $ cd climdata/
-    $ python setup.py develop
+    $ pip install -e . -r requirements_dev.txt
     ```
 
 4.  Create a branch for local development:
@@ -74,16 +74,17 @@ Ready to contribute? Here's how to set up climdata for local development.
 
     Now you can make your changes locally.
 
-5.  When you're done making changes, check that your changes pass flake8
-    and the tests, including testing other Python versions with tox:
+5.  When you're done making changes, check that they pass ruff and the
+    tests:
 
     ```shell
-    $ flake8 climdata tests
-    $ python setup.py test or pytest
-    $ tox
+    $ ruff check .
+    $ pytest
     ```
 
-    To get flake8 and tox, just pip install them into your virtualenv.
+    Both tools are in `requirements_dev.txt`. Tests in
+    `tests/test_datasets_extraction.py` need network access or local data
+    and may fail offline.
 
 6.  Commit your changes and push your branch to GitHub:
 

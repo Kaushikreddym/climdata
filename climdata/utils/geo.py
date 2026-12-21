@@ -11,7 +11,7 @@ convention, and keeps the dataset's own coordinate order.
 from __future__ import annotations
 
 import logging
-from typing import Mapping, Optional, Tuple
+from typing import Mapping, Optional
 
 import numpy as np
 import xarray as xr

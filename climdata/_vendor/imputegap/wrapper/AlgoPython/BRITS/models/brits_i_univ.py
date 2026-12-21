@@ -14,7 +14,7 @@ import torch.nn as nn
 
 from torch.autograd import Variable
 
-import imputegap.wrapper.AlgoPython.BRITS.models.rits_i_univ as rits_i_univ
+import climdata._vendor.imputegap.wrapper.AlgoPython.BRITS.models.rits_i_univ as rits_i_univ
 
 
 class Model(nn.Module):

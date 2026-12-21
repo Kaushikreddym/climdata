@@ -6,7 +6,7 @@ from torch.autograd import Variable
 
 
 
-import imputegap.wrapper.AlgoPython.BRITS.models.rits as rits
+import climdata._vendor.imputegap.wrapper.AlgoPython.BRITS.models.rits as rits
 
 
 class Model(nn.Module):

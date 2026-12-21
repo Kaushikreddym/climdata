@@ -33,37 +33,46 @@ Most providers work with the base install. These add capability:
 
 | Extra | Command | Enables |
 |---|---|---|
+| Imputation | `pip install climdata[impute]` | Gap filling with the vendored imputegap |
 | Regridding (Dask) | `pip install climdata[grid]` | Parallel reprojection via `odc-geo` |
-| Conservative regridding | `conda install -c conda-forge xesmf` | Area-weighted regridding, and BCSD |
-| Plotting | `conda install -c conda-forge cartopy matplotlib` | `plot_map` and `extractor.plot` |
-| CMIP6 cloud | `pip install intake intake-esm` | `dataset=cmip` |
-| ISIMIP | `pip install isimip-client` | `w5e5`, `cmip_w5e5`, `agri_isimip` |
-| DWD stations | `pip install wetterdienst` | `dataset=dwd` |
-| ERA5 | `pip install cdsapi` | `climdata.ERA5` |
+| Everything optional | `pip install climdata[full]` | `impute` + `grid` + all ML backends |
+| Conservative regridding (conda only) | `conda install -c conda-forge xesmf` | Area-weighted regridding, and BCSD. Not installable with pip: it needs the ESMF C library |
 | Bias correction | `conda install -c conda-forge iris` | `climdata.sdba` |
+
+The provider clients (intake-esm, isimip-client, wetterdienst, cdsapi) and the
+plotting stack (cartopy, matplotlib) are part of the base install.
 
 ### Imputation backends
 
-Gap filling with the matrix-completion methods (`SoftImpute`, `CDRec`) works out
-of the box. The neural methods need PyTorch, which climdata does not install by
-default because it is large and platform-specific:
+climdata fills gaps with four methods from a vendored copy of
+[ImputeGAP](https://github.com/eXascaleInfolab/ImputeGAP) 1.1.1:
+
+| Method | Needs | Platforms |
+|---|---|---|
+| `SoftImpute`, `CDRec` | `pip install climdata[impute]` | Linux x86-64 |
+| `XGBOOST` | `pip install climdata[impute]` | all (macOS: `brew install libomp`) |
+| `BRITS` | `climdata[impute]` + PyTorch | all |
+
+`SoftImpute` and `CDRec` use precompiled C++ libraries that ship with climdata.
+On Linux they need OpenBLAS (`libopenblas.so.0`). Conda environments already
+have it; otherwise run `conda install -c conda-forge libopenblas` or install
+your distribution's OpenBLAS package (for example `apt install libopenblas0`).
+
+They are not available on Windows or macOS; use `XGBOOST` or `BRITS` there.
+The upstream macOS libraries are linked against Homebrew's armadillo 14, and
+Homebrew now ships armadillo 15, so they no longer load.
+
+On macOS, `XGBOOST` needs the OpenMP runtime: `brew install libomp`.
+
+`BRITS` needs PyTorch, which climdata does not install because it is large and
+platform-specific:
 
 ```bash
-# CPU build, sufficient for most gap filling
-pip install torch torchvision torchaudio \
-    --index-url https://download.pytorch.org/whl/cpu
-
-pip install torch-cluster -f https://data.pyg.org/whl/torch-2.3.1+cpu.html
-pip install pytorch-lightning torchmetrics torchcde reformer-pytorch
-
-conda install -c conda-forge pycatch22       # feature extraction
+# CPU build, sufficient for gap filling
+pip install torch --index-url https://download.pytorch.org/whl/cpu
 ```
 
 For GPU builds see the [PyTorch installation guide](https://pytorch.org/get-started/locally/).
-
-`pip install climdata[full]` pulls the remaining ML backends (scikit-learn,
-xgboost, lightgbm, optuna and friends) but deliberately not PyTorch or
-`pycatch22` — install those as above.
 
 ## Credentials
 

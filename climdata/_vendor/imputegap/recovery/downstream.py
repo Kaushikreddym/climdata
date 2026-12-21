@@ -112,7 +112,7 @@ class Downstream:
                 elif x == 1:
                     data = self.recov_data
                 elif x == 2:
-                    from imputegap.recovery.imputation import Imputation
+                    from climdata._vendor.imputegap.recovery.imputation import Imputation
 
                     if baseline is not None:
                         impt = utils.config_impute_algorithm(self.incomp_data, algorithm=baseline)

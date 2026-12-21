@@ -20,10 +20,8 @@ from pathlib import Path
 from datetime import datetime
 from omegaconf import DictConfig
 from typing import Optional, Tuple, Dict, List
-import warnings
 import re
 
-warnings.filterwarnings("ignore", category=Warning)
 
 class CMIPW5E5:
     """Download and assemble ISIMIP3b bias-adjusted CMIP6 projections.
@@ -147,7 +145,7 @@ class CMIPW5E5:
         if start_year < valid_start or end_year > valid_end:
             print(f"⚠️  Warning: Requested time range {start_year}-{end_year} extends beyond")
             print(f"   the typical {period_name} period ({valid_start}-{valid_end}).")
-            print(f"   Data availability may be limited.")
+            print("   Data availability may be limited.")
     
     def get_experiment_ids(self) -> List[str]:
         """Get available CMIP6 experiment IDs from ISIMIP repository.
@@ -287,7 +285,7 @@ class CMIPW5E5:
         Returns:
             None: Paths are appended to :attr:`downloaded_files`.
         """
-        print(f"🔍 Searching for CMIP6 datasets in ISIMIP repository...")
+        print("🔍 Searching for CMIP6 datasets in ISIMIP repository...")
         print(f"   Model: {self.source_id}, Experiment: {self.experiment_id}")
         
         start_date = datetime.fromisoformat(self.cfg.time_range.start_date)
@@ -459,7 +457,7 @@ class CMIPW5E5:
         
         # Add metadata
         self.ds.attrs['source'] = f'CMIP6 {self.source_id} via ISIMIP'
-        self.ds.attrs['dataset'] = f'CMIP6-W5E5'
+        self.ds.attrs['dataset'] = 'CMIP6-W5E5'
         self.ds.attrs['experiment_id'] = self.experiment_id
         self.ds.attrs['source_id'] = self.source_id
         self.ds.attrs['member_id'] = self.member_id

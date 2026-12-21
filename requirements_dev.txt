@@ -1,27 +1,39 @@
+# Testing and linting
+pytest
+setuptools       # tests/test_datasets_edge_cases.py checks package discovery
+ruff
+codespell
+ipdb
+types-toml
+types-setuptools
+
+# Formatting
 black
 black[jupyter]
-build
-bump-my-version
-click
-codespell
-flake8
 
-ipykernel
-livereload
+# Build and release
+build
+wheel
+twine
+bump-my-version
+
+# Docs (mkdocs)
 mkdocs
-mkdocs-git-revision-date-localized-plugin
-mkdocs-git-revision-date-plugin
-mkdocs-jupyter>=0.24.0
 mkdocs-material>=9.1.3
+mkdocs-git-revision-date-plugin
+mkdocs-git-revision-date-localized-plugin
+mkdocs-jupyter>=0.24.0
 mkdocs-pdf-export-plugin
 mkdocstrings[python]>=1.0
+pymdown-extensions
+pygments
+livereload
+watchdog
+click
+
+# Running the example notebooks
+ipykernel
 nbconvert
 nbformat
-pygments
-pymdown-extensions
-pytest
-pytest-runner
-sphinx
-twine
-watchdog
-wheel
+seaborn
+beautifulsoup4
