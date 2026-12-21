@@ -37,7 +37,7 @@ jobs:
 
       - name: Discover typos with codespell
         run: |
-          codespell --skip="*.csv,*.geojson,*.json,*.js,*.html,*cff,./.git" --ignore-words-list="aci,hist" || true
+          codespell --skip="*.csv,*.geojson,*.json,*.js,*.css,*.html,*cff,*.pdf,*.yaml,*.ipynb,*.spec,./.git,./build,./dist,*.egg-info,./climdata/_vendor,./climdata_gui/resources" --ignore-words-list="aci,acount,hist,nd,datas" || true
 
       - name: PKG-TEST
         run: |
