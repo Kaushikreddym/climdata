@@ -44,7 +44,8 @@ theme:
         icon: material/weather-sunny
         name: Light mode
   features:
-    - navigation.sections
+    - navigation.indexes
+    - navigation.prune
     - navigation.top
     - navigation.footer
     - navigation.tracking
@@ -121,7 +122,17 @@ nav:
       - FAIR provenance: examples/fair/fair_provenance.ipynb
       - Bias correction & downscaling: examples/sdba/sdba.ipynb
       - Climate assistant (LLM): examples/llm/orchestrator_demo.ipynb
-  - API reference: api.md
+  - API reference:
+      - api/index.md
+      - Workflow: api/workflow.md
+      - Discovery: api/discovery.md
+      - Dataset providers: api/datasets.md
+      - Extreme indices: api/indices.md
+      - Grid transformation: api/grid.md
+      - Bias correction & downscaling: api/sdba.md
+      - Imputation: api/impute.md
+      - Visualisation: api/viz.md
+      - Climate assistant (LLM): api/llm.md
   - Citing & licence: citing.md
   - FAIRagro: fairagro.md
   - Project:
