@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+**Documentation**:
+
+-   Docs rewritten around ten sections (install, datasets, workflow,
+    configuration, indices, examples, API, citing, FAIRagro). Merged pages:
+    `usage`, `common`, `dataset_catalogue`, `MSWX_guide`, `faq`.
+    `dwd_format_guide` became `crop_model_export` and now documents the
+    `simplace`/`monica` formats that `to_csv` actually supports.
+-   Example notebooks cut from 11 to 8: `mswx_example` merged into Getting
+    started; `multi_dataset_comparison` and `cmip_obs_comparison` merged into
+    Models vs observations (no hvplot/bokeh dependency). The LLM test harness
+    moved to `tests/notebooks/`. Outputs and local paths removed; credentialed
+    cells tagged `requires-credentials`.
+-   Fixed MSWX key overrides in the notebooks (`dsinfo.MSWX`, not
+    `dsinfo.mswx`, which Hydra rejects).
+-   CI: `mkdocs build --strict`; new `notebooks` workflow lints all notebooks,
+    checks credential tags, and executes the reprojection and FAIR notebooks.
+
 ## v1.1.0 - 2026-12-21
 
 **Breaking changes**:

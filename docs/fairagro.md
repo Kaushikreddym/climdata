@@ -1,0 +1,3 @@
+# FAIRagro context
+
+climdata is developed within [FAIRagro](https://fairagro.net), the consortium of Germany's National Research Data Infrastructure (NFDI) for agrosystems science. It is funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation), project number 501899475. climdata gives agricultural and climate-impact researchers reproducible access to weather and climate data. Each output can carry a FAIR RO-Crate that records its source, configuration, processing steps, software versions and checksums. Agricultural models such as SIMPLACE and MONICA can read the exports directly.

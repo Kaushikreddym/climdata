@@ -101,9 +101,15 @@ Ready to contribute? Here's how to set up climdata for local development.
 Before you submit a pull request, check that it meets these guidelines:
 
 1.  The pull request should include tests.
-2.  If the pull request adds functionality, the docs should be updated.
-    Put your new functionality into a function with a docstring, and add
-    the feature to the list in README.rst.
-3.  The pull request should work for Python 3.8 and later, and
-    for PyPy. Check <https://github.com/Kaushikreddym/climdata/pull_requests> and make sure that the tests pass for all
-    supported Python versions.
+2.  If the pull request adds functionality, update the docs and the
+    docstrings (Google style); the API reference is generated from them.
+3.  The pull request should work for Python 3.10 and later.
+4.  Docs must build with `mkdocs build --strict`.
+5.  Example notebooks: one first cell of imports and constants, no saved
+    outputs, no local paths, and cells that need credentials tagged
+    `requires-credentials` and `nbval-skip`. Check with:
+
+    ```bash
+    ruff check docs/examples/*.ipynb docs/examples/*/*.ipynb
+    python scripts/check_notebooks.py
+    ```

@@ -20,10 +20,8 @@ bump-my-version
 # Docs (mkdocs)
 mkdocs
 mkdocs-material>=9.1.3
-mkdocs-git-revision-date-plugin
 mkdocs-git-revision-date-localized-plugin
 mkdocs-jupyter>=0.24.0
-mkdocs-pdf-export-plugin
 mkdocstrings[python]>=1.0
 pymdown-extensions
 pygments
@@ -31,7 +29,8 @@ livereload
 watchdog
 click
 
-# Running the example notebooks
+# Running and testing the example notebooks
+nbval
 ipykernel
 nbconvert
 nbformat
