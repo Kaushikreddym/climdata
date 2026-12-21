@@ -1,6 +1,6 @@
 # Citing & licence
 
-Cite the archived release: DOI [10.5281/zenodo.19554926](https://doi.org/10.5281/zenodo.19554926). GitHub's "Cite this repository" reads [`CITATION.cff`](https://github.com/Kaushikreddym/climdata/blob/main/CITATION.cff).
+Cite the archived release: DOI [10.5281/zenodo.19554925](https://doi.org/10.5281/zenodo.19554925). GitHub's "Cite this repository" reads [`CITATION.cff`](https://github.com/Kaushikreddym/climdata/blob/main/CITATION.cff).
 
 ```bibtex
 @software{muduchuru_climdata,
@@ -8,7 +8,7 @@ Cite the archived release: DOI [10.5281/zenodo.19554926](https://doi.org/10.5281
   author  = {Muduchuru, Kaushik},
   year    = {2026},
   version = {1.2.0},
-  doi     = {10.5281/zenodo.19554926},
+  doi     = {10.5281/zenodo.19554925},
   url     = {https://github.com/Kaushikreddym/climdata}
 }
 ```

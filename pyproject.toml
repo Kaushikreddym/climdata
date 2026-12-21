@@ -130,8 +130,8 @@ select = ["E9", "F"]
 [project.urls]
 Homepage = "https://github.com/Kaushikreddym/climdata"
 Documentation = "https://Kaushikreddym.github.io/climdata"
-DOI = "https://doi.org/10.5281/zenodo.19554926"
-Zenodo = "https://zenodo.org/record/19554926"
+DOI = "https://doi.org/10.5281/zenodo.19554925"
+Zenodo = "https://zenodo.org/record/19554925"
 
 [build-system]
 requires = ["setuptools>=77", "setuptools_scm>=8"]

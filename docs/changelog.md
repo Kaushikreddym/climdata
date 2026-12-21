@@ -1,8 +1,20 @@
 # Changelog
 
-## Unreleased
+## v1.3.0 - 2026-12-21
+
+**Licence**:
+
+-   The package is now declared `MIT AND AGPL-3.0-or-later`. climdata's own
+    code stays MIT; the vendored ISIMIP3BASD used by `climdata.sdba` is
+    AGPL-3.0-or-later. Its two modified files now carry dated modification
+    notices, its README lists every change, and all three licence files ship
+    in the wheel. `CITATION.cff` and `codemeta.json` list both licences.
 
 **Bug fixes**:
+
+-   `xclim` capped below 1.0. xclim 1.0 (Python 3.11+) renamed
+    `xclim.indices` to `xclim.compute`, so `calc_index` failed on fresh
+    installs with `ModuleNotFoundError`.
 
 -   NASA POWER accepts a bounding box, `region` or polygon `aoi`. It used to
     send `latitude=None` to the point API and fail with HTTP 422. Boxes use
@@ -23,8 +35,12 @@
     cells tagged `requires-credentials`.
 -   Fixed MSWX key overrides in the notebooks (`dsinfo.MSWX`, not
     `dsinfo.mswx`, which Hydra rejects).
--   CI: `mkdocs build --strict`; new `notebooks` workflow lints all notebooks,
-    checks credential tags, and executes the reprojection and FAIR notebooks.
+-   API reference split into one page per module group, with a new page for
+    the climate assistant (`climdata.LLM`); sidebar sections now collapse.
+-   Cite the Zenodo concept DOI 10.5281/zenodo.19554925, which always resolves
+    to the latest release.
+-   CI: `mkdocs build --strict`. `scripts/check_notebooks.py` checks notebooks
+    for outputs, local paths and credential tags.
 
 ## v1.1.0 - 2026-12-21
 

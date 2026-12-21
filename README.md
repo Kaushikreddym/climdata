@@ -1,6 +1,6 @@
 # climdata
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19554926.svg)](https://doi.org/10.5281/zenodo.19554926)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19554925.svg)](https://doi.org/10.5281/zenodo.19554925)
 [![PyPI](https://img.shields.io/pypi/v/climdata.svg)](https://pypi.python.org/pypi/climdata)
 [![conda-forge](https://img.shields.io/conda/vn/conda-forge/climdata.svg)](https://anaconda.org/conda-forge/climdata)
 
@@ -41,7 +41,7 @@ df = ex.to_dataframe(ex.calc_index(ds))    # long-form pandas
 
 ## Citation and licence
 
-Cite DOI [10.5281/zenodo.19554926](https://doi.org/10.5281/zenodo.19554926) ([CITATION.cff](CITATION.cff)).
+Cite DOI [10.5281/zenodo.19554925](https://doi.org/10.5281/zenodo.19554925) ([CITATION.cff](CITATION.cff)).
 Code is MIT, except the vendored and modified `isimip3basd` (used by `climdata.sdba`), which is AGPL-3.0-or-later; the package as a whole is `MIT AND AGPL-3.0-or-later`. Data keep their providers' licences, and **MSWX is CC BY-NC 4.0 (non-commercial only)**.
 See [Citing & licence](https://Kaushikreddym.github.io/climdata/citing/).
 

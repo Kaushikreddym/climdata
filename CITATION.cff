@@ -15,14 +15,15 @@ authors:
 repository-code: "https://github.com/Kaushikreddym/climdata"
 url: "https://Kaushikreddym.github.io/climdata"
 repository: "https://github.com/Kaushikreddym/climdata"
-documentation: "https://Kaushikreddym.github.io/climdata"
-license: MIT
+license:
+  - MIT
+  - AGPL-3.0-or-later
 version: 1.2.0
 date-released: "2026-12-21"
 identifiers:
-  - description: "DOI for Zenodo archive"
+  - description: "Concept DOI for the Zenodo archive (all versions)"
     type: doi
-    value: "10.5281/zenodo.19554926"
+    value: "10.5281/zenodo.19554925"
 keywords:
   - climate data
   - weather data extraction
@@ -64,4 +65,4 @@ preferred-citation:
   year: 2026
   url: "https://github.com/Kaushikreddym/climdata"
   version: 1.2.0
-  doi: "10.5281/zenodo.19554926"
+  doi: "10.5281/zenodo.19554925"

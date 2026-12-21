@@ -5,7 +5,10 @@
   "name": "climdata",
   "description": "climdata provides a unified interface for extracting climate data from multiple providers (MSWX, CMIP, POWER, DWD, HYRAS), computing extreme climate indices, and converting results to tabular form. It automates the fetching and processing of weather data from diverse sources for any location and time range.",
   "version": "1.2.0",
-  "license": "MIT",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/AGPL-3.0-or-later"
+  ],
   "url": "https://github.com/Kaushikreddym/climdata",
   "codeRepository": "https://github.com/Kaushikreddym/climdata",
   "issueTracker": "https://github.com/Kaushikreddym/climdata/issues",
