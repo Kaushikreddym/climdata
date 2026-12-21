@@ -182,7 +182,7 @@ def read_asc_file(asc_file: str, varname: str = None, units: str = None) -> xr.D
     """
     import io
     if isinstance(asc_file, (str, os.PathLike)):
-        ctx = open(asc_file, 'r')
+        ctx = open(asc_file, 'r', encoding='utf-8')
     else:
         # file-like object (e.g. from tarfile.extractfile) — wrap bytes as text
         raw = asc_file.read()

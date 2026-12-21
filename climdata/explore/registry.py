@@ -34,7 +34,9 @@ def _load_parameters_yaml() -> dict:
         if not params_file.exists():
             return {}
 
-        with open(params_file, "r") as f:
+        # parameters.yaml is UTF-8 (it contains "°" and "–"); without an
+        # explicit encoding Windows decodes it as cp1252 and fails.
+        with open(params_file, "r", encoding="utf-8") as f:
             return yaml.safe_load(f) or {}
     except Exception:
         return {}

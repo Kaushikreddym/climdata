@@ -168,7 +168,7 @@ def _load_yaml(rel: str) -> dict:
     f = _conf_dir() / rel
     if not f.exists():
         return {}
-    with open(f) as fh:
+    with open(f, encoding="utf-8") as fh:
         return yaml.safe_load(fh) or {}
 
 

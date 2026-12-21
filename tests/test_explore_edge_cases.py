@@ -156,9 +156,20 @@ def test_find_criteria_are_anded(capsys):
     narrow = capsys.readouterr().out
 
     def n(text):
+        if "No datasets matched" in text:
+            return 0
         return int(text.split("result(s)")[0].strip().split()[-1])
 
     assert n(narrow) <= n(broad)
+
+
+def test_parameters_yaml_loads_regardless_of_platform_encoding():
+    """parameters.yaml holds non-ASCII text ("°", "–"). Read without an
+    explicit encoding, Windows decoded it as cp1252, the error was swallowed
+    and the whole catalogue came back empty."""
+    params = _load_parameters_yaml()
+    assert "MSWX" in params
+    assert len(REGISTRY) > 1
 
 
 def test_find_substring_matching_is_case_insensitive(capsys):
