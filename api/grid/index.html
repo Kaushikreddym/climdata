@@ -1754,18 +1754,12 @@ cannot be interpreted.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>out = reproject(ds, "EPSG:3035", "10 km")            # doctest: +SKIP
-out = reproject(ds, "EPSG:4326", "0.1 deg",          # doctest: +SKIP
-...                 method={"pr": "average", "tas": "bilinear"})</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">out</span> <span class="o">=</span> <span class="n">reproject</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"EPSG:3035"</span><span class="p">,</span> <span class="s2">"10 km"</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">out</span> <span class="o">=</span> <span class="n">reproject</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"EPSG:4326"</span><span class="p">,</span> <span class="s2">"0.1 deg"</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>                <span class="n">method</span><span class="o">=</span><span class="p">{</span><span class="s2">"pr"</span><span class="p">:</span> <span class="s2">"average"</span><span class="p">,</span> <span class="s2">"tas"</span><span class="p">:</span> <span class="s2">"bilinear"</span><span class="p">})</span>
+</code></pre></div>
+
 
     </div>
 
@@ -1990,19 +1984,13 @@ tuple are of different kinds.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>parse_resolution("10 km")
-Resolution(x=10000.0, y=10000.0, kind='linear', unit='m')
-parse_resolution("0.1 deg").as_tuple()
-(0.1, 0.1)</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">parse_resolution</span><span class="p">(</span><span class="s2">"10 km"</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">Resolution(x=10000.0, y=10000.0, kind='linear', unit='m')</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">parse_resolution</span><span class="p">(</span><span class="s2">"0.1 deg"</span><span class="p">)</span><span class="o">.</span><span class="n">as_tuple</span><span class="p">()</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">(0.1, 0.1)</span>
+</code></pre></div>
+
 
     </div>
 
@@ -2136,21 +2124,15 @@ angular resolution with a projected CRS.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>resolution_in_crs_units("10 km", "EPSG:3035")
-(10000.0, 10000.0)
-resolution_in_crs_units("10 km", "EPSG:4326")
-Traceback (most recent call last):
-    ...
-climdata.grid.units.ResolutionCRSMismatch: ...</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">resolution_in_crs_units</span><span class="p">(</span><span class="s2">"10 km"</span><span class="p">,</span> <span class="s2">"EPSG:3035"</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">(10000.0, 10000.0)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">resolution_in_crs_units</span><span class="p">(</span><span class="s2">"10 km"</span><span class="p">,</span> <span class="s2">"EPSG:4326"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gt">Traceback (most recent call last):</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="o">...</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gr">climdata.grid.units.ResolutionCRSMismatch</span>: <span class="n">...</span>
+</code></pre></div>
+
 
     </div>
 
@@ -2273,18 +2255,12 @@ into production runs unnoticed.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>res = to_angular("10 km", latitude=50.0)
-round(res.x, 4), round(res.y, 4)
-(0.1395, 0.0899)</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">res</span> <span class="o">=</span> <span class="n">to_angular</span><span class="p">(</span><span class="s2">"10 km"</span><span class="p">,</span> <span class="n">latitude</span><span class="o">=</span><span class="mf">50.0</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">(0.1395, 0.0899)</span>
+</code></pre></div>
+
 
     </div>
 

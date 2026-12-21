@@ -1631,35 +1631,24 @@ None for a multivariate pipeline (use :attr:<code>downscalers</code>).</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>bcsd = BCSD(variable='tas',
-...             bias_correction_kwargs={'detrend': True},
-...             downscaling_kwargs={'n_iterations': 20})
-paths = bcsd.run(obs_fine=obs_025deg,
-...                  sim_hist_coarse=gcm_hist_1deg,
-...                  sim_fut_coarse=gcm_fut_1deg)</p>
-</blockquote>
-</blockquote>
-</blockquote>
-<p>Multivariate bias correction, univariate downscaling:</p>
-<blockquote>
-<blockquote>
-<blockquote>
-<p>bcsd = BCSD(variable=['pr', 'tas', 'tasmax', 'tasmin'],
-...             bias_correction_kwargs={'n_iterations': 20})
-paths = bcsd.run(obs_fine=obs_025deg,
-...                  sim_hist_coarse=gcm_hist_1deg,
-...                  sim_fut_coarse=gcm_fut_1deg)     # doctest: +SKIP
-sorted(paths)                                      # doctest: +SKIP
-['pr', 'tas', 'tasmax', 'tasmin']</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">bcsd</span> <span class="o">=</span> <span class="n">BCSD</span><span class="p">(</span><span class="n">variable</span><span class="o">=</span><span class="s1">'tas'</span><span class="p">,</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">... </span>            <span class="n">bias_correction_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'detrend'</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>            <span class="n">downscaling_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'n_iterations'</span><span class="p">:</span> <span class="mi">20</span><span class="p">})</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">paths</span> <span class="o">=</span> <span class="n">bcsd</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">obs_fine</span><span class="o">=</span><span class="n">obs_025deg</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span>                 <span class="n">sim_hist_coarse</span><span class="o">=</span><span class="n">gcm_hist_1deg</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">... </span>                 <span class="n">sim_fut_coarse</span><span class="o">=</span><span class="n">gcm_fut_1deg</span><span class="p">)</span>
+</code></pre></div>
+    <p>Multivariate bias correction, univariate downscaling:</p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">bcsd</span> <span class="o">=</span> <span class="n">BCSD</span><span class="p">(</span><span class="n">variable</span><span class="o">=</span><span class="p">[</span><span class="s1">'pr'</span><span class="p">,</span> <span class="s1">'tas'</span><span class="p">,</span> <span class="s1">'tasmax'</span><span class="p">,</span> <span class="s1">'tasmin'</span><span class="p">],</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">... </span>            <span class="n">bias_correction_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'n_iterations'</span><span class="p">:</span> <span class="mi">20</span><span class="p">})</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">paths</span> <span class="o">=</span> <span class="n">bcsd</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">obs_fine</span><span class="o">=</span><span class="n">obs_025deg</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>                 <span class="n">sim_hist_coarse</span><span class="o">=</span><span class="n">gcm_hist_1deg</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span>                 <span class="n">sim_fut_coarse</span><span class="o">=</span><span class="n">gcm_fut_1deg</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">['pr', 'tas', 'tasmax', 'tasmin']</span>
+</code></pre></div>
+
         <p>Configure the two stages of a BCSD run.</p>
 <p>Every argument is documented on the class. The stage objects are built
 here, so an invalid <code>bias_correction_kwargs</code> or <code>downscaling_kwargs</code>
@@ -2250,19 +2239,13 @@ period.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>bc = BiasCorrection(variable='tas', distribution='normal',
-...                     trend_preservation='additive', detrend=True)
-tas_corrected = bc.correct(obs_hist=obs_ds, sim_hist=gcm_hist_ds,
-...                            sim_fut=gcm_fut_ds)</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">bc</span> <span class="o">=</span> <span class="n">BiasCorrection</span><span class="p">(</span><span class="n">variable</span><span class="o">=</span><span class="s1">'tas'</span><span class="p">,</span> <span class="n">distribution</span><span class="o">=</span><span class="s1">'normal'</span><span class="p">,</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">... </span>                    <span class="n">trend_preservation</span><span class="o">=</span><span class="s1">'additive'</span><span class="p">,</span> <span class="n">detrend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">tas_corrected</span> <span class="o">=</span> <span class="n">bc</span><span class="o">.</span><span class="n">correct</span><span class="p">(</span><span class="n">obs_hist</span><span class="o">=</span><span class="n">obs_ds</span><span class="p">,</span> <span class="n">sim_hist</span><span class="o">=</span><span class="n">gcm_hist_ds</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>                           <span class="n">sim_fut</span><span class="o">=</span><span class="n">gcm_fut_ds</span><span class="p">)</span>
+</code></pre></div>
+
         <p>Configure a bias-correction run.</p>
 <p>Every argument is documented on the class. Where an argument is left as
 <code>None</code>, the per-variable entry in :attr:<code>DEFAULT_CONFIGS</code> supplies the
@@ -2664,18 +2647,12 @@ Short windows (e.g. 1 year) bias pr high and inflate variance.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>sd = StatisticalDownscaling(variable='tas', n_iterations=20)
-paths = sd.downscale(obs_fine=obs_fine_ds, sim_coarse=gcm_corrected_ds,
-...                      output_path='./downscaled/', model='ACCESS', scenario='ssp585')</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">sd</span> <span class="o">=</span> <span class="n">StatisticalDownscaling</span><span class="p">(</span><span class="n">variable</span><span class="o">=</span><span class="s1">'tas'</span><span class="p">,</span> <span class="n">n_iterations</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">paths</span> <span class="o">=</span> <span class="n">sd</span><span class="o">.</span><span class="n">downscale</span><span class="p">(</span><span class="n">obs_fine</span><span class="o">=</span><span class="n">obs_fine_ds</span><span class="p">,</span> <span class="n">sim_coarse</span><span class="o">=</span><span class="n">gcm_corrected_ds</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>                     <span class="n">output_path</span><span class="o">=</span><span class="s1">'./downscaled/'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'ACCESS'</span><span class="p">,</span> <span class="n">scenario</span><span class="o">=</span><span class="s1">'ssp585'</span><span class="p">)</span>
+</code></pre></div>
+
         <p>Configure a downscaling run.</p>
 <p>Every argument is documented on the class. Arguments left as <code>None</code>
 fall back to the variable's entry in :attr:<code>DEFAULT_CONFIGS</code>.</p>
@@ -3129,18 +3106,12 @@ broadcast over.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>clim = compute_daily_climatology(ds.tasmax)     # doctest: +SKIP
-clim.dims                                       # doctest: +SKIP
-('dayofyear', 'lat', 'lon')</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">clim</span> <span class="o">=</span> <span class="n">compute_daily_climatology</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">tasmax</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">clim</span><span class="o">.</span><span class="n">dims</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">('dayofyear', 'lat', 'lon')</span>
+</code></pre></div>
+
 
     </div>
 
@@ -3236,21 +3207,15 @@ Defaults to <code>3</code>.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>import numpy as np
-doy = np.arange(365)
-raw = 10 * np.sin(2 * np.pi * doy / 365) + np.random.default_rng(0).normal(size=365)
-smooth = smooth_fft(raw, n_harmonics=2)
-smooth.std() &lt; raw.std()
-np.True_</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">doy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">365</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">raw</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">doy</span> <span class="o">/</span> <span class="mi">365</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">365</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">smooth</span> <span class="o">=</span> <span class="n">smooth_fft</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">n_harmonics</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">smooth</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">raw</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go">np.True_</span>
+</code></pre></div>
+
 
     </div>
 

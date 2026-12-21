@@ -1820,14 +1820,13 @@
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <p>extractor = ClimateExtractor(overrides=['dataset=cmip', 'region=europe'])
+<p><span class="doc-section-title">Examples:</span></p>
+    <p>extractor = ClimateExtractor(overrides=['dataset=cmip', 'region=europe'])
 extractor.extract()
 idx_ds = extractor.calc_index()
 df = extractor.to_dataframe(idx_ds)
 extractor.to_csv(df)</p>
-</details>
+
         <p>Initialize the workflow manager and load configuration.</p>
 
 
@@ -3571,14 +3570,13 @@ the configured value for this call (e.g. <code>method="average"</code>).</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <p>extractor = ClimData(overrides=[
+<p><span class="doc-section-title">Examples:</span></p>
+    <p>extractor = ClimData(overrides=[
     "target_projection=EPSG:3035", "target_resolution=10 km",
 ])
 extractor.extract()
 grid_ds = extractor.reproject()</p>
-</details>
+
 
     </div>
 

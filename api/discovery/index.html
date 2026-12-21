@@ -1543,17 +1543,11 @@ override.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>import climdata as cd
-cd.list_available_data()                       # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cd</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cd</span><span class="o">.</span><span class="n">list_available_data</span><span class="p">()</span>
+</code></pre></div>
+
 
     </div>
 
@@ -1631,17 +1625,11 @@ An unknown name prints the list of valid ones rather than raising.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>import climdata as cd
-cd.explore(dataset="NEXGDDP")                  # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cd</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cd</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="s2">"NEXGDDP"</span><span class="p">)</span>
+</code></pre></div>
+
 
     </div>
 
@@ -1771,18 +1759,12 @@ lists everything.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>import climdata as cd
-cd.find(variable="pr", frequency="daily")      # doctest: +SKIP
-cd.find(type_filter="ESM")                     # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cd</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cd</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">variable</span><span class="o">=</span><span class="s2">"pr"</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="s2">"daily"</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cd</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">type_filter</span><span class="o">=</span><span class="s2">"ESM"</span><span class="p">)</span>
+</code></pre></div>
+
 
     </div>
 
@@ -1878,17 +1860,11 @@ alternatives rather than raising.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>import climdata as cd
-cd.inspect("ERA5", variable="tp")              # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cd</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cd</span><span class="o">.</span><span class="n">inspect</span><span class="p">(</span><span class="s2">"ERA5"</span><span class="p">,</span> <span class="n">variable</span><span class="o">=</span><span class="s2">"tp"</span><span class="p">)</span>
+</code></pre></div>
+
 
     </div>
 
@@ -1968,17 +1944,11 @@ class's own <code>get_experiment_ids()</code>.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>import climdata as cd
-cd.list_esm_experiments("CMIP")                # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cd</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cd</span><span class="o">.</span><span class="n">list_esm_experiments</span><span class="p">(</span><span class="s2">"CMIP"</span><span class="p">)</span>
+</code></pre></div>
+
 
     </div>
 
@@ -2076,18 +2046,12 @@ experiment.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>import climdata as cd
-cd.list_esm_models("NEXGDDP")                          # doctest: +SKIP
-cd.list_esm_models("CMIP", experiment="ssp585")        # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cd</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cd</span><span class="o">.</span><span class="n">list_esm_models</span><span class="p">(</span><span class="s2">"NEXGDDP"</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cd</span><span class="o">.</span><span class="n">list_esm_models</span><span class="p">(</span><span class="s2">"CMIP"</span><span class="p">,</span> <span class="n">experiment</span><span class="o">=</span><span class="s2">"ssp585"</span><span class="p">)</span>
+</code></pre></div>
+
 
     </div>
 
@@ -2151,18 +2115,12 @@ cd.list_esm_models("CMIP", experiment="ssp585")        # doctest: +SKIP</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>from climdata.explore import get_registry
-sorted(get_registry())[:3]                     # doctest: +SKIP
-['AGRI_ISIMIP', 'CMIP', 'CMIP_W5E5']</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">climdata.explore</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_registry</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">get_registry</span><span class="p">())[:</span><span class="mi">3</span><span class="p">]</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">['AGRI_ISIMIP', 'CMIP', 'CMIP_W5E5']</span>
+</code></pre></div>
+
 
     </div>
 
@@ -2256,20 +2214,14 @@ sorted(get_registry())[:3]                     # doctest: +SKIP
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>from climdata.explore import resolve_dataset_key
-resolve_dataset_key("nexgddp")
-'NEXGDDP'
-resolve_dataset_key("not-a-dataset") is None
-True</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">climdata.explore</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_dataset_key</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">resolve_dataset_key</span><span class="p">(</span><span class="s2">"nexgddp"</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">'NEXGDDP'</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">resolve_dataset_key</span><span class="p">(</span><span class="s2">"not-a-dataset"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go">True</span>
+</code></pre></div>
+
 
     </div>
 

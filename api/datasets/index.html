@@ -3234,19 +3234,13 @@ folder. :class:<code>~climdata.utils.wrapper_workflow.ClimateExtractor</code> lo
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>mswx = MSWXmirror(cfg)                                # doctest: +SKIP
-mswx.extract(box={"lat_min": 47, "lat_max": 55,       # doctest: +SKIP
-...                   "lon_min": 5, "lon_max": 15})
-ds = mswx.load("pr")                                  # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">mswx</span> <span class="o">=</span> <span class="n">MSWXmirror</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">mswx</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">box</span><span class="o">=</span><span class="p">{</span><span class="s2">"lat_min"</span><span class="p">:</span> <span class="mi">47</span><span class="p">,</span> <span class="s2">"lat_max"</span><span class="p">:</span> <span class="mi">55</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>                  <span class="s2">"lon_min"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"lon_max"</span><span class="p">:</span> <span class="mi">15</span><span class="p">})</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">mswx</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"pr"</span><span class="p">)</span>
+</code></pre></div>
+
         <p>Bind a configuration.</p>
 
 
@@ -3973,21 +3967,15 @@ default, but any fsspec target (S3, GCS) works.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>import datetime
-mirror = ERA5Mirror("./era5")                        # doctest: +SKIP
-paths = mirror.download(                             # doctest: +SKIP
-...     ["2m_temperature", ("temperature", 500)],
-...     (datetime.date(2020, 1, 1), datetime.date(2020, 3, 1)),
-... )</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">mirror</span> <span class="o">=</span> <span class="n">ERA5Mirror</span><span class="p">(</span><span class="s2">"./era5"</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">paths</span> <span class="o">=</span> <span class="n">mirror</span><span class="o">.</span><span class="n">download</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>    <span class="p">[</span><span class="s2">"2m_temperature"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"temperature"</span><span class="p">,</span> <span class="mi">500</span><span class="p">)],</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span>    <span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2020</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2020</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">... </span><span class="p">)</span>
+</code></pre></div>
+
         <p>Open (or create) a mirror directory and read its journal.</p>
 
 
@@ -4883,19 +4871,13 @@ stored and applied as soon as data arrives.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>w5e5 = W5E5(cfg)                                  # doctest: +SKIP
-w5e5.fetch()                                      # doctest: +SKIP
-w5e5.load()                                       # doctest: +SKIP
-w5e5.extract(point=(13.4, 52.5))                  # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">w5e5</span> <span class="o">=</span> <span class="n">W5E5</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">w5e5</span><span class="o">.</span><span class="n">fetch</span><span class="p">()</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">w5e5</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">w5e5</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">point</span><span class="o">=</span><span class="p">(</span><span class="mf">13.4</span><span class="p">,</span> <span class="mf">52.5</span><span class="p">))</span>
+</code></pre></div>
+
         <p>Bind a configuration and open an ISIMIP client.</p>
 
 
@@ -6042,19 +6024,13 @@ accept: <code>pr</code> in <code>"mm"</code> becomes <code>"mm/day"</code>, and 
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>hyras = HYRASmirror(cfg)                                 # doctest: +SKIP
-hyras.extract(box={"lat_min": 47, "lat_max": 55,         # doctest: +SKIP
-...                    "lon_min": 6, "lon_max": 15})
-ds = hyras.load("pr")                                    # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">hyras</span> <span class="o">=</span> <span class="n">HYRASmirror</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">hyras</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">box</span><span class="o">=</span><span class="p">{</span><span class="s2">"lat_min"</span><span class="p">:</span> <span class="mi">47</span><span class="p">,</span> <span class="s2">"lat_max"</span><span class="p">:</span> <span class="mi">55</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>                   <span class="s2">"lon_min"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">"lon_max"</span><span class="p">:</span> <span class="mi">15</span><span class="p">})</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">hyras</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"pr"</span><span class="p">)</span>
+</code></pre></div>
+
         <p>Bind a configuration.</p>
 
 
@@ -6683,19 +6659,13 @@ dimensions; pass it through :func:<code>climdata.reproject</code> for a geograph
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>mirror = HOSTRADAmirror(cfg)                          # doctest: +SKIP
-mirror.extract(box={"lat_min": 47, "lat_max": 55,     # doctest: +SKIP
-...                     "lon_min": 6, "lon_max": 15})
-ds = mirror.load("rsds", chunking={"time": "auto"})   # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">mirror</span> <span class="o">=</span> <span class="n">HOSTRADAmirror</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">mirror</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">box</span><span class="o">=</span><span class="p">{</span><span class="s2">"lat_min"</span><span class="p">:</span> <span class="mi">47</span><span class="p">,</span> <span class="s2">"lat_max"</span><span class="p">:</span> <span class="mi">55</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>                    <span class="s2">"lon_min"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">"lon_max"</span><span class="p">:</span> <span class="mi">15</span><span class="p">})</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">mirror</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"rsds"</span><span class="p">,</span> <span class="n">chunking</span><span class="o">=</span><span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="s2">"auto"</span><span class="p">})</span>
+</code></pre></div>
+
         <p>Bind a configuration.</p>
 
 
@@ -7229,18 +7199,12 @@ resolution/dataset/parameter mapping.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>dwd = DWDmirror(cfg)                                     # doctest: +SKIP
-ds = dwd.extract(variable="pr", point=(13.4, 52.5),      # doctest: +SKIP
-...                  buffer_km=30)</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">dwd</span> <span class="o">=</span> <span class="n">DWDmirror</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">dwd</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">variable</span><span class="o">=</span><span class="s2">"pr"</span><span class="p">,</span> <span class="n">point</span><span class="o">=</span><span class="p">(</span><span class="mf">13.4</span><span class="p">,</span> <span class="mf">52.5</span><span class="p">),</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>                 <span class="n">buffer_km</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</code></pre></div>
+
         <p>Bind a configuration.</p>
 
 
@@ -8115,19 +8079,13 @@ extraction config first.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>cmip = CMIPCloud(cfg)                             # doctest: +SKIP
-cmip.fetch()                                      # doctest: +SKIP
-cmip.load()                                       # doctest: +SKIP
-ds = cmip.extract(point=(13.4, 52.5))             # doctest: +SKIP</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cmip</span> <span class="o">=</span> <span class="n">CMIPCloud</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cmip</span><span class="o">.</span><span class="n">fetch</span><span class="p">()</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cmip</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">cmip</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">point</span><span class="o">=</span><span class="p">(</span><span class="mf">13.4</span><span class="p">,</span> <span class="mf">52.5</span><span class="p">))</span>
+</code></pre></div>
+
         <p>Bind a configuration and validate the requested period.</p>
 
 
@@ -8608,18 +8566,12 @@ the case where a model/experiment pair publishes nothing at all.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>CMIPCloud(cfg).get_variables(                      # doctest: +SKIP
-...     experiment_id="historical", source_id="GFDL-ESM4")
-['hurs', 'pr', 'sfcWind', 'tas', 'tasmax', 'tasmin']</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">CMIPCloud</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span><span class="o">.</span><span class="n">get_variables</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">... </span>    <span class="n">experiment_id</span><span class="o">=</span><span class="s2">"historical"</span><span class="p">,</span> <span class="n">source_id</span><span class="o">=</span><span class="s2">"GFDL-ESM4"</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">['hurs', 'pr', 'sfcWind', 'tas', 'tasmax', 'tasmin']</span>
+</code></pre></div>
+
 
     </div>
 
@@ -9324,18 +9276,12 @@ when not configured.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>nex = NEXGDDP(cfg)                                    # doctest: +SKIP
-nex.get_source_ids()[:3]                              # doctest: +SKIP
-['ACCESS-CM2', 'ACCESS-ESM1-5', 'BCC-CSM2-MR']</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">nex</span> <span class="o">=</span> <span class="n">NEXGDDP</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">nex</span><span class="o">.</span><span class="n">get_source_ids</span><span class="p">()[:</span><span class="mi">3</span><span class="p">]</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">['ACCESS-CM2', 'ACCESS-ESM1-5', 'BCC-CSM2-MR']</span>
+</code></pre></div>
+
         <p>Initialize NEX-GDDP data accessor.</p>
 
 
@@ -10088,18 +10034,12 @@ soon as data arrives.</p>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>cmip = CMIPW5E5(cfg)                                  # doctest: +SKIP
-cmip.get_source_ids("ssp585")                         # doctest: +SKIP
-['gfdl-esm4', 'ipsl-cm6a-lr', 'mpi-esm1-2-hr', ...]</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cmip</span> <span class="o">=</span> <span class="n">CMIPW5E5</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cmip</span><span class="o">.</span><span class="n">get_source_ids</span><span class="p">(</span><span class="s2">"ssp585"</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">['gfdl-esm4', 'ipsl-cm6a-lr', 'mpi-esm1-2-hr', ...]</span>
+</code></pre></div>
+
         <p>Bind a configuration, open an ISIMIP client and validate the period.</p>
 
 
@@ -10803,19 +10743,13 @@ described by <code>cfg.query_configs</code>, a list of <code>impact_model</code>
     </table>
 
 
-<details class="example" open>
-  <summary>Example</summary>
-  <blockquote>
-<blockquote>
-<blockquote>
-<p>agri = AGRI_ISIMIP(cfg)                                    # doctest: +SKIP
-agri.query_available_metadata("LPJmL", "gfdl-esm4", "future")
-sorted(agri.AVAILABLE_CROPS)[:3]                           # doctest: +SKIP
-['mai', 'ri1', 'soy']</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</details>
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">agri</span> <span class="o">=</span> <span class="n">AGRI_ISIMIP</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">agri</span><span class="o">.</span><span class="n">query_available_metadata</span><span class="p">(</span><span class="s2">"LPJmL"</span><span class="p">,</span> <span class="s2">"gfdl-esm4"</span><span class="p">,</span> <span class="s2">"future"</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">agri</span><span class="o">.</span><span class="n">AVAILABLE_CROPS</span><span class="p">)[:</span><span class="mi">3</span><span class="p">]</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">['mai', 'ri1', 'soy']</span>
+</code></pre></div>
+
         <p>Bind a configuration and open an ISIMIP client.</p>
 <p>No metadata is queried here; the <code>AVAILABLE_*</code> caches start empty.</p>
 
