@@ -7,3 +7,9 @@ recursive-exclude * *.py[co]
 
 recursive-include climdata/conf *
 
+# Kept in the repository, not shipped in the sdist/wheel
+prune climdata_gui
+prune climdata/sdba_usecase
+prune usecase
+exclude *.spec
+global-exclude .DS_Store

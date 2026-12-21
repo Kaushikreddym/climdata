@@ -6,11 +6,11 @@
 # MSYS2 or the "Anaconda Prompt (bash)" shell.
 #
 # Usage (from anywhere in the repo):
-#   bash build/build_windows.sh                  # uses the climdata_dev env
-#   bash build/build_windows.sh --env sdba       # pick the conda env
-#   CLIMDATA_ENV=sdba bash build/build_windows.sh
-#   bash build/build_windows.sh --check          # pre-flight only, no build
-#   bash build/build_windows.sh --zip            # also produce a .zip to ship
+#   bash climdata_gui/build/build_windows.sh                  # uses the climdata_dev env
+#   bash climdata_gui/build/build_windows.sh --env sdba       # pick the conda env
+#   CLIMDATA_ENV=sdba bash climdata_gui/build/build_windows.sh
+#   bash climdata_gui/build/build_windows.sh --check          # pre-flight only, no build
+#   bash climdata_gui/build/build_windows.sh --zip            # also produce a .zip to ship
 #
 # Output: dist/climdata_gui/climdata_gui.exe
 
@@ -18,7 +18,7 @@ set -euo pipefail
 
 # ── 0. Always operate from the repository root ────────────────────────────
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 cd "${REPO_ROOT}"
 
 CONDA_ENV="${CLIMDATA_ENV:-climdata_dev}"
@@ -54,7 +54,7 @@ esac
 if [[ ${IS_WINDOWS} -eq 0 ]]; then
     echo "ERROR: this script must run on Windows (Git Bash / MSYS2 / Cygwin)."
     echo "       Detected host: $(uname -s). PyInstaller cannot cross-compile;"
-    echo "       build the .app with build/build_mac.sh on macOS instead."
+    echo "       build the .app with climdata_gui/build/build_mac.sh on macOS instead."
     if [[ ${CHECK_ONLY} -eq 0 ]]; then
         exit 1
     fi

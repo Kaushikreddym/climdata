@@ -10,11 +10,9 @@ private/
 # Distribution / packaging
 .Python
 env/
-build/
-!build/
-build/*
-!build/*.sh
-!build/README.md
+# setuptools / PyInstaller output at the repo root only; the GUI build
+# scripts live in climdata_gui/build/ and stay tracked.
+/build/
 build_work/
 develop-eggs/
 dist/
@@ -37,7 +35,7 @@ wheels/
 #  before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
 *.spec
-# Track our packaging specs (the build scripts live in build/)
+# Track our packaging specs (the build scripts live in climdata_gui/build/)
 !climdata_gui.spec
 !climdata_gui_win.spec
 
@@ -122,7 +120,7 @@ outputs
 *_crate/
 *_crate.zip
 
-usecase/*
+usecase/
 # climdata_gui
 climdata_gui/conf/
 
@@ -135,3 +133,9 @@ docs/examples/**/data
 
 # Working copy of climdata/conf, dropped into cwd by _ensure_local_conf()
 /conf/
+
+# macOS
+.DS_Store
+
+# Local PySide checkout used for GUI builds (was a broken gitlink)
+climdata_gui/pyside-setup/

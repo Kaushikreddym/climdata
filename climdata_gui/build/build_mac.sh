@@ -2,8 +2,8 @@
 # build_mac.sh — Build climdata_gui.app using PyInstaller in a conda env
 #
 # Usage (from anywhere):
-#   bash build/build_mac.sh              # uses the climdata_dev env
-#   CLIMDATA_ENV=sdba bash build/build_mac.sh
+#   bash climdata_gui/build/build_mac.sh              # uses the climdata_dev env
+#   CLIMDATA_ENV=sdba bash climdata_gui/build/build_mac.sh
 #
 # Output: dist/climdata_gui.app
 
@@ -11,7 +11,7 @@ set -euo pipefail
 
 # ── 0. Always operate from the repository root ────────────────────────────
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 cd "${REPO_ROOT}"
 
 CONDA_ENV="${CLIMDATA_ENV:-climdata_dev}"

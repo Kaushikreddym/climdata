@@ -19,9 +19,9 @@ does not collide with this directory.
 Run from **Git Bash**, MSYS2, or any bash shell where `conda` is on `PATH`:
 
 ```bash
-bash build/build_windows.sh --env sdba        # build with the `sdba` env
-bash build/build_windows.sh --check --env sdba  # pre-flight only, no build
-bash build/build_windows.sh --env sdba --zip    # also emit a shippable .zip
+bash climdata_gui/build/build_windows.sh --env sdba        # build with the `sdba` env
+bash climdata_gui/build/build_windows.sh --check --env sdba  # pre-flight only, no build
+bash climdata_gui/build/build_windows.sh --env sdba --zip    # also emit a shippable .zip
 ```
 
 The environment can also be set with `CLIMDATA_ENV`. The default is
@@ -49,8 +49,8 @@ Notes specific to the Windows build:
 ## macOS
 
 ```bash
-bash build/build_mac.sh                  # uses the `climdata_dev` env
-CLIMDATA_ENV=sdba bash build/build_mac.sh
+bash climdata_gui/build/build_mac.sh                  # uses the `climdata_dev` env
+CLIMDATA_ENV=sdba bash climdata_gui/build/build_mac.sh
 ```
 
 The script fixes up `QtWebEngineProcess` symlinks after the build:

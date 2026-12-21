@@ -4,7 +4,7 @@
 # Run from the workspace root (Windows, inside the conda env):
 #   pyinstaller climdata_gui_win.spec --noconfirm
 # or via the wrapper:
-#   bash build/build_windows.sh
+#   bash climdata_gui/build/build_windows.sh
 #
 # Output: dist/climdata_gui/climdata_gui.exe
 #
