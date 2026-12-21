@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 90" font-family="sans-serif" font-size="14">
+  <!-- Placeholder schematic: replace with the final figure. -->
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>
+  <g fill="#eef5e9" stroke="#5b8c3a">
+    <rect x="10" y="25" width="150" height="40" rx="6"/><rect x="200" y="25" width="150" height="40" rx="6"/>
+    <rect x="390" y="25" width="150" height="40" rx="6"/><rect x="580" y="25" width="150" height="40" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="85" y="50">extract</text><text x="275" y="50">calc_index</text>
+    <text x="465" y="50">to_dataframe</text><text x="655" y="50">to_csv</text>
+  </g>
+  <g stroke="#555" marker-end="url(#a)"><line x1="160" y1="45" x2="198" y2="45"/><line x1="350" y1="45" x2="388" y2="45"/><line x1="540" y1="45" x2="578" y2="45"/></g>
+</svg>

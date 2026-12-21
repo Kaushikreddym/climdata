@@ -6,19 +6,19 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="This project automates the fetching, extraction and processing of weather data from multiple sources — such as MSWX, DWD HYRAS, ERA5-Land, NASA-NEX-GDDP, and more — for a given location and time range.">
+        <meta name="description" content="One configuration-driven API for climate data from observations, reanalyses and CMIP6 projections, with xclim indices and tabular export.">
       
       
-        <meta name="author" content="Kaushikreddym">
+        <meta name="author" content="Kaushik Muduchuru">
       
       
-        <link rel="canonical" href="https://Kaushikreddym.github.io/climdata/faq/">
+        <link rel="canonical" href="https://Kaushikreddym.github.io/climdata/indices/">
       
       
-        <link rel="prev" href="../common/">
+        <link rel="prev" href="../configuration/">
       
       
-        <link rel="next" href="../contributing/">
+        <link rel="next" href="../examples/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>FAQ - climdata</title>
+        <title>Indices - climdata</title>
       
     
     
@@ -50,18 +50,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:300,300i,400,400i,700,700i%7CRegular:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Google Sans";--md-code-font:"Regular"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans 3";--md-code-font:"Source Code Pro"}</style>
       
     
-    
-      <link rel="stylesheet" href="../css/timeago.css">
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
       <link rel="stylesheet" href="../overrides/assets.css">
-    
-      <link rel="stylesheet" href="../overrides/catalogue.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -79,7 +75,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-green" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="green">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -88,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#faq" class="md-skip">
+        <a href="#indices" class="md-skip">
           Skip to content
         </a>
       
@@ -123,7 +119,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              FAQ
+              Indices
             
           </span>
         </div>
@@ -136,7 +132,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-green" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="green"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="light-green"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
     
   
 </form>
@@ -166,16 +176,13 @@
       </label>
       <nav class="md-search__options" aria-label="Search">
         
-          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
-            
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
-          </a>
-        
         <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -200,7 +207,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    GitHub
+    Kaushikreddym/climdata
   </div>
 </a>
       </div>
@@ -245,7 +252,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    GitHub
+    Kaushikreddym/climdata
   </div>
 </a>
     </div>
@@ -313,14 +320,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../usage/" class="md-nav__link">
+      <a href="../datasets/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Usage
+    Datasets
   
 
     
@@ -343,22 +350,27 @@
     
     
     
+      
+        
+        
+      
     
-    <li class="md-nav__item md-nav__item--nested">
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Datasets
+    Workflow
   
 
     
@@ -374,7 +386,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Datasets
+    Workflow
   
 
           </label>
@@ -387,7 +399,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../datasets/" class="md-nav__link">
+      <a href="../workflow/" class="md-nav__link">
         
   
   
@@ -415,14 +427,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../dataset_catalogue/" class="md-nav__link">
+      <a href="../bcsd_guide/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Dataset Catalogue
+    Bias correction & downscaling
   
 
     
@@ -443,42 +455,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../MSWX_guide/" class="md-nav__link">
+      <a href="../crop_model_export/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MSWX Guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../dwd_format_guide/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    DWD Export Format
+    Crop-model export
   
 
     
@@ -506,14 +490,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../bcsd_guide/" class="md-nav__link">
+      <a href="../configuration/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Bias Correction
+    Configuration
   
 
     
@@ -530,21 +514,63 @@
       
   
   
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
   
   
     
     
     
     
-    
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -562,8 +588,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -572,6 +598,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -587,82 +641,7 @@
   <span class="md-ellipsis">
     
   
-    Workflow Tutorial
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Datasets
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Datasets
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../examples/datasets/mswx_example/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    MSWX
+    Getting started
   
 
     
@@ -690,7 +669,7 @@
   <span class="md-ellipsis">
     
   
-    CMIP6 bias-adjusted (0.5 deg)
+    CMIP6 bias-adjusted (W5E5)
   
 
     
@@ -704,40 +683,21 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
               
                 
   
   
   
   
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
+    <li class="md-nav__item">
+      <a href="../examples/datasets/models_vs_observations/" class="md-nav__link">
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    Extreme Indices
+    Models vs observations
   
 
     
@@ -745,19 +705,11 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Extreme Indices
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
             
               
                 
@@ -773,7 +725,7 @@
   <span class="md-ellipsis">
     
   
-    Heat Waves over Germany
+    Heat waves over Germany
   
 
     
@@ -786,61 +738,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Grids
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Grids
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -856,7 +753,7 @@
   <span class="md-ellipsis">
     
   
-    Resolution & Projection Transformation
+    Reprojection
   
 
     
@@ -869,61 +766,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Provenance
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Provenance
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -939,118 +781,7 @@
   <span class="md-ellipsis">
     
   
-    FAIR Data Crates
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Advanced
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Advanced
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../examples/datasets/multi_dataset_comparison/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Multi-Dataset Comparison
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../examples/advanced/cmip_obs_comparison/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CMIP vs Observations
+    FAIR provenance
   
 
     
@@ -1078,7 +809,7 @@
   <span class="md-ellipsis">
     
   
-    Bias Correction & Downscaling
+    Bias correction & downscaling
   
 
     
@@ -1091,61 +822,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Climate Assistant (LLM)
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Climate Assistant (LLM)
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1154,14 +830,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../examples/llm/climate_assistant_test/" class="md-nav__link">
+      <a href="../examples/llm/orchestrator_demo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Testing the Assistant
+    Climate assistant (LLM)
   
 
     
@@ -1181,66 +857,9 @@
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
     
       
       
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Reference
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Reference
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
   
   
   
@@ -1253,7 +872,7 @@
   <span class="md-ellipsis">
     
   
-    API
+    API reference
   
 
     
@@ -1265,23 +884,22 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
   
     <li class="md-nav__item">
-      <a href="../common/" class="md-nav__link">
+      <a href="../citing/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Concepts
+    Citing & licence
   
 
     
@@ -1293,55 +911,88 @@
     </li>
   
 
-              
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fairagro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAIRagro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    FAQ
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
   
   
   
@@ -1366,9 +1017,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -1393,9 +1045,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -1408,7 +1061,7 @@
   <span class="md-ellipsis">
     
   
-    Report Issues
+    Issues
   
 
     
@@ -1417,6 +1070,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1462,7 +1123,296 @@
   
 
 
-<h1 id="faq">FAQ<a class="headerlink" href="#faq" title="Permanent link">&para;</a></h1>
+<h1 id="indices">Indices<a class="headerlink" href="#indices" title="Permanent link">&para;</a></h1>
+<p>Set <code>index=&lt;name&gt;</code>; climdata calls the xclim function with the inputs and defaults below. Change arguments with <code>+extinfo.indices.&lt;name&gt;.args.&lt;arg&gt;=&lt;value&gt;</code>. Percentile indices (<code>tn10p</code>, <code>tg90p</code>, <code>r75p</code>, …) compute their own baseline from the extracted period; use ≥30 years.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClimData</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">ex</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">()</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">sorted</span><span class="p">(</span><span class="n">ex</span><span class="o">.</span><span class="n">get_indices</span><span class="p">([</span><span class="s2">"tasmin"</span><span class="p">,</span> <span class="s2">"tasmax"</span><span class="p">]))</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th><code>index=</code></th>
+<th>xclim function</th>
+<th>Inputs</th>
+<th>Defaults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>daily_pr_intensity</code></td>
+<td><code>daily_pr_intensity</code></td>
+<td>pr</td>
+<td>thresh=10 mm/day, freq=YS, op=&gt;=</td>
+</tr>
+<tr>
+<td><code>Rx1day</code></td>
+<td><code>max_n_day_precipitation_amount</code></td>
+<td>pr</td>
+<td>window=1, freq=YS</td>
+</tr>
+<tr>
+<td><code>Rx3day</code></td>
+<td><code>max_n_day_precipitation_amount</code></td>
+<td>pr</td>
+<td>window=3, freq=YS</td>
+</tr>
+<tr>
+<td><code>dry_days</code></td>
+<td><code>dry_days</code></td>
+<td>pr</td>
+<td>thresh=0.2 mm/d, freq=YS, op=&lt;</td>
+</tr>
+<tr>
+<td><code>dry_spell_frequency</code></td>
+<td><code>dry_spell_frequency</code></td>
+<td>pr</td>
+<td>thresh=1.0 mm, window=3, freq=YS, resample_before_rl=True, op=sum</td>
+</tr>
+<tr>
+<td><code>dry_spell_max_length</code></td>
+<td><code>dry_spell_max_length</code></td>
+<td>pr</td>
+<td>thresh=1.0 mm, window=3, freq=YS, resample_before_rl=True, op=sum</td>
+</tr>
+<tr>
+<td><code>dry_spell_total_length</code></td>
+<td><code>dry_spell_total_length</code></td>
+<td>pr</td>
+<td>thresh=1.0 mm, window=3, freq=YS, resample_before_rl=True, op=sum</td>
+</tr>
+<tr>
+<td><code>r75p</code></td>
+<td><code>days_over_precip_thresh</code></td>
+<td>pr, p75</td>
+<td>freq=YS</td>
+</tr>
+<tr>
+<td><code>f75p</code></td>
+<td><code>fraction_over_precip_thresh</code></td>
+<td>pr, p75</td>
+<td>freq=YS</td>
+</tr>
+<tr>
+<td><code>max_cdd</code></td>
+<td><code>maximum_consecutive_dry_days</code></td>
+<td>pr</td>
+<td>freq=YS, thresh=1 mm/day</td>
+</tr>
+<tr>
+<td><code>max_cwd</code></td>
+<td><code>maximum_consecutive_wet_days</code></td>
+<td>pr</td>
+<td>freq=YS, thresh=1 mm/day</td>
+</tr>
+<tr>
+<td><code>prcptot</code></td>
+<td><code>prcptot</code></td>
+<td>pr</td>
+<td>freq=YS, thresh=0 mm/day</td>
+</tr>
+<tr>
+<td><code>precip_seasonality</code></td>
+<td><code>precip_seasonality</code></td>
+<td>pr</td>
+<td>freq=YS</td>
+</tr>
+<tr>
+<td><code>SPI1</code></td>
+<td><code>standardized_precipitation_index</code></td>
+<td>pr</td>
+<td>freq=MS, window=1, dist=gamma</td>
+</tr>
+<tr>
+<td><code>SPI3</code></td>
+<td><code>standardized_precipitation_index</code></td>
+<td>pr</td>
+<td>freq=MS, window=3, dist=gamma</td>
+</tr>
+<tr>
+<td><code>SPI6</code></td>
+<td><code>standardized_precipitation_index</code></td>
+<td>pr</td>
+<td>freq=MS, window=6, dist=gamma</td>
+</tr>
+<tr>
+<td><code>wet_spell_frequency</code></td>
+<td><code>wet_spell_frequency</code></td>
+<td>pr</td>
+<td>freq=YS, window=3, thresh=10.0 mm, op=sum</td>
+</tr>
+<tr>
+<td><code>wet_spell_max_length</code></td>
+<td><code>wet_spell_max_length</code></td>
+<td>pr</td>
+<td>freq=YS, window=3, thresh=10.0 mm, op=sum</td>
+</tr>
+<tr>
+<td><code>wet_spell_total_length</code></td>
+<td><code>wet_spell_total_length</code></td>
+<td>pr</td>
+<td>freq=YS, window=3, thresh=10.0 mm, op=sum</td>
+</tr>
+<tr>
+<td><code>wetdays</code></td>
+<td><code>wetdays</code></td>
+<td>pr</td>
+<td>freq=YS, thresh=3.0 mm/day, op=&gt;=</td>
+</tr>
+<tr>
+<td><code>wetdays_prop</code></td>
+<td><code>wetdays_prop</code></td>
+<td>pr</td>
+<td>freq=YS, thresh=3.0 mm/day, op=&gt;=</td>
+</tr>
+<tr>
+<td><code>heat_wave_index</code></td>
+<td><code>heat_wave_index</code></td>
+<td>tasmax</td>
+<td>freq=YS, thresh=25 degC, window=5</td>
+</tr>
+<tr>
+<td><code>heat_wave_frequency</code></td>
+<td><code>heat_wave_frequency</code></td>
+<td>tasmin, tasmax</td>
+<td>freq=YS, window=3</td>
+</tr>
+<tr>
+<td><code>heat_wave_max_length</code></td>
+<td><code>heat_wave_max_length</code></td>
+<td>tasmin, tasmax</td>
+<td>freq=YS, window=3</td>
+</tr>
+<tr>
+<td><code>heat_wave_total_length</code></td>
+<td><code>heat_wave_total_length</code></td>
+<td>tasmin, tasmax</td>
+<td>freq=YS, window=3</td>
+</tr>
+<tr>
+<td><code>heating_degree_days</code></td>
+<td><code>heating_degree_days</code></td>
+<td>tas</td>
+<td>freq=YS, thresh=17 degC</td>
+</tr>
+<tr>
+<td><code>hot_spell_frequency</code></td>
+<td><code>hot_spell_frequency</code></td>
+<td>tasmax</td>
+<td>freq=YS, window=3</td>
+</tr>
+<tr>
+<td><code>hot_spell_max_length</code></td>
+<td><code>hot_spell_max_length</code></td>
+<td>tasmax</td>
+<td>freq=YS, window=3</td>
+</tr>
+<tr>
+<td><code>hot_spell_total_length</code></td>
+<td><code>hot_spell_total_length</code></td>
+<td>tasmax</td>
+<td>freq=YS, window=3</td>
+</tr>
+<tr>
+<td><code>hot_spell_max_magnitude</code></td>
+<td><code>hot_spell_max_magnitude</code></td>
+<td>tasmax</td>
+<td>freq=YS, window=3</td>
+</tr>
+<tr>
+<td><code>huglin_index</code></td>
+<td><code>huglin_index</code></td>
+<td>tas, tasmax</td>
+<td>freq=YS</td>
+</tr>
+<tr>
+<td><code>ice_days</code></td>
+<td><code>ice_days</code></td>
+<td>tasmax</td>
+<td>freq=YS, thresh=0 degC</td>
+</tr>
+<tr>
+<td><code>isothermality</code></td>
+<td><code>isothermality</code></td>
+<td>tasmin, tasmax</td>
+<td>freq=YS</td>
+</tr>
+<tr>
+<td><code>keetch_byram_drought_index</code></td>
+<td><code>keetch_byram_drought_index</code></td>
+<td>pr, tasmax, pr_annual</td>
+<td>freq=YS</td>
+</tr>
+<tr>
+<td><code>maximum_consecutive_frost_days</code></td>
+<td><code>maximum_consecutive_frost_days</code></td>
+<td>tasmin</td>
+<td>freq=YS, thresh=0 degC</td>
+</tr>
+<tr>
+<td><code>maximum_consecutive_frost_free_days</code></td>
+<td><code>maximum_consecutive_frost_free_days</code></td>
+<td>tasmin</td>
+<td>freq=YS, thresh=0 degC</td>
+</tr>
+<tr>
+<td><code>maximum_consecutive_tx_days</code></td>
+<td><code>maximum_consecutive_tx_days</code></td>
+<td>tasmax</td>
+<td>freq=YS, thresh=25 degC</td>
+</tr>
+<tr>
+<td><code>temperature_seasonality</code></td>
+<td><code>temperature_seasonality</code></td>
+<td>tas</td>
+<td>freq=YS</td>
+</tr>
+<tr>
+<td><code>tg10p</code></td>
+<td><code>tg10p</code></td>
+<td>tas, tas_per</td>
+<td>freq=YS</td>
+</tr>
+<tr>
+<td><code>tg90p</code></td>
+<td><code>tg90p</code></td>
+<td>tas, tas_per</td>
+<td>freq=YS</td>
+</tr>
+<tr>
+<td><code>tg_days_above_10degC</code></td>
+<td><code>tg_days_above</code></td>
+<td>tas</td>
+<td>freq=YS, thresh=10 degC, op=&gt;=</td>
+</tr>
+<tr>
+<td><code>tg_days_below_10degC</code></td>
+<td><code>tg_days_below</code></td>
+<td>tas</td>
+<td>freq=YS, thresh=10 degC, op=&lt;=</td>
+</tr>
+<tr>
+<td><code>warmest_quarter</code></td>
+<td><code>tg_mean_warmcold_quarter</code></td>
+<td>tas</td>
+<td>op=warmest, freq=YS</td>
+</tr>
+<tr>
+<td><code>coldest_quarter</code></td>
+<td><code>tg_mean_warmcold_quarter</code></td>
+<td>tas</td>
+<td>op=coldest, freq=YS</td>
+</tr>
+<tr>
+<td><code>tn10p</code></td>
+<td><code>tn10p</code></td>
+<td>tasmin, tasmin_per</td>
+<td>freq=YS</td>
+</tr>
+</tbody>
+</table>
+<p>Add an index by adding an entry to <code>conf/mappings/indices.yaml</code> with <code>function</code>, <code>variables</code> and <code>args</code>.</p>
 
 
 
@@ -1485,7 +1435,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="July 21, 2025 14:02:17 UTC"><span class="timeago" datetime="2025-07-21T14:02:17+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="July 21, 2025 14:02:17 UTC">2025-07-21</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 18:15:26 UTC">December 21, 2026</span>
   </span>
 
     
@@ -1495,7 +1445,7 @@
     <span class="md-icon" title="Created">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="July 21, 2025 14:02:17 UTC"><span class="timeago" datetime="2025-07-21T14:02:17+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="July 21, 2025 14:02:17 UTC">2025-07-21</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 18:15:26 UTC">December 21, 2026</span>
   </span>
 
     
@@ -1526,12 +1476,52 @@
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../configuration/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Configuration">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Configuration
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../examples/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2024 - 2024 Kaushik Muduchuru
+      Copyright &copy; 2024–2026 Kaushik Muduchuru
     </div>
   
   
@@ -1555,14 +1545,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.share"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/timeago.min.js"></script>
-      
-        <script src="../js/timeago_mkdocs_material.js"></script>
       
     
   </body>

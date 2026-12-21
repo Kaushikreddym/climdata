@@ -6,10 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="This project automates the fetching, extraction and processing of weather data from multiple sources — such as MSWX, DWD HYRAS, ERA5-Land, NASA-NEX-GDDP, and more — for a given location and time range.">
+        <meta name="description" content="One configuration-driven API for climate data from observations, reanalyses and CMIP6 projections, with xclim indices and tabular export.">
       
       
-        <meta name="author" content="Kaushikreddym">
+        <meta name="author" content="Kaushik Muduchuru">
       
       
         <link rel="canonical" href="https://Kaushikreddym.github.io/climdata/examples/fair/fair_provenance/">
@@ -18,7 +18,7 @@
         <link rel="prev" href="../../grid/reprojection/">
       
       
-        <link rel="next" href="../../datasets/multi_dataset_comparison/">
+        <link rel="next" href="../../sdba/sdba/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>FAIR Data Crates - climdata</title>
+        <title>FAIR provenance - climdata</title>
       
     
     
@@ -50,18 +50,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:300,300i,400,400i,700,700i%7CRegular:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Google Sans";--md-code-font:"Regular"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans 3";--md-code-font:"Source Code Pro"}</style>
       
     
-    
-      <link rel="stylesheet" href="../../../css/timeago.css">
     
       <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
     
       <link rel="stylesheet" href="../../../overrides/assets.css">
-    
-      <link rel="stylesheet" href="../../../overrides/catalogue.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -79,7 +75,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-green" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="green">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -123,7 +119,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              FAIR Data Crates
+              FAIR provenance
             
           </span>
         </div>
@@ -136,7 +132,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-green" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="green"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="light-green"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
     
   
 </form>
@@ -166,16 +176,13 @@
       </label>
       <nav class="md-search__options" aria-label="Search">
         
-          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
-            
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
-          </a>
-        
         <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -200,7 +207,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    GitHub
+    Kaushikreddym/climdata
   </div>
 </a>
       </div>
@@ -245,7 +252,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    GitHub
+    Kaushikreddym/climdata
   </div>
 </a>
     </div>
@@ -313,14 +320,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../usage/" class="md-nav__link">
+      <a href="../../../datasets/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Usage
+    Datasets
   
 
     
@@ -343,22 +350,27 @@
     
     
     
+      
+        
+        
+      
     
-    <li class="md-nav__item md-nav__item--nested">
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Datasets
+    Workflow
   
 
     
@@ -374,7 +386,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Datasets
+    Workflow
   
 
           </label>
@@ -387,7 +399,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../datasets/" class="md-nav__link">
+      <a href="../../../workflow/" class="md-nav__link">
         
   
   
@@ -415,14 +427,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../dataset_catalogue/" class="md-nav__link">
+      <a href="../../../bcsd_guide/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Dataset Catalogue
+    Bias correction & downscaling
   
 
     
@@ -443,42 +455,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../MSWX_guide/" class="md-nav__link">
+      <a href="../../../crop_model_export/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MSWX Guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../dwd_format_guide/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    DWD Export Format
+    Crop-model export
   
 
     
@@ -506,14 +490,41 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../bcsd_guide/" class="md-nav__link">
+      <a href="../../../configuration/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Bias Correction
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../indices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indices
   
 
     
@@ -538,15 +549,20 @@
     
     
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -564,8 +580,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -574,6 +590,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -589,82 +633,7 @@
   <span class="md-ellipsis">
     
   
-    Workflow Tutorial
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Datasets
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Datasets
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../datasets/mswx_example/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    MSWX
+    Getting started
   
 
     
@@ -692,7 +661,7 @@
   <span class="md-ellipsis">
     
   
-    CMIP6 bias-adjusted (0.5 deg)
+    CMIP6 bias-adjusted (W5E5)
   
 
     
@@ -706,40 +675,21 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
               
                 
   
   
   
   
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
+    <li class="md-nav__item">
+      <a href="../../datasets/models_vs_observations/" class="md-nav__link">
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    Extreme Indices
+    Models vs observations
   
 
     
@@ -747,19 +697,11 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Extreme Indices
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
             
               
                 
@@ -775,7 +717,7 @@
   <span class="md-ellipsis">
     
   
-    Heat Waves over Germany
+    Heat waves over Germany
   
 
     
@@ -788,61 +730,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Grids
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Grids
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -858,7 +745,7 @@
   <span class="md-ellipsis">
     
   
-    Resolution & Projection Transformation
+    Reprojection
   
 
     
@@ -871,63 +758,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Provenance
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Provenance
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -952,7 +782,7 @@
   <span class="md-ellipsis">
     
   
-    FAIR Data Crates
+    FAIR provenance
   
 
     
@@ -970,7 +800,7 @@
   <span class="md-ellipsis">
     
   
-    FAIR Data Crates
+    FAIR provenance
   
 
     
@@ -1142,117 +972,6 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Advanced
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Advanced
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../datasets/multi_dataset_comparison/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Multi-Dataset Comparison
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../advanced/cmip_obs_comparison/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CMIP vs Observations
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
               
                 
   
@@ -1267,7 +986,7 @@
   <span class="md-ellipsis">
     
   
-    Bias Correction & Downscaling
+    Bias correction & downscaling
   
 
     
@@ -1280,61 +999,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Climate Assistant (LLM)
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Climate Assistant (LLM)
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1343,14 +1007,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../llm/climate_assistant_test/" class="md-nav__link">
+      <a href="../../llm/orchestrator_demo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Testing the Assistant
+    Climate assistant (LLM)
   
 
     
@@ -1370,64 +1034,9 @@
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
     
       
       
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Reference
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Reference
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
   
   
   
@@ -1440,7 +1049,7 @@
   <span class="md-ellipsis">
     
   
-    API
+    API reference
   
 
     
@@ -1452,23 +1061,22 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../../common/" class="md-nav__link">
+      <a href="../../../citing/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Concepts
+    Citing & licence
   
 
     
@@ -1480,23 +1088,22 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../../faq/" class="md-nav__link">
+      <a href="../../../fairagro/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    FAQ
+    FAIRagro
   
 
     
@@ -1508,17 +1115,61 @@
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
     
       
       
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
   
   
   
@@ -1543,9 +1194,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -1570,9 +1222,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -1585,7 +1238,7 @@
   <span class="md-ellipsis">
     
   
-    Report Issues
+    Issues
   
 
     
@@ -1594,6 +1247,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2520,35 +2181,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ef05ba8d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-1">
-<div>
-<span class="notice" hidden="">Copied!</span>
-<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
-<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-</svg>
-</div>
-</clipboard-copy>
-</div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Uncomment to install climdata in Colab or a fresh environment</span>
-<span class="c1"># !pip install climdata</span>
-</pre></div>
-<div class="clipboard-copy-txt" id="cell-1"># Uncomment to install climdata in Colab or a fresh environment
-# !pip install climdata</div>
-</div>
-</div>
-</div>
-</div>
-</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25325cd0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -2595,10 +2227,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-2">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-1">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -2608,7 +2240,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">html</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Install in Colab or a fresh environment:</span>
+<span class="c1"># %pip install climdata</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">html</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
@@ -2636,7 +2271,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="w">    </span><span class="sd">"""Show paths relative to WORKDIR."""</span>
     <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">WORKDIR</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-2">import html
+<div class="clipboard-copy-txt" id="cell-1"># Install in Colab or a fresh environment:
+# %pip install climdata
+
+import html
 import json
 import os
 import warnings
@@ -2710,16 +2348,16 @@ def rel(path):
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=846c46e2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=846c46e2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-3">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-2">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -2748,7 +2386,7 @@ def rel(path):
 <span class="n">ex</span><span class="o">.</span><span class="n">cfg</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">fair</span><span class="o">.</span><span class="n">title</span> <span class="o">=</span> <span class="s2">"Hot-spell frequency, Berlin, 2022–2023 (HYRAS)"</span>
 <span class="n">ex</span><span class="o">.</span><span class="n">provenance</span>          <span class="c1"># nothing has run yet</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3">overrides = [
+<div class="clipboard-copy-txt" id="cell-2">overrides = [
     "dataset=hyras",
     "variables=[tasmax]",
     "box.lat_min=52.3", "box.lat_max=52.7",      # Berlin
@@ -2770,18 +2408,6 @@ ex.provenance          # nothing has run yet</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>[]</pre>
-</div>
-</div>
-</div>
-</div>
 </div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3acc40ae">
@@ -2794,16 +2420,16 @@ ex.provenance          # nothing has run yet</div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=32aa3550">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=32aa3550">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-4">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-3">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -2816,79 +2442,23 @@ ex.provenance          # nothing has run yet</div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="n">ds</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">extract</span><span class="p">()</span>
 <span class="n">ex</span><span class="o">.</span><span class="n">provenance</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-4">ds = ex.extract()
+<div class="clipboard-copy-txt" id="cell-3">ds = ex.extract()
 ex.provenance[-1]</div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>⬇️  Checking: https://opendata.dwd.de/climate_environment/CDC/grids_germany/daily/hyras_de/air_temperature_max/tasmax_hyras_1_2022_v6-1_de.nc
-⬇️  Downloading: https://opendata.dwd.de/climate_environment/CDC/grids_germany/daily/hyras_de/air_temperature_max/tasmax_hyras_1_2022_v6-1_de.nc
-✅ Saved: /beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data/HYRAS/TASMAX/tasmax_hyras_1_2022_v6-1_de.nc
-⬇️  Checking: https://opendata.dwd.de/climate_environment/CDC/grids_germany/daily/hyras_de/air_temperature_max/tasmax_hyras_1_2023_v6-1_de.nc
-⬇️  Downloading: https://opendata.dwd.de/climate_environment/CDC/grids_germany/daily/hyras_de/air_temperature_max/tasmax_hyras_1_2023_v6-1_de.nc
-✅ Saved: /beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data/HYRAS/TASMAX/tasmax_hyras_1_2023_v6-1_de.nc
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>{'step': 1,
- 'action': 'extract',
- 'status': 'completed',
- 'started': '2026-10-21T08:59:51Z',
- 'ended': '2026-10-21T09:00:13Z',
- 'duration_s': 22.582,
- 'parameters': {'dataset': 'hyras',
-  'provider_class': 'HYRASmirror',
-  'variables': ['tasmax'],
-  'start_date': '2022-01-01',
-  'end_date': '2023-12-31',
-  'selection': {'box': {'lat_min': 52.3,
-    'lat_max': 52.7,
-    'lon_min': 13.0,
-    'lon_max': 13.8}},
-  'region': None,
-  'converted_units': {'tasmax': 'degC'},
-  'data_dir': '/beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data'},
- 'output': {'type': 'xarray.Dataset',
-  'variables': [{'name': 'tasmax',
-    'long_name': 'Daily Maximum Air Temperature',
-    'standard_name': 'air_temperature',
-    'units': '°C',
-    'dims': ['time', 'y', 'x'],
-    'shape': [730, 48, 53],
-    'dtype': 'float64'}],
-  'dims': {'time': 730, 'y': 48, 'x': 53},
-  'temporal_coverage': {'start': '2022-01-01', 'end': '2023-12-31'},
-  'spatial_coverage': {'lat_min': 52.277489,
-   'lat_max': 52.721129,
-   'lon_min': 12.99864,
-   'lon_max': 13.796092},
-  'crs': None}}</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4221ed20">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4221ed20">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-5">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-4">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -2904,7 +2474,7 @@ ex.provenance[-1]</div>
 <span class="n">steps</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">ex</span><span class="o">.</span><span class="n">provenance_record</span><span class="p">())</span>
 <span class="n">steps</span><span class="p">[[</span><span class="s2">"step"</span><span class="p">,</span> <span class="s2">"action"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">,</span> <span class="s2">"started"</span><span class="p">,</span> <span class="s2">"duration_s"</span><span class="p">]]</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5">ex.reproject()
+<div class="clipboard-copy-txt" id="cell-4">ex.reproject()
 ex.calc_index()
 
 steps = pd.DataFrame(ex.provenance_record())
@@ -2913,81 +2483,17 @@ steps[["step", "action", "status", "started", "duration_s"]]</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[5]:</div>
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>step</th>
-<th>action</th>
-<th>status</th>
-<th>started</th>
-<th>duration_s</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>0</th>
-<td>1</td>
-<td>extract</td>
-<td>completed</td>
-<td>2026-10-21T08:59:51Z</td>
-<td>22.582</td>
-</tr>
-<tr>
-<th>1</th>
-<td>2</td>
-<td>reproject</td>
-<td>completed</td>
-<td>2026-10-21T09:00:13Z</td>
-<td>0.411</td>
-</tr>
-<tr>
-<th>2</th>
-<td>3</td>
-<td>calc_index</td>
-<td>completed</td>
-<td>2026-10-21T09:00:14Z</td>
-<td>2.659</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2b9abde8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2b9abde8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-6">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-5">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3003,46 +2509,11 @@ steps[["step", "action", "status", "started", "duration_s"]]</div>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="s2">"parameters"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"     </span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-6"># The parameters each step actually used
+<div class="clipboard-copy-txt" id="cell-5"># The parameters each step actually used
 for s in ex.provenance_record():
     print(f"{s['step']}. {s['action']}")
     for k, v in s["parameters"].items():
         print(f"     {k:&lt;20} {v}")</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>1. extract
-     dataset              hyras
-     provider_class       HYRASmirror
-     variables            ['tasmax']
-     start_date           2022-01-01
-     end_date             2023-12-31
-     selection            {'box': {'lat_min': 52.3, 'lat_max': 52.7, 'lon_min': 13.0, 'lon_max': 13.8}}
-     region               None
-     converted_units      {'tasmax': 'degC'}
-     data_dir             /beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data
-2. reproject
-     target_projection    EPSG:4326
-     target_resolution    0.05 deg
-     method               bilinear
-     align                True
-     bounds               None
-     engine               rasterio
-     dsinfo_dims          ['x', 'y']
-3. calc_index
-     index                hot_spell_frequency
-     function             xclim.indices.hot_spell_frequency
-     input_variables      ['tasmax']
-     args                 {'freq': 'YS', 'window': 3}
-</pre>
 </div>
 </div>
 </div>
@@ -3059,16 +2530,16 @@ for s in ex.provenance_record():
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bf61afdc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bf61afdc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-7">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-6">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3087,7 +2558,7 @@ for s in ex.provenance_record():
 <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">crate</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()):</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;75</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="si">:</span><span class="s2">&gt;9,</span><span class="si">}</span><span class="s2"> bytes"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-7">nc_file = ex.to_nc()
+<div class="clipboard-copy-txt" id="cell-6">nc_file = ex.to_nc()
 ex.to_dataframe()
 csv_file = ex.to_csv()
 
@@ -3095,24 +2566,6 @@ crate = Path(ex.crate_dir)
 print(rel(crate))
 for f in sorted(crate.iterdir()):
     print(f"   {f.name:&lt;75} {f.stat().st_size:&gt;9,} bytes")</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>crates/hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31_crate
-   hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.csv    28,167 bytes
-   hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.nc    26,996 bytes
-   meta.json                                                                      11,599 bytes
-   ro-crate-metadata.json                                                          9,477 bytes
-   ro-crate-preview.html                                                          11,529 bytes
-</pre>
 </div>
 </div>
 </div>
@@ -3129,16 +2582,16 @@ for f in sorted(crate.iterdir()):
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=73413879">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=73413879">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-7">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3151,49 +2604,23 @@ for f in sorted(crate.iterdir()):
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="n">meta</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">crate</span> <span class="o">/</span> <span class="s2">"meta.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
 <span class="nb">list</span><span class="p">(</span><span class="n">meta</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-8">meta = json.loads((crate / "meta.json").read_text())
+<div class="clipboard-copy-txt" id="cell-7">meta = json.loads((crate / "meta.json").read_text())
 list(meta)</div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>['schema_version',
- 'crate_id',
- 'title',
- 'description',
- 'created',
- 'updated',
- 'creator',
- 'license',
- 'source_dataset',
- 'source_dataset_info',
- 'data',
- 'files',
- 'processing',
- 'config',
- 'software']</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a308dd62">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a308dd62">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3206,97 +2633,23 @@ list(meta)</div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># The files in the crate, with their checksums</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="s2">"files"</span><span class="p">])[[</span><span class="s2">"path"</span><span class="p">,</span> <span class="s2">"role"</span><span class="p">,</span> <span class="s2">"size_bytes"</span><span class="p">,</span> <span class="s2">"sha256"</span><span class="p">]]</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-9"># The files in the crate, with their checksums
+<div class="clipboard-copy-txt" id="cell-8"># The files in the crate, with their checksums
 pd.DataFrame(meta["files"])[["path", "role", "size_bytes", "sha256"]]</div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>path</th>
-<th>role</th>
-<th>size_bytes</th>
-<th>sha256</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>0</th>
-<td>hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0...</td>
-<td>data</td>
-<td>26996.0</td>
-<td>e9a819cc4c6e3c6d81c6b15642573599986ecccc7c51be...</td>
-</tr>
-<tr>
-<th>1</th>
-<td>hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0...</td>
-<td>data</td>
-<td>28167.0</td>
-<td>abcadd6ea87ae8dc53c8fd4dfb2ab2ab9c6632926ab063...</td>
-</tr>
-<tr>
-<th>2</th>
-<td>meta.json</td>
-<td>metadata</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-<tr>
-<th>3</th>
-<td>ro-crate-metadata.json</td>
-<td>metadata</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-<tr>
-<th>4</th>
-<td>ro-crate-preview.html</td>
-<td>metadata</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3cd1b512">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3cd1b512">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3309,40 +2662,23 @@ pd.DataFrame(meta["files"])[["path", "role", "size_bytes", "sha256"]]</div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># What the data contains</span>
 <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"data"</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"dims"</span><span class="p">,</span> <span class="s2">"temporal_coverage"</span><span class="p">,</span> <span class="s2">"spatial_coverage"</span><span class="p">)}</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-10"># What the data contains
+<div class="clipboard-copy-txt" id="cell-9"># What the data contains
 {k: meta["data"][k] for k in ("dims", "temporal_coverage", "spatial_coverage")}</div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[10]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>{'dims': {'lon': 19, 'lat': 11, 'time': 2},
- 'temporal_coverage': {'start': '2022-01-01', 'end': '2023-01-01'},
- 'spatial_coverage': {'lat_min': 52.225,
-  'lat_max': 52.725,
-  'lon_min': 12.975,
-  'lon_max': 13.875}}</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a1466a02">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a1466a02">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3360,7 +2696,7 @@ pd.DataFrame(meta["files"])[["path", "role", "size_bytes", "sha256"]]</div>
      <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"processing"</span><span class="p">]]</span>
 <span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-11"># The processing chain, from download to the files on disk
+<div class="clipboard-copy-txt" id="cell-10"># The processing chain, from download to the files on disk
 pd.DataFrame(
     [{"step": s["step"], "action": s["action"], "status": s["status"],
       "duration_s": s.get("duration_s"),
@@ -3371,105 +2707,17 @@ pd.DataFrame(
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[11]:</div>
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>step</th>
-<th>action</th>
-<th>status</th>
-<th>duration_s</th>
-<th>wrote</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>0</th>
-<td>1</td>
-<td>extract</td>
-<td>completed</td>
-<td>22.582</td>
-<td></td>
-</tr>
-<tr>
-<th>1</th>
-<td>2</td>
-<td>reproject</td>
-<td>completed</td>
-<td>0.411</td>
-<td></td>
-</tr>
-<tr>
-<th>2</th>
-<td>3</td>
-<td>calc_index</td>
-<td>completed</td>
-<td>2.659</td>
-<td></td>
-</tr>
-<tr>
-<th>3</th>
-<td>4</td>
-<td>to_nc</td>
-<td>completed</td>
-<td>0.068</td>
-<td>hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0...</td>
-</tr>
-<tr>
-<th>4</th>
-<td>5</td>
-<td>to_dataframe</td>
-<td>completed</td>
-<td>0.011</td>
-<td></td>
-</tr>
-<tr>
-<th>5</th>
-<td>6</td>
-<td>to_csv</td>
-<td>completed</td>
-<td>0.008</td>
-<td>hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0...</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0eba2a2d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0eba2a2d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-12">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3482,67 +2730,23 @@ pd.DataFrame(
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># The extract step, in full</span>
 <span class="n">meta</span><span class="p">[</span><span class="s2">"processing"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-12"># The extract step, in full
+<div class="clipboard-copy-txt" id="cell-11"># The extract step, in full
 meta["processing"][0]</div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[12]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>{'step': 1,
- 'action': 'extract',
- 'status': 'completed',
- 'started': '2026-10-21T08:59:51Z',
- 'ended': '2026-10-21T09:00:13Z',
- 'duration_s': 22.582,
- 'parameters': {'dataset': 'hyras',
-  'provider_class': 'HYRASmirror',
-  'variables': ['tasmax'],
-  'start_date': '2022-01-01',
-  'end_date': '2023-12-31',
-  'selection': {'box': {'lat_min': 52.3,
-    'lat_max': 52.7,
-    'lon_min': 13.0,
-    'lon_max': 13.8}},
-  'region': None,
-  'converted_units': {'tasmax': 'degC'},
-  'data_dir': '/beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data'},
- 'output': {'type': 'xarray.Dataset',
-  'variables': [{'name': 'tasmax',
-    'long_name': 'Daily Maximum Air Temperature',
-    'standard_name': 'air_temperature',
-    'units': '°C',
-    'dims': ['time', 'y', 'x'],
-    'shape': [730, 48, 53],
-    'dtype': 'float64'}],
-  'dims': {'time': 730, 'y': 48, 'x': 53},
-  'temporal_coverage': {'start': '2022-01-01', 'end': '2023-12-31'},
-  'spatial_coverage': {'lat_min': 52.277489,
-   'lat_max': 52.721129,
-   'lon_min': 12.99864,
-   'lon_max': 13.796092},
-  'crs': None}}</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0f0de771">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0f0de771">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-13">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-12">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3555,50 +2759,23 @@ meta["processing"][0]</div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># The configuration this run used, with catalogue entries resolved to what was used</span>
 <span class="n">meta</span><span class="p">[</span><span class="s2">"config"</span><span class="p">][</span><span class="s2">"resolved"</span><span class="p">]</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-13"># The configuration this run used, with catalogue entries resolved to what was used
+<div class="clipboard-copy-txt" id="cell-12"># The configuration this run used, with catalogue entries resolved to what was used
 meta["config"]["resolved"]</div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[13]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>{'dataset': {'explore': {'full_name': 'Hydrologische Rasterdaten (DWD Gridded)',
-   'type': 'Observation (Gridded)',
-   'coverage': 'Germany',
-   'resolution': '1 km',
-   'frequency': 'daily',
-   'time_range': '1951-01-01 to present',
-   'source': 'DWD open-data server',
-   'notes': 'High-resolution gridded climatology over Germany.'},
-  'lat_dim': 'y',
-  'lon_dim': 'x'},
- 'variables': {'tasmax': {'cf_name': 'air_temperature',
-   'long_name': 'Daily maximum near-surface air temperature',
-   'units': 'degC'}},
- 'index': {'hot_spell_frequency': {'function': 'xclim.indices.hot_spell_frequency',
-   'variables': ['tasmax'],
-   'args': {'freq': 'YS', 'window': 3}}}}</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=491ab6ea">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=491ab6ea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-14">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-13">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3610,33 +2787,7 @@ meta["config"]["resolved"]</div>
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="n">meta</span><span class="p">[</span><span class="s2">"software"</span><span class="p">]</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-14">meta["software"]</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[14]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>{'python': '3.10.17',
- 'platform': 'Linux-5.14.0-503.35.1.el9_5.x86_64-x86_64-with-glibc2.34',
- 'packages': {'climdata': '1.0.0',
-  'xarray': '2024.7.0',
-  'numpy': '1.26.4',
-  'pandas': '2.3.3',
-  'xclim': '0.56.0',
-  'dask': '2024.8.2',
-  'netCDF4': '1.7.2',
-  'h5netcdf': '1.8.1',
-  'rioxarray': '0.18.2',
-  'rasterio': '1.4.3',
-  'pyproj': '3.7.1',
-  'xesmf': '0.8.8',
-  'hydra-core': '1.3.2'}}</pre>
+<div class="clipboard-copy-txt" id="cell-13">meta["software"]</div>
 </div>
 </div>
 </div>
@@ -3653,16 +2804,16 @@ meta["config"]["resolved"]</div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5d147459">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5d147459">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-15">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-14">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3678,30 +2829,11 @@ meta["config"]["resolved"]</div>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"climdata_crate_id:"</span><span class="p">,</span> <span class="n">out</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"climdata_crate_id"</span><span class="p">])</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"license:          "</span><span class="p">,</span> <span class="n">out</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"license"</span><span class="p">])</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-15">with xr.open_dataset(nc_file) as out:
+<div class="clipboard-copy-txt" id="cell-14">with xr.open_dataset(nc_file) as out:
     print(out.attrs["history"])
     print()
     print("climdata_crate_id:", out.attrs["climdata_crate_id"])
     print("license:          ", out.attrs["license"])</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>2026-10-21T09:00:16Z climdata 1.0.0 to_nc fair=true
-2026-10-21T09:00:16Z climdata 1.0.0 calc_index index=hot_spell_frequency function=xclim.indices.hot_spell_frequency input_variables=["tasmax"] args={"freq":"YS","window":3}
-2026-10-21T09:00:14Z climdata 1.0.0 reproject target_projection=EPSG:4326 target_resolution=0.05 deg method=bilinear align=true bounds=null engine=rasterio dsinfo_dims=["x","y"]
-2026-10-21T09:00:13Z climdata 1.0.0 extract dataset=hyras provider_class=HYRASmirror variables=["tasmax"] start_date=2022-01-01 end_date=2023-12-31 selection={"box":{"lat_min":52.3,"lat_max":52.7,"lon_min":13.0,"lon_max":13.8}} region=null converted_units={"tasmax":"degC"} data_dir=/beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data
-
-climdata_crate_id: bf0f11ee-a4dc-41f8-9869-979cb94c23e1
-license:           https://creativecommons.org/licenses/by/4.0/
-</pre>
 </div>
 </div>
 </div>
@@ -3718,16 +2850,16 @@ license:           https://creativecommons.org/licenses/by/4.0/
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87b4a7c3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=87b4a7c3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-16">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-15">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3743,29 +2875,11 @@ license:           https://creativecommons.org/licenses/by/4.0/
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;16</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'startTime'</span><span class="p">]</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'endTime'</span><span class="p">]</span><span class="si">}</span><span class="s2">  "</span>
           <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s1">'additionalProperty'</span><span class="p">])</span><span class="si">}</span><span class="s2"> parameters"</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"  → .</span><span class="si">{</span><span class="n">result</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">result</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-16">graph = json.loads((crate / "ro-crate-metadata.json").read_text())["@graph"]
+<div class="clipboard-copy-txt" id="cell-15">graph = json.loads((crate / "ro-crate-metadata.json").read_text())["@graph"]
 for a in (e for e in graph if e["@type"] == "CreateAction"):
     result = ", ".join(r["@id"].rsplit(".", 1)[-1] for r in a.get("result", []))
     print(f"{a['name']:&lt;16} {a['startTime']} → {a['endTime']}  "
           f"{len(a['additionalProperty'])} parameters" + (f"  → .{result}" if result else ""))</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>1. extract       2026-10-21T08:59:51Z → 2026-10-21T09:00:13Z  9 parameters
-2. reproject     2026-10-21T09:00:13Z → 2026-10-21T09:00:14Z  7 parameters
-3. calc_index    2026-10-21T09:00:14Z → 2026-10-21T09:00:16Z  4 parameters
-4. to_nc         2026-10-21T09:00:16Z → 2026-10-21T09:00:17Z  1 parameters  → .nc
-5. to_dataframe  2026-10-21T09:00:17Z → 2026-10-21T09:00:17Z  0 parameters
-6. to_csv        2026-10-21T09:00:17Z → 2026-10-21T09:00:17Z  2 parameters  → .csv
-</pre>
 </div>
 </div>
 </div>
@@ -3782,16 +2896,16 @@ for a in (e for e in graph if e["@type"] == "CreateAction"):
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=81c77528">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=81c77528">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-17">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-16">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3804,156 +2918,8 @@ for a in (e for e in graph if e["@type"] == "CreateAction"):
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="p">(</span><span class="n">crate</span> <span class="o">/</span> <span class="s2">"ro-crate-preview.html"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>
 <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="sa">f</span><span class="s1">'&lt;iframe srcdoc="</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">page</span><span class="p">)</span><span class="si">}</span><span class="s1">" style="width:100%;height:640px;border:1px solid #ccc"&gt;&lt;/iframe&gt;'</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-17">page = (crate / "ro-crate-preview.html").read_text()
+<div class="clipboard-copy-txt" id="cell-16">page = (crate / "ro-crate-preview.html").read_text()
 display(HTML(f'&lt;iframe srcdoc="{html.escape(page)}" style="width:100%;height:640px;border:1px solid #ccc"&gt;&lt;/iframe&gt;'))</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<iframe srcdoc="&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-&lt;meta charset=&quot;UTF-8&quot;&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-&lt;title&gt;Hot-spell frequency, Berlin, 2022–2023 (HYRAS)&lt;/title&gt;
-&lt;style&gt;
-:root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--line:#d1d9e0;--head:#f6f8fa;--accent:#0969da;
-  --ok:#1a7f37;--fail:#cf222e;--skip:#9a6700}
-@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--line:#3d444d;
-  --head:#151b23;--accent:#4493f8;--ok:#3fb950;--fail:#f85149;--skip:#d29922}}
-body{font:15px/1.5 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif;color:var(--fg);background:var(--bg);
-  max-width:1000px;margin:2rem auto;padding:0 16px}
-h1{font-size:1.6rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
-.sub{color:var(--muted);margin-top:0}
-table{border-collapse:collapse;width:100%;font-size:.9rem;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:.35rem .6rem;text-align:left;vertical-align:top}
-th{background:var(--head);font-weight:600}
-code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
-.ok{color:var(--ok)}.failed{color:var(--fail)}.skipped{color:var(--skip)}
-a{color:var(--accent)}ul.p{margin:0;padding-left:1rem}
-details summary{cursor:pointer;color:var(--accent)}
-pre{background:var(--head);border:1px solid var(--line);padding:.8rem;overflow-x:auto;font-size:12px}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;Hot-spell frequency, Berlin, 2022–2023 (HYRAS)&lt;/h1&gt;
-&lt;p class=&quot;sub&quot;&gt;hot_spell_frequency derived from HYRAS with climdata, 2022-01-01 to 2023-01-01. See meta.json for every processing step.&lt;/p&gt;
-
-&lt;h2&gt;Overview&lt;/h2&gt;
-&lt;table&gt;&lt;tr&gt;&lt;th&gt;Source dataset&lt;/th&gt;&lt;td&gt;HYRAS&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Period&lt;/th&gt;&lt;td&gt;2022-01-01 → 2023-01-01&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Spatial extent&lt;/th&gt;&lt;td&gt;52.225–52.725 °N, 12.975–13.875 °E&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Dimensions&lt;/th&gt;&lt;td&gt;lon: 19, lat: 11, time: 2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Created&lt;/th&gt;&lt;td&gt;2026-10-21T09:00:16Z&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Updated&lt;/th&gt;&lt;td&gt;2026-10-21T09:00:17Z&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Creator&lt;/th&gt;&lt;td&gt;climdata_example&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;License&lt;/th&gt;&lt;td&gt;&lt;a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot;&gt;https://creativecommons.org/licenses/by/4.0/&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Produced by&lt;/th&gt;&lt;td&gt;climdata 1.0.0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Crate ID&lt;/th&gt;&lt;td&gt;&lt;code&gt;bf0f11ee-a4dc-41f8-9869-979cb94c23e1&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-
-&lt;h2&gt;Variables&lt;/h2&gt;
-&lt;table&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Long name&lt;/th&gt;&lt;th&gt;Units&lt;/th&gt;&lt;th&gt;Dimensions&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;hot_spell_frequency&lt;/code&gt;&lt;/td&gt;&lt;td&gt;hot_spell_frequency&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;time, lat, lon&lt;/td&gt;&lt;td&gt;int64&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-
-&lt;h2&gt;Processing history&lt;/h2&gt;
-&lt;p class=&quot;sub&quot;&gt;Every step that produced the files in this crate, in the order it ran.&lt;/p&gt;
-&lt;table&gt;&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Step&lt;/th&gt;&lt;th&gt;Started (UTC) / duration&lt;/th&gt;&lt;th&gt;Parameters&lt;/th&gt;&lt;th&gt;Output&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;&lt;b&gt;extract&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;ok&quot;&gt;completed&lt;/span&gt;&lt;/td&gt;&lt;td&gt;2026-10-21T08:59:51Z&lt;br&gt;22.582 s&lt;/td&gt;&lt;td&gt;&lt;ul class='p'&gt;&lt;li&gt;&lt;code&gt;dataset&lt;/code&gt; = &lt;code&gt;hyras&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;provider_class&lt;/code&gt; = &lt;code&gt;HYRASmirror&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;variables&lt;/code&gt; = &lt;code&gt;[&amp;quot;tasmax&amp;quot;]&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;start_date&lt;/code&gt; = &lt;code&gt;2022-01-01&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;end_date&lt;/code&gt; = &lt;code&gt;2023-12-31&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;selection&lt;/code&gt; = &lt;code&gt;{&amp;quot;box&amp;quot;: {&amp;quot;lat_min&amp;quot;: 52.3, &amp;quot;lat_max&amp;quot;: 52.7, &amp;quot;lon_min&amp;quot;: 13.0, &amp;quot;lon_max&amp;quot;: 13.8}}&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;region&lt;/code&gt; = &lt;code&gt;null&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;converted_units&lt;/code&gt; = &lt;code&gt;{&amp;quot;tasmax&amp;quot;: &amp;quot;degC&amp;quot;}&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;data_dir&lt;/code&gt; = &lt;code&gt;/beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;tasmax&lt;/code&gt;&lt;br&gt;time=730 × y=48 × x=53&lt;br&gt;2022-01-01 → 2023-12-31&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;&lt;b&gt;reproject&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;ok&quot;&gt;completed&lt;/span&gt;&lt;/td&gt;&lt;td&gt;2026-10-21T09:00:13Z&lt;br&gt;0.411 s&lt;/td&gt;&lt;td&gt;&lt;ul class='p'&gt;&lt;li&gt;&lt;code&gt;target_projection&lt;/code&gt; = &lt;code&gt;EPSG:4326&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;target_resolution&lt;/code&gt; = &lt;code&gt;0.05 deg&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;method&lt;/code&gt; = &lt;code&gt;bilinear&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;align&lt;/code&gt; = &lt;code&gt;true&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;bounds&lt;/code&gt; = &lt;code&gt;null&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;engine&lt;/code&gt; = &lt;code&gt;rasterio&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;dsinfo_dims&lt;/code&gt; = &lt;code&gt;[&amp;quot;x&amp;quot;, &amp;quot;y&amp;quot;]&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;tasmax&lt;/code&gt;&lt;br&gt;lon=19 × lat=11 × time=730&lt;br&gt;2022-01-01 → 2023-12-31&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;&lt;b&gt;calc_index&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;ok&quot;&gt;completed&lt;/span&gt;&lt;/td&gt;&lt;td&gt;2026-10-21T09:00:14Z&lt;br&gt;2.659 s&lt;/td&gt;&lt;td&gt;&lt;ul class='p'&gt;&lt;li&gt;&lt;code&gt;index&lt;/code&gt; = &lt;code&gt;hot_spell_frequency&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;function&lt;/code&gt; = &lt;code&gt;xclim.indices.hot_spell_frequency&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;input_variables&lt;/code&gt; = &lt;code&gt;[&amp;quot;tasmax&amp;quot;]&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;args&lt;/code&gt; = &lt;code&gt;{&amp;quot;freq&amp;quot;: &amp;quot;YS&amp;quot;, &amp;quot;window&amp;quot;: 3}&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;hot_spell_frequency&lt;/code&gt;&lt;br&gt;lon=19 × lat=11 × time=2&lt;br&gt;2022-01-01 → 2023-01-01&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;&lt;b&gt;to_nc&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;ok&quot;&gt;completed&lt;/span&gt;&lt;/td&gt;&lt;td&gt;2026-10-21T09:00:16Z&lt;br&gt;0.068 s&lt;/td&gt;&lt;td&gt;&lt;ul class='p'&gt;&lt;li&gt;&lt;code&gt;fair&lt;/code&gt; = &lt;code&gt;true&lt;/code&gt;&lt;/li&gt;&lt;li&gt;wrote &lt;a href=&quot;hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.nc&quot;&gt;&lt;code&gt;hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.nc&lt;/code&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;/beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data/crates/hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31_crate/hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.nc&lt;/code&gt;&lt;br&gt;26.4 KB&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;&lt;b&gt;to_dataframe&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;ok&quot;&gt;completed&lt;/span&gt;&lt;/td&gt;&lt;td&gt;2026-10-21T09:00:17Z&lt;br&gt;0.011 s&lt;/td&gt;&lt;td&gt;&lt;ul class='p'&gt;&lt;/ul&gt;&lt;/td&gt;&lt;td&gt;DataFrame, 418 rows&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;&lt;b&gt;to_csv&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;ok&quot;&gt;completed&lt;/span&gt;&lt;/td&gt;&lt;td&gt;2026-10-21T09:00:17Z&lt;br&gt;0.008 s&lt;/td&gt;&lt;td&gt;&lt;ul class='p'&gt;&lt;li&gt;&lt;code&gt;format&lt;/code&gt; = &lt;code&gt;default&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;fair&lt;/code&gt; = &lt;code&gt;true&lt;/code&gt;&lt;/li&gt;&lt;li&gt;wrote &lt;a href=&quot;hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.csv&quot;&gt;&lt;code&gt;hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.csv&lt;/code&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-
-&lt;h2&gt;Files&lt;/h2&gt;
-&lt;table&gt;&lt;tr&gt;&lt;th&gt;File&lt;/th&gt;&lt;th&gt;Content&lt;/th&gt;&lt;th&gt;Size&lt;/th&gt;&lt;th&gt;SHA-256&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.nc&quot;&gt;hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.nc&lt;/a&gt;&lt;/td&gt;&lt;td&gt;NetCDF dataset (CF-1.8)&lt;/td&gt;&lt;td&gt;26.4 KB&lt;/td&gt;&lt;td&gt;&lt;code&gt;e9a819cc4c6e3c6d81c6b15642573599986ecccc7c51befb087b92983f271763&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.csv&quot;&gt;hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31.csv&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Tab-separated table&lt;/td&gt;&lt;td&gt;27.5 KB&lt;/td&gt;&lt;td&gt;&lt;code&gt;abcadd6ea87ae8dc53c8fd4dfb2ab2ab9c6632926ab06393174bb1389686e5f9&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;meta.json&quot;&gt;meta.json&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Full processing record&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;ro-crate-metadata.json&quot;&gt;ro-crate-metadata.json&lt;/a&gt;&lt;/td&gt;&lt;td&gt;RO-Crate 1.1 JSON-LD manifest&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;ro-crate-preview.html&quot;&gt;ro-crate-preview.html&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Human-readable summary&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-
-&lt;h2&gt;Software environment&lt;/h2&gt;
-&lt;p class=&quot;sub&quot;&gt;Python 3.10.17 on Linux-5.14.0-503.35.1.el9_5.x86_64-x86_64-with-glibc2.34&lt;/p&gt;
-&lt;table&gt;&lt;tr&gt;&lt;th&gt;Package&lt;/th&gt;&lt;th&gt;Version&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;climdata&lt;/td&gt;&lt;td&gt;1.0.0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;xarray&lt;/td&gt;&lt;td&gt;2024.7.0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;numpy&lt;/td&gt;&lt;td&gt;1.26.4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;pandas&lt;/td&gt;&lt;td&gt;2.3.3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;xclim&lt;/td&gt;&lt;td&gt;0.56.0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;dask&lt;/td&gt;&lt;td&gt;2024.8.2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;netCDF4&lt;/td&gt;&lt;td&gt;1.7.2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;h5netcdf&lt;/td&gt;&lt;td&gt;1.8.1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rioxarray&lt;/td&gt;&lt;td&gt;0.18.2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;rasterio&lt;/td&gt;&lt;td&gt;1.4.3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;pyproj&lt;/td&gt;&lt;td&gt;3.7.1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;xesmf&lt;/td&gt;&lt;td&gt;0.8.8&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;hydra-core&lt;/td&gt;&lt;td&gt;1.3.2&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-
-&lt;h2&gt;Configuration&lt;/h2&gt;
-&lt;details&gt;&lt;summary&gt;Show the configuration this run used&lt;/summary&gt;
-&lt;pre&gt;{
-  &amp;quot;dataset&amp;quot;: &amp;quot;hyras&amp;quot;,
-  &amp;quot;lat&amp;quot;: null,
-  &amp;quot;lon&amp;quot;: null,
-  &amp;quot;aoi&amp;quot;: null,
-  &amp;quot;shapefile&amp;quot;: null,
-  &amp;quot;variables&amp;quot;: [
-    &amp;quot;tasmax&amp;quot;
-  ],
-  &amp;quot;data_dir&amp;quot;: &amp;quot;/beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data&amp;quot;,
-  &amp;quot;region&amp;quot;: null,
-  &amp;quot;box&amp;quot;: {
-    &amp;quot;lat_min&amp;quot;: 52.3,
-    &amp;quot;lat_max&amp;quot;: 52.7,
-    &amp;quot;lon_min&amp;quot;: 13.0,
-    &amp;quot;lon_max&amp;quot;: 13.8
-  },
-  &amp;quot;time_range&amp;quot;: {
-    &amp;quot;start_date&amp;quot;: &amp;quot;2022-01-01&amp;quot;,
-    &amp;quot;end_date&amp;quot;: &amp;quot;2023-12-31&amp;quot;
-  },
-  &amp;quot;index&amp;quot;: &amp;quot;hot_spell_frequency&amp;quot;,
-  &amp;quot;impute&amp;quot;: null,
-  &amp;quot;target_projection&amp;quot;: &amp;quot;EPSG:4326&amp;quot;,
-  &amp;quot;target_resolution&amp;quot;: &amp;quot;0.05 deg&amp;quot;,
-  &amp;quot;regrid&amp;quot;: {
-    &amp;quot;method&amp;quot;: &amp;quot;bilinear&amp;quot;,
-    &amp;quot;align&amp;quot;: true,
-    &amp;quot;bounds&amp;quot;: null,
-    &amp;quot;engine&amp;quot;: &amp;quot;rasterio&amp;quot;
-  },
-  &amp;quot;experiment_id&amp;quot;: &amp;quot;historical&amp;quot;,
-  &amp;quot;source_id&amp;quot;: &amp;quot;MIROC6&amp;quot;,
-  &amp;quot;table_id&amp;quot;: &amp;quot;day&amp;quot;,
-  &amp;quot;output&amp;quot;: {
-    &amp;quot;out_dir&amp;quot;: &amp;quot;/beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data/crates&amp;quot;,
-    &amp;quot;filename_csv&amp;quot;: &amp;quot;{provider}_{parameter}_LAT{lat_or_lat_range}_LON{lon_or_lon_range}_{start}_{end}.csv&amp;quot;,
-    &amp;quot;filename_zarr&amp;quot;: &amp;quot;{provider}_{parameter}_LAT{lat_or_lat_range}_LON{lon_or_lon_range}_{start}_{end}.zarr&amp;quot;,
-    &amp;quot;filename_nc&amp;quot;: &amp;quot;{provider}_{parameter}_LAT{lat_or_lat_range}_LON{lon_or_lon_range}_{start}_{end}.nc&amp;quot;,
-    &amp;quot;fmt&amp;quot;: &amp;quot;standard&amp;quot;,
-    &amp;quot;fair&amp;quot;: {
-      &amp;quot;enabled&amp;quot;: true,
-      &amp;quot;title&amp;quot;: &amp;quot;Hot-spell frequency, Berlin, 2022\u20132023 (HYRAS)&amp;quot;,
-      &amp;quot;description&amp;quot;: null,
-      &amp;quot;creator&amp;quot;: &amp;quot;climdata_example&amp;quot;,
-      &amp;quot;license&amp;quot;: null,
-      &amp;quot;zip&amp;quot;: false
-    }
-  },
-  &amp;quot;resolved&amp;quot;: {
-    &amp;quot;dataset&amp;quot;: {
-      &amp;quot;explore&amp;quot;: {
-        &amp;quot;full_name&amp;quot;: &amp;quot;Hydrologische Rasterdaten (DWD Gridded)&amp;quot;,
-        &amp;quot;type&amp;quot;: &amp;quot;Observation (Gridded)&amp;quot;,
-        &amp;quot;coverage&amp;quot;: &amp;quot;Germany&amp;quot;,
-        &amp;quot;resolution&amp;quot;: &amp;quot;1 km&amp;quot;,
-        &amp;quot;frequency&amp;quot;: &amp;quot;daily&amp;quot;,
-        &amp;quot;time_range&amp;quot;: &amp;quot;1951-01-01 to present&amp;quot;,
-        &amp;quot;source&amp;quot;: &amp;quot;DWD open-data server&amp;quot;,
-        &amp;quot;notes&amp;quot;: &amp;quot;High-resolution gridded climatology over Germany.&amp;quot;
-      },
-      &amp;quot;lat_dim&amp;quot;: &amp;quot;y&amp;quot;,
-      &amp;quot;lon_dim&amp;quot;: &amp;quot;x&amp;quot;
-    },
-    &amp;quot;variables&amp;quot;: {
-      &amp;quot;tasmax&amp;quot;: {
-        &amp;quot;cf_name&amp;quot;: &amp;quot;air_temperature&amp;quot;,
-        &amp;quot;long_name&amp;quot;: &amp;quot;Daily maximum near-surface air temperature&amp;quot;,
-        &amp;quot;units&amp;quot;: &amp;quot;degC&amp;quot;
-      }
-    },
-    &amp;quot;index&amp;quot;: {
-      &amp;quot;hot_spell_frequency&amp;quot;: {
-        &amp;quot;function&amp;quot;: &amp;quot;xclim.indices.hot_spell_frequency&amp;quot;,
-        &amp;quot;variables&amp;quot;: [
-          &amp;quot;tasmax&amp;quot;
-        ],
-        &amp;quot;args&amp;quot;: {
-          &amp;quot;freq&amp;quot;: &amp;quot;YS&amp;quot;,
-          &amp;quot;window&amp;quot;: 3
-        }
-      }
-    }
-  }
-}&lt;/pre&gt;&lt;/details&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-" style="width:100%;height:640px;border:1px solid #ccc"></iframe>
 </div>
 </div>
 </div>
@@ -3970,16 +2936,16 @@ pre{background:var(--head);border:1px solid var(--line);padding:.8rem;overflow-x
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fe141d54">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fe141d54">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-18">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-17">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3993,23 +2959,9 @@ pre{background:var(--head);border:1px solid var(--line);padding:.8rem;overflow-x
     <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="s2">"role"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"data"</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s1">'path'</span><span class="p">])</span><span class="o">.</span><span class="n">suffix</span><span class="si">:</span><span class="s2">&lt;5</span><span class="si">}</span><span class="s2"> checksum matches: </span><span class="si">{</span><span class="n">f</span><span class="p">[</span><span class="s1">'sha256'</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">sha256</span><span class="p">(</span><span class="n">crate</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="s1">'path'</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-18">for f in meta["files"]:
+<div class="clipboard-copy-txt" id="cell-17">for f in meta["files"]:
     if f["role"] == "data":
         print(f"{Path(f['path']).suffix:&lt;5} checksum matches: {f['sha256'] == sha256(crate / f['path'])}")</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>.nc   checksum matches: True
-.csv  checksum matches: True
-</pre>
 </div>
 </div>
 </div>
@@ -4026,16 +2978,16 @@ pre{background:var(--head);border:1px solid var(--line);padding:.8rem;overflow-x
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b5d3d2ac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b5d3d2ac">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-19">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-18">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4050,33 +3002,10 @@ pre{background:var(--head);border:1px solid var(--line);padding:.8rem;overflow-x
 <span class="nb">print</span><span class="p">(</span><span class="n">rel</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">crate_dir</span><span class="p">))</span>
 <span class="p">[</span><span class="n">s</span><span class="p">[</span><span class="s2">"action"</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ex2</span><span class="o">.</span><span class="n">provenance_record</span><span class="p">()]</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-19">ex2 = ClimData(overrides=overrides)
+<div class="clipboard-copy-txt" id="cell-18">ex2 = ClimData(overrides=overrides)
 result = ex2.run_workflow(actions=["extract", "reproject", "calc_index", "to_nc"])
 print(rel(result.crate_dir))
 [s["action"] for s in ex2.provenance_record()]</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>⬇️  Checking: https://opendata.dwd.de/climate_environment/CDC/grids_germany/daily/hyras_de/air_temperature_max/tasmax_hyras_1_2022_v6-1_de.nc
-✔️  Exists locally: /beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data/HYRAS/TASMAX/tasmax_hyras_1_2022_v6-1_de.nc
-⬇️  Checking: https://opendata.dwd.de/climate_environment/CDC/grids_germany/daily/hyras_de/air_temperature_max/tasmax_hyras_1_2023_v6-1_de.nc
-✔️  Exists locally: /beegfs/muduchuru/pkgs_fnl/climdata/docs/examples/fair/data/HYRAS/TASMAX/tasmax_hyras_1_2023_v6-1_de.nc
-crates/hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31_crate
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[19]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>['extract', 'reproject', 'calc_index', 'to_nc']</pre>
 </div>
 </div>
 </div>
@@ -4093,16 +3022,16 @@ crates/hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1a3448f8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1a3448f8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-20">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-19">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4115,21 +3044,8 @@ crates/hyras_hot_spell_frequency_LAT52.3-52.7_LON13.0-13.8_2022-01-01_2023-12-31
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="n">bare</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">to_nc</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">WORKDIR</span> <span class="o">/</span> <span class="s2">"bare"</span> <span class="o">/</span> <span class="s2">"hot_spells.nc"</span><span class="p">),</span> <span class="n">fair</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">rel</span><span class="p">(</span><span class="n">bare</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-20">bare = ex.to_nc(filename=str(WORKDIR / "bare" / "hot_spells.nc"), fair=False)
+<div class="clipboard-copy-txt" id="cell-19">bare = ex.to_nc(filename=str(WORKDIR / "bare" / "hot_spells.nc"), fair=False)
 print(rel(bare))</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>bare/hot_spells.nc
-</pre>
 </div>
 </div>
 </div>
@@ -4165,7 +3081,7 @@ print(rel(bare))</div>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="November 12, 2026 13:28:26 UTC"><span class="timeago" datetime="2026-11-12T13:28:26+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="November 12, 2026 13:28:26 UTC">2026-11-12</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 18:15:26 UTC">December 21, 2026</span>
   </span>
 
     
@@ -4175,7 +3091,7 @@ print(rel(bare))</div>
     <span class="md-icon" title="Created">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="October 21, 2026 09:52:56 UTC"><span class="timeago" datetime="2026-10-21T09:52:56+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="October 21, 2026 09:52:56 UTC">2026-10-21</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 21, 2026 09:52:56 UTC">October 21, 2026</span>
   </span>
 
     
@@ -4206,12 +3122,52 @@ print(rel(bare))</div>
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../grid/reprojection/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Reprojection">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Reprojection
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../sdba/sdba/" class="md-footer__link md-footer__link--next" aria-label="Next: Bias correction &amp; downscaling">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Bias correction & downscaling
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2024 - 2024 Kaushik Muduchuru
+      Copyright &copy; 2024–2026 Kaushik Muduchuru
     </div>
   
   
@@ -4235,14 +3191,10 @@ print(rel(bare))</div>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../../js/timeago.min.js"></script>
-      
-        <script src="../../../js/timeago_mkdocs_material.js"></script>
       
     
   </body>

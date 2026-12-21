@@ -6,19 +6,19 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="This project automates the fetching, extraction and processing of weather data from multiple sources — such as MSWX, DWD HYRAS, ERA5-Land, NASA-NEX-GDDP, and more — for a given location and time range.">
+        <meta name="description" content="One configuration-driven API for climate data from observations, reanalyses and CMIP6 projections, with xclim indices and tabular export.">
       
       
-        <meta name="author" content="Kaushikreddym">
+        <meta name="author" content="Kaushik Muduchuru">
       
       
         <link rel="canonical" href="https://Kaushikreddym.github.io/climdata/examples/datasets/cmip_w5e5_example/">
       
       
-        <link rel="prev" href="../mswx_example/">
+        <link rel="prev" href="../../wrapper_workflow/">
       
       
-        <link rel="next" href="../../indices/heatwave_germany/">
+        <link rel="next" href="../models_vs_observations/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>CMIP6 bias-adjusted (0.5 deg) - climdata</title>
+        <title>CMIP6 bias-adjusted (W5E5) - climdata</title>
       
     
     
@@ -50,18 +50,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:300,300i,400,400i,700,700i%7CRegular:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Google Sans";--md-code-font:"Regular"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans 3";--md-code-font:"Source Code Pro"}</style>
       
     
-    
-      <link rel="stylesheet" href="../../../css/timeago.css">
     
       <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
     
       <link rel="stylesheet" href="../../../overrides/assets.css">
-    
-      <link rel="stylesheet" href="../../../overrides/catalogue.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -79,7 +75,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-green" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="green">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -88,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#example-1-basic-usage-point-extraction" class="md-skip">
+        <a href="#cmip6-bias-adjusted-to-w5e5-isimip3b-05" class="md-skip">
           Skip to content
         </a>
       
@@ -123,7 +119,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              CMIP6 bias-adjusted (0.5 deg)
+              CMIP6 bias-adjusted (W5E5)
             
           </span>
         </div>
@@ -136,7 +132,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-green" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="green"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="light-green"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
     
   
 </form>
@@ -166,16 +176,13 @@
       </label>
       <nav class="md-search__options" aria-label="Search">
         
-          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
-            
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
-          </a>
-        
         <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -200,7 +207,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    GitHub
+    Kaushikreddym/climdata
   </div>
 </a>
       </div>
@@ -245,7 +252,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    GitHub
+    Kaushikreddym/climdata
   </div>
 </a>
     </div>
@@ -313,14 +320,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../usage/" class="md-nav__link">
+      <a href="../../../datasets/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Usage
+    Datasets
   
 
     
@@ -343,22 +350,27 @@
     
     
     
+      
+        
+        
+      
     
-    <li class="md-nav__item md-nav__item--nested">
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Datasets
+    Workflow
   
 
     
@@ -374,7 +386,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Datasets
+    Workflow
   
 
           </label>
@@ -387,7 +399,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../datasets/" class="md-nav__link">
+      <a href="../../../workflow/" class="md-nav__link">
         
   
   
@@ -415,14 +427,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../dataset_catalogue/" class="md-nav__link">
+      <a href="../../../bcsd_guide/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Dataset Catalogue
+    Bias correction & downscaling
   
 
     
@@ -443,42 +455,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../MSWX_guide/" class="md-nav__link">
+      <a href="../../../crop_model_export/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MSWX Guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../dwd_format_guide/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    DWD Export Format
+    Crop-model export
   
 
     
@@ -506,14 +490,41 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../bcsd_guide/" class="md-nav__link">
+      <a href="../../../configuration/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Bias Correction
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../indices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indices
   
 
     
@@ -538,15 +549,20 @@
     
     
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -564,8 +580,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -574,6 +590,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -589,84 +633,7 @@
   <span class="md-ellipsis">
     
   
-    Workflow Tutorial
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Datasets
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Datasets
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../mswx_example/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    MSWX
+    Getting started
   
 
     
@@ -693,6 +660,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -701,7 +670,7 @@
   <span class="md-ellipsis">
     
   
-    CMIP6 bias-adjusted (0.5 deg)
+    CMIP6 bias-adjusted (W5E5)
   
 
     
@@ -719,7 +688,7 @@
   <span class="md-ellipsis">
     
   
-    CMIP6 bias-adjusted (0.5 deg)
+    CMIP6 bias-adjusted (W5E5)
   
 
     
@@ -735,6 +704,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -743,10 +714,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#example-1-basic-usage-point-extraction" class="md-nav__link">
+  <a href="#1-discover-experiments-and-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example 1: Basic Usage - Point Extraction
+        1. Discover experiments and models
       
     </span>
   </a>
@@ -754,10 +725,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#example-2-end-to-end-workflow" class="md-nav__link">
+  <a href="#2-point-two-scenarios" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example 2: End-to-End Workflow
+        2. Point: two scenarios
       
     </span>
   </a>
@@ -765,10 +736,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#example-3-explore-available-models-and-scenarios" class="md-nav__link">
+  <a href="#3-bounding-box" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example 3: Explore Available Models and Scenarios
+        3. Bounding box
       
     </span>
   </a>
@@ -776,126 +747,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#example-4-compare-multiple-scenarios" class="md-nav__link">
+  <a href="#4-index-in-one-call" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example 4: Compare Multiple Scenarios
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#example-5-regional-extraction-with-bounding-box" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 5: Regional Extraction with Bounding Box
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#example-6-save-data-to-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 6: Save Data to File
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#example-7-using-the-climdata-workflow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 7: Using the ClimData Workflow
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#example-8-calculate-climate-indices" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 8: Calculate Climate Indices
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#key-features" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Key Features
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Key Features">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#scenarios-available" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scenarios Available
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#models-available-in-isimip3b" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Models Available in ISIMIP3b
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#variables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Variables
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#notes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Notes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
+        4. Index in one call
       
     </span>
   </a>
@@ -911,40 +766,21 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
               
                 
   
   
   
   
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
+    <li class="md-nav__item">
+      <a href="../models_vs_observations/" class="md-nav__link">
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    Extreme Indices
+    Models vs observations
   
 
     
@@ -952,19 +788,11 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Extreme Indices
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
             
               
                 
@@ -980,7 +808,7 @@
   <span class="md-ellipsis">
     
   
-    Heat Waves over Germany
+    Heat waves over Germany
   
 
     
@@ -993,61 +821,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Grids
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Grids
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1063,7 +836,7 @@
   <span class="md-ellipsis">
     
   
-    Resolution & Projection Transformation
+    Reprojection
   
 
     
@@ -1076,61 +849,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Provenance
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Provenance
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1146,118 +864,7 @@
   <span class="md-ellipsis">
     
   
-    FAIR Data Crates
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Advanced
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Advanced
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../multi_dataset_comparison/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Multi-Dataset Comparison
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../advanced/cmip_obs_comparison/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CMIP vs Observations
+    FAIR provenance
   
 
     
@@ -1285,7 +892,7 @@
   <span class="md-ellipsis">
     
   
-    Bias Correction & Downscaling
+    Bias correction & downscaling
   
 
     
@@ -1298,61 +905,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Climate Assistant (LLM)
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Climate Assistant (LLM)
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1361,14 +913,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../llm/climate_assistant_test/" class="md-nav__link">
+      <a href="../../llm/orchestrator_demo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Testing the Assistant
+    Climate assistant (LLM)
   
 
     
@@ -1388,64 +940,9 @@
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
     
       
       
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Reference
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Reference
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
   
   
   
@@ -1458,7 +955,7 @@
   <span class="md-ellipsis">
     
   
-    API
+    API reference
   
 
     
@@ -1470,23 +967,22 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../../common/" class="md-nav__link">
+      <a href="../../../citing/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Concepts
+    Citing & licence
   
 
     
@@ -1498,23 +994,22 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../../faq/" class="md-nav__link">
+      <a href="../../../fairagro/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    FAQ
+    FAIRagro
   
 
     
@@ -1526,17 +1021,61 @@
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
     
       
       
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
   
   
   
@@ -1561,9 +1100,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -1588,9 +1128,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -1603,7 +1144,7 @@
   <span class="md-ellipsis">
     
   
-    Report Issues
+    Issues
   
 
     
@@ -1612,6 +1153,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1633,6 +1182,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1641,10 +1192,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#example-1-basic-usage-point-extraction" class="md-nav__link">
+  <a href="#1-discover-experiments-and-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example 1: Basic Usage - Point Extraction
+        1. Discover experiments and models
       
     </span>
   </a>
@@ -1652,10 +1203,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#example-2-end-to-end-workflow" class="md-nav__link">
+  <a href="#2-point-two-scenarios" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example 2: End-to-End Workflow
+        2. Point: two scenarios
       
     </span>
   </a>
@@ -1663,10 +1214,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#example-3-explore-available-models-and-scenarios" class="md-nav__link">
+  <a href="#3-bounding-box" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example 3: Explore Available Models and Scenarios
+        3. Bounding box
       
     </span>
   </a>
@@ -1674,126 +1225,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#example-4-compare-multiple-scenarios" class="md-nav__link">
+  <a href="#4-index-in-one-call" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example 4: Compare Multiple Scenarios
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#example-5-regional-extraction-with-bounding-box" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 5: Regional Extraction with Bounding Box
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#example-6-save-data-to-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 6: Save Data to File
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#example-7-using-the-climdata-workflow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 7: Using the ClimData Workflow
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#example-8-calculate-climate-indices" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 8: Calculate Climate Indices
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#key-features" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Key Features
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Key Features">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#scenarios-available" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scenarios Available
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#models-available-in-isimip3b" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Models Available in ISIMIP3b
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#variables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Variables
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#notes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Notes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
+        4. Index in one call
       
     </span>
   </a>
@@ -1826,8 +1261,6 @@
   
   
 
-
-  <h1>CMIP6 bias-adjusted (0.5 deg)</h1>
 
 <script>
 (function (global, factory) {
@@ -2550,7 +1983,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </style>
 <!-- End of mermaid configuration --><div class="jupyter-wrapper">
 <div class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b650d8d10fbd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6b47784">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2560,8 +1993,21 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ac680ac">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h1 id="cmip6-bias-adjusted-to-w5e5-isimip3b-05">CMIP6 bias-adjusted to W5E5 (ISIMIP3b, 0.5°)<a class="anchor-link" href="#cmip6-bias-adjusted-to-w5e5-isimip3b-05">¶</a></h1><p>Daily CMIP6 projections bias-adjusted against W5E5, downloaded from the ISIMIP
+repository. No account needed. Files are global, so the first download of each
+variable and decade is large.</p>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f75dfdd5d1f3">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=34b9e149">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2579,29 +2025,51 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Uncomment to install climdata in Google Colab or other environments</span>
-<span class="c1"># !pip install climdata</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Install in Colab or a fresh environment:</span>
+<span class="c1"># %pip install climdata</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClimData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">climdata.datasets.CMIP_W5E5</span><span class="w"> </span><span class="kn">import</span> <span class="n">CMIPW5E5</span>
+
+<span class="n">LAT</span><span class="p">,</span> <span class="n">LON</span> <span class="o">=</span> <span class="mf">52.52</span><span class="p">,</span> <span class="mf">13.40</span>                 <span class="c1"># Berlin</span>
+<span class="n">MODEL</span> <span class="o">=</span> <span class="s2">"gfdl-esm4"</span>
+<span class="n">SCENARIOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ssp126"</span><span class="p">,</span> <span class="s2">"ssp370"</span><span class="p">]</span>
+<span class="n">PERIOD</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"time_range.start_date=2015-01-01"</span><span class="p">,</span> <span class="s2">"time_range.end_date=2020-12-31"</span><span class="p">]</span>
+<span class="n">DATA_DIR</span> <span class="o">=</span> <span class="s2">"data_dir=./data"</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-1"># Uncomment to install climdata in Google Colab or other environments
-# !pip install climdata</div>
+<div class="clipboard-copy-txt" id="cell-1"># Install in Colab or a fresh environment:
+# %pip install climdata
+
+import matplotlib.pyplot as plt
+
+from climdata import ClimData
+from climdata.datasets.CMIP_W5E5 import CMIPW5E5
+
+LAT, LON = 52.52, 13.40                 # Berlin
+MODEL = "gfdl-esm4"
+SCENARIOS = ["ssp126", "ssp370"]
+PERIOD = ["time_range.start_date=2015-01-01", "time_range.end_date=2020-12-31"]
+DATA_DIR = "data_dir=./data"</div>
 </div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59d547ff">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8837d3bc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="example-1-basic-usage-point-extraction">Example 1: Basic Usage - Point Extraction<a class="anchor-link" href="#example-1-basic-usage-point-extraction">¶</a></h2><p>Extract climate projection data for a specific location.</p>
+<h2 id="1-discover-experiments-and-models">1. Discover experiments and models<a class="anchor-link" href="#1-discover-experiments-and-models">¶</a></h2>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c0b07850">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f6a99588">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2619,79 +2087,31 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClimData</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">climdata.datasets.CMIP_W5E5</span><span class="w"> </span><span class="kn">import</span> <span class="n">CMIPW5E5</span>
-
-<span class="n">model</span> <span class="o">=</span> <span class="s1">'gfdl-esm4'</span>
-
-<span class="k">for</span> <span class="n">scen</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'ssp126'</span><span class="p">,</span> <span class="s1">'ssp370'</span><span class="p">]:</span>
-
-    <span class="c1"># Configure for Berlin, Germany</span>
-    <span class="n">overrides</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">"dataset=cmip_w5e5"</span><span class="p">,</span>                  <span class="c1"># Select CMIP-W5E5 dataset</span>
-        <span class="s2">"lat=52.52"</span><span class="p">,</span>                          <span class="c1"># Berlin latitude</span>
-        <span class="s2">"lon=13.40"</span><span class="p">,</span>                          <span class="c1"># Berlin longitude</span>
-        <span class="sa">f</span><span class="s2">"experiment_id=</span><span class="si">{</span><span class="n">scen</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>              <span class="c1"># Climate scenario</span>
-        <span class="sa">f</span><span class="s2">"source_id=</span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>                 <span class="c1"># CMIP6 model</span>
-        <span class="s2">"time_range.start_date=2015-01-01"</span><span class="p">,</span>   <span class="c1"># Future period</span>
-        <span class="s2">"time_range.end_date=2015-12-31"</span><span class="p">,</span>
-        <span class="s2">"variables=[tas,tasmin,tasmax,pr,rsds,hurs,sfcWind]"</span><span class="p">,</span>
-        <span class="s2">"data_dir=./data"</span><span class="p">,</span>                    <span class="c1"># Local directory for downloaded files</span>
-    <span class="p">]</span>
-
-    <span class="n">extractor</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="n">overrides</span><span class="p">)</span>
-
-    <span class="c1"># Initialize CMIP-W5E5 dataset</span>
-    <span class="n">cmip_w5e5</span> <span class="o">=</span> <span class="n">CMIPW5E5</span><span class="p">(</span><span class="n">extractor</span><span class="o">.</span><span class="n">cfg</span><span class="p">)</span>
-
-    <span class="c1"># Fetch data from ISIMIP repository</span>
-    <span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">fetch</span><span class="p">()</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">catalogue</span> <span class="o">=</span> <span class="n">CMIPW5E5</span><span class="p">(</span><span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="p">[</span><span class="s2">"dataset=cmip_w5e5"</span><span class="p">])</span><span class="o">.</span><span class="n">cfg</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">catalogue</span><span class="o">.</span><span class="n">get_experiment_ids</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">catalogue</span><span class="o">.</span><span class="n">get_source_ids</span><span class="p">(</span><span class="n">experiment_id</span><span class="o">=</span><span class="s2">"ssp585"</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-2">from climdata import ClimData
-from climdata.datasets.CMIP_W5E5 import CMIPW5E5
-
-model = 'gfdl-esm4'
-
-for scen in ['ssp126', 'ssp370']:
-
-    # Configure for Berlin, Germany
-    overrides = [
-        "dataset=cmip_w5e5",                  # Select CMIP-W5E5 dataset
-        "lat=52.52",                          # Berlin latitude
-        "lon=13.40",                          # Berlin longitude
-        f"experiment_id={scen}",              # Climate scenario
-        f"source_id={model}",                 # CMIP6 model
-        "time_range.start_date=2015-01-01",   # Future period
-        "time_range.end_date=2015-12-31",
-        "variables=[tas,tasmin,tasmax,pr,rsds,hurs,sfcWind]",
-        "data_dir=./data",                    # Local directory for downloaded files
-    ]
-
-    extractor = ClimData(overrides=overrides)
-
-    # Initialize CMIP-W5E5 dataset
-    cmip_w5e5 = CMIPW5E5(extractor.cfg)
-
-    # Fetch data from ISIMIP repository
-    cmip_w5e5.fetch()</div>
+<div class="clipboard-copy-txt" id="cell-2">catalogue = CMIPW5E5(ClimData(overrides=["dataset=cmip_w5e5"]).cfg)
+print(catalogue.get_experiment_ids())
+print(catalogue.get_source_ids(experiment_id="ssp585"))</div>
 </div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c36514a6c3f0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06c66a94">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="example-2-end-to-end-workflow">Example 2: End-to-End Workflow<a class="anchor-link" href="#example-2-end-to-end-workflow">¶</a></h2><p>Chain extraction, imputation, index calculation and NetCDF export in a single call.</p>
+<h2 id="2-point-two-scenarios">2. Point: two scenarios<a class="anchor-link" href="#2-point-two-scenarios">¶</a></h2>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=011edf4f">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a3859d86">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2709,61 +2129,55 @@ for scen in ['ssp126', 'ssp370']:
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">overrides</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"dataset=cmip_w5e5"</span><span class="p">,</span>
-    <span class="s2">"lat=52"</span><span class="p">,</span>
-    <span class="s2">"lon=13"</span><span class="p">,</span>
-    <span class="s2">"time_range.start_date=1989-01-01"</span><span class="p">,</span>  <span class="c1"># Start date for data extraction</span>
-    <span class="s2">"time_range.end_date=1989-12-31"</span><span class="p">,</span>    <span class="c1"># End date for data extraction</span>
-    <span class="s2">"variables=[tasmin]"</span><span class="p">,</span>
-    <span class="s2">"data_dir=./data"</span><span class="p">,</span>                   <span class="c1"># Local directory to store raw/intermediate files</span>
-    <span class="s2">"source_id=GFDL-ESM4"</span><span class="p">,</span>
-    <span class="s2">"index=tn10p"</span><span class="p">,</span>                       <span class="c1"># Climate extreme index to calculate</span>
-    <span class="s2">"impute=BRITS"</span><span class="p">,</span>                      <span class="c1"># Deep-learning gap filling</span>
-<span class="p">]</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">point</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">scen</span> <span class="ow">in</span> <span class="n">SCENARIOS</span><span class="p">:</span>
+    <span class="n">ex</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="p">[</span>
+        <span class="s2">"dataset=cmip_w5e5"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"lat=</span><span class="si">{</span><span class="n">LAT</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"lon=</span><span class="si">{</span><span class="n">LON</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"experiment_id=</span><span class="si">{</span><span class="n">scen</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"source_id=</span><span class="si">{</span><span class="n">MODEL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"variables=[tas,pr]"</span><span class="p">,</span> <span class="o">*</span><span class="n">PERIOD</span><span class="p">,</span> <span class="n">DATA_DIR</span><span class="p">,</span>
+    <span class="p">])</span>
+    <span class="n">point</span><span class="p">[</span><span class="n">scen</span><span class="p">]</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">extract</span><span class="p">()</span>
 
-<span class="c1"># The workflow runs each action in order</span>
-<span class="n">seq</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"extract"</span><span class="p">,</span> <span class="s2">"impute"</span><span class="p">,</span> <span class="s2">"calc_index"</span><span class="p">,</span> <span class="s2">"to_nc"</span><span class="p">]</span>
-
-<span class="n">extractor</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="n">overrides</span><span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">extractor</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">actions</span><span class="o">=</span><span class="n">seq</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">scen</span><span class="p">,</span> <span class="n">ds</span> <span class="ow">in</span> <span class="n">point</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">ds</span><span class="p">[</span><span class="s2">"tas"</span><span class="p">]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="s2">"YS"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">scen</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Annual mean tas, Berlin, </span><span class="si">{</span><span class="n">MODEL</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3">overrides = [
-    "dataset=cmip_w5e5",
-    "lat=52",
-    "lon=13",
-    "time_range.start_date=1989-01-01",  # Start date for data extraction
-    "time_range.end_date=1989-12-31",    # End date for data extraction
-    "variables=[tasmin]",
-    "data_dir=./data",                   # Local directory to store raw/intermediate files
-    "source_id=GFDL-ESM4",
-    "index=tn10p",                       # Climate extreme index to calculate
-    "impute=BRITS",                      # Deep-learning gap filling
-]
+<div class="clipboard-copy-txt" id="cell-3">point = {}
+for scen in SCENARIOS:
+    ex = ClimData(overrides=[
+        "dataset=cmip_w5e5", f"lat={LAT}", f"lon={LON}",
+        f"experiment_id={scen}", f"source_id={MODEL}",
+        "variables=[tas,pr]", *PERIOD, DATA_DIR,
+    ])
+    point[scen] = ex.extract()
 
-# The workflow runs each action in order
-seq = ["extract", "impute", "calc_index", "to_nc"]
-
-extractor = ClimData(overrides=overrides)
-result = extractor.run_workflow(actions=seq)</div>
+fig, ax = plt.subplots(figsize=(8, 3))
+for scen, ds in point.items():
+    ds["tas"].resample(time="YS").mean().plot(ax=ax, label=scen, marker="o")
+ax.set_title(f"Annual mean tas, Berlin, {MODEL}")
+ax.legend()
+plt.show()</div>
 </div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dafba7e1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1a0d5cf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="example-3-explore-available-models-and-scenarios">Example 3: Explore Available Models and Scenarios<a class="anchor-link" href="#example-3-explore-available-models-and-scenarios">¶</a></h2><p>Discover what CMIP6 experiments and models are available.</p>
+<h2 id="3-bounding-box">3. Bounding box<a class="anchor-link" href="#3-bounding-box">¶</a></h2>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=253879b0">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1482be4a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2781,28 +2195,41 @@ result = extractor.run_workflow(actions=seq)</div>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">cmip_w5e5</span> <span class="o">=</span> <span class="n">CMIPW5E5</span><span class="p">(</span><span class="n">extractor</span><span class="o">.</span><span class="n">cfg</span><span class="p">)</span>
-
-<span class="c1"># Get available experiment IDs</span>
-<span class="n">experiments</span> <span class="o">=</span> <span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">get_experiment_ids</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Available CMIP6 Experiments:"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">exp</span> <span class="ow">in</span> <span class="n">experiments</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  - </span><span class="si">{</span><span class="n">exp</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">ex_box</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="p">[</span>
+    <span class="s2">"dataset=cmip_w5e5"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"experiment_id=</span><span class="si">{</span><span class="n">SCENARIOS</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"source_id=</span><span class="si">{</span><span class="n">MODEL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="s2">"box.lat_min=47"</span><span class="p">,</span> <span class="s2">"box.lat_max=55"</span><span class="p">,</span> <span class="s2">"box.lon_min=5"</span><span class="p">,</span> <span class="s2">"box.lon_max=15"</span><span class="p">,</span>
+    <span class="s2">"variables=[tas]"</span><span class="p">,</span> <span class="o">*</span><span class="n">PERIOD</span><span class="p">,</span> <span class="n">DATA_DIR</span><span class="p">,</span>
+<span class="p">])</span>
+<span class="n">ds_box</span> <span class="o">=</span> <span class="n">ex_box</span><span class="o">.</span><span class="n">extract</span><span class="p">()</span>
+<span class="n">ds_box</span><span class="p">[</span><span class="s2">"tas"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s2">"time"</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="s2">"RdYlBu_r"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-4">cmip_w5e5 = CMIPW5E5(extractor.cfg)
-
-# Get available experiment IDs
-experiments = cmip_w5e5.get_experiment_ids()
-print("Available CMIP6 Experiments:")
-for exp in experiments:
-    print(f"  - {exp}")</div>
+<div class="clipboard-copy-txt" id="cell-4">ex_box = ClimData(overrides=[
+    "dataset=cmip_w5e5", f"experiment_id={SCENARIOS[0]}", f"source_id={MODEL}",
+    "box.lat_min=47", "box.lat_max=55", "box.lon_min=5", "box.lon_max=15",
+    "variables=[tas]", *PERIOD, DATA_DIR,
+])
+ds_box = ex_box.extract()
+ds_box["tas"].mean("time").plot(cmap="RdYlBu_r")
+plt.show()</div>
 </div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=082cc8de">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="4-index-in-one-call">4. Index in one call<a class="anchor-link" href="#4-index-in-one-call">¶</a></h2>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=237f1cfc">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3b1be603">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2820,591 +2247,25 @@ for exp in experiments:
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Get available models for a specific experiment</span>
-<span class="n">models</span> <span class="o">=</span> <span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">get_source_ids</span><span class="p">(</span><span class="n">experiment_id</span><span class="o">=</span><span class="s1">'ssp585'</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Available Models for SSP5-8.5:"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">models</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  - </span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="p">[</span>
+    <span class="s2">"dataset=cmip_w5e5"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"lat=</span><span class="si">{</span><span class="n">LAT</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"lon=</span><span class="si">{</span><span class="n">LON</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"experiment_id=</span><span class="si">{</span><span class="n">SCENARIOS</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"source_id=</span><span class="si">{</span><span class="n">MODEL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="s2">"variables=[tasmax]"</span><span class="p">,</span> <span class="o">*</span><span class="n">PERIOD</span><span class="p">,</span> <span class="n">DATA_DIR</span><span class="p">,</span>
+    <span class="s2">"index=hot_spell_frequency"</span><span class="p">,</span>
+<span class="p">])</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s2">"extract"</span><span class="p">,</span> <span class="s2">"calc_index"</span><span class="p">,</span> <span class="s2">"to_csv"</span><span class="p">])</span>
+
+<span class="n">result</span><span class="o">.</span><span class="n">dataframe</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5"># Get available models for a specific experiment
-models = cmip_w5e5.get_source_ids(experiment_id='ssp585')
-print("\nAvailable Models for SSP5-8.5:")
-for model in models:
-    print(f"  - {model}")</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d2e58328">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="example-4-compare-multiple-scenarios">Example 4: Compare Multiple Scenarios<a class="anchor-link" href="#example-4-compare-multiple-scenarios">¶</a></h2><p>Compare low and high emission scenarios for the same location.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9b50d783">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-6">
-<div>
-<span class="notice" hidden="">Copied!</span>
-<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
-<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-</svg>
-</div>
-</clipboard-copy>
-</div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClimData</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">climdata.datasets.CMIP_W5E5</span><span class="w"> </span><span class="kn">import</span> <span class="n">CMIPW5E5</span>
-<span class="c1"># Function to load data for a scenario</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">load_scenario</span><span class="p">(</span><span class="n">scenario</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'gfdl-esm4'</span><span class="p">):</span>
-    <span class="n">overrides</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">"dataset=cmip_w5e5"</span><span class="p">,</span>
-        <span class="s2">"lat=52.52"</span><span class="p">,</span>
-        <span class="s2">"lon=13.40"</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">"experiment_id=</span><span class="si">{</span><span class="n">scenario</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">"source_id=</span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-        <span class="s2">"time_range.start_date=2050-01-01"</span><span class="p">,</span>
-        <span class="s2">"time_range.end_date=2050-12-31"</span><span class="p">,</span>
-        <span class="s2">"variables=[tasmin]"</span><span class="p">,</span>
-        <span class="s2">"data_dir=./data"</span><span class="p">,</span>
-    <span class="p">]</span>
-    <span class="n">extractor</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="n">overrides</span><span class="p">)</span>
-    <span class="n">cmip</span> <span class="o">=</span> <span class="n">CMIPW5E5</span><span class="p">(</span><span class="n">extractor</span><span class="o">.</span><span class="n">cfg</span><span class="p">)</span>
-    <span class="n">cmip</span><span class="o">.</span><span class="n">fetch</span><span class="p">()</span>
-    <span class="n">cmip</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-    <span class="n">cmip</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">point</span><span class="o">=</span><span class="p">(</span><span class="n">extractor</span><span class="o">.</span><span class="n">cfg</span><span class="o">.</span><span class="n">lon</span><span class="p">,</span> <span class="n">extractor</span><span class="o">.</span><span class="n">cfg</span><span class="o">.</span><span class="n">lat</span><span class="p">))</span>
-    <span class="k">return</span> <span class="n">cmip</span><span class="o">.</span><span class="n">ds</span>
+<div class="clipboard-copy-txt" id="cell-5">result = ClimData(overrides=[
+    "dataset=cmip_w5e5", f"lat={LAT}", f"lon={LON}",
+    f"experiment_id={SCENARIOS[1]}", f"source_id={MODEL}",
+    "variables=[tasmax]", *PERIOD, DATA_DIR,
+    "index=hot_spell_frequency",
+]).run_workflow(actions=["extract", "calc_index", "to_csv"])
 
-<span class="c1"># Load low and high emission scenarios</span>
-<span class="n">ds_low</span> <span class="o">=</span> <span class="n">load_scenario</span><span class="p">(</span><span class="s1">'ssp126'</span><span class="p">)</span>  <span class="c1"># Low emissions</span>
-<span class="n">ds_high</span> <span class="o">=</span> <span class="n">load_scenario</span><span class="p">(</span><span class="s1">'ssp585'</span><span class="p">)</span> <span class="c1"># High emissions</span>
-
-<span class="c1"># Plot comparison</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<span class="n">ds_low</span><span class="p">[</span><span class="s1">'tasmin'</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'SSP1-2.6 (Low emissions)'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
-<span class="n">ds_high</span><span class="p">[</span><span class="s1">'tasmin'</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'SSP5-8.5 (High emissions)'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Future Temperature Projections for Berlin'</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Temperature (K)'</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Year'</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-<div class="clipboard-copy-txt" id="cell-6">import xarray as xr
-import matplotlib.pyplot as plt
-from climdata import ClimData
-from climdata.datasets.CMIP_W5E5 import CMIPW5E5
-# Function to load data for a scenario
-def load_scenario(scenario, model='gfdl-esm4'):
-    overrides = [
-        "dataset=cmip_w5e5",
-        "lat=52.52",
-        "lon=13.40",
-        f"experiment_id={scenario}",
-        f"source_id={model}",
-        "time_range.start_date=2050-01-01",
-        "time_range.end_date=2050-12-31",
-        "variables=[tasmin]",
-        "data_dir=./data",
-    ]
-    extractor = ClimData(overrides=overrides)
-    cmip = CMIPW5E5(extractor.cfg)
-    cmip.fetch()
-    cmip.load()
-    cmip.extract(point=(extractor.cfg.lon, extractor.cfg.lat))
-    return cmip.ds
-
-# Load low and high emission scenarios
-ds_low = load_scenario('ssp126')  # Low emissions
-ds_high = load_scenario('ssp585') # High emissions
-
-# Plot comparison
-plt.figure(figsize=(12, 6))
-ds_low['tasmin'].plot(label='SSP1-2.6 (Low emissions)', alpha=0.7)
-ds_high['tasmin'].plot(label='SSP5-8.5 (High emissions)', alpha=0.7)
-plt.title('Future Temperature Projections for Berlin')
-plt.ylabel('Temperature (K)')
-plt.xlabel('Year')
-plt.legend()
-plt.grid(True, alpha=0.3)
-plt.tight_layout()
-plt.show()</div>
+result.dataframe</div>
 </div>
 </div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=92ef4f9e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="example-5-regional-extraction-with-bounding-box">Example 5: Regional Extraction with Bounding Box<a class="anchor-link" href="#example-5-regional-extraction-with-bounding-box">¶</a></h2><p>Extract data for a region instead of a single point.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ddde5cb4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-7">
-<div>
-<span class="notice" hidden="">Copied!</span>
-<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
-<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-</svg>
-</div>
-</clipboard-copy>
-</div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">climdata.datasets.CMIP_W5E5</span><span class="w"> </span><span class="kn">import</span> <span class="n">CMIPW5E5</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClimData</span>
-
-<span class="c1"># Configure for Central Europe region</span>
-<span class="n">overrides</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"dataset=cmip_w5e5"</span><span class="p">,</span>
-    <span class="s2">"experiment_id=ssp126"</span><span class="p">,</span>              <span class="c1"># Low emissions scenario</span>
-    <span class="s2">"source_id=gfdl-esm4"</span><span class="p">,</span>               <span class="c1"># NOAA GFDL Earth System Model</span>
-    <span class="s2">"time_range.start_date=2050-01-01"</span><span class="p">,</span>
-    <span class="s2">"time_range.end_date=2050-12-31"</span><span class="p">,</span>
-    <span class="s2">"variables=[tas,pr]"</span><span class="p">,</span>
-    <span class="s2">"data_dir=./data"</span><span class="p">,</span>
-<span class="p">]</span>
-
-<span class="n">extractor</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="n">overrides</span><span class="p">)</span>
-<span class="n">cmip_w5e5</span> <span class="o">=</span> <span class="n">CMIPW5E5</span><span class="p">(</span><span class="n">extractor</span><span class="o">.</span><span class="n">cfg</span><span class="p">)</span>
-
-<span class="c1"># Fetch and load</span>
-<span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">fetch</span><span class="p">()</span>
-<span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-
-<span class="c1"># Extract for Central Europe bounding box</span>
-<span class="n">box</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">'lon_min'</span><span class="p">:</span> <span class="mf">5.0</span><span class="p">,</span>   <span class="c1"># Western boundary</span>
-    <span class="s1">'lon_max'</span><span class="p">:</span> <span class="mf">15.0</span><span class="p">,</span>  <span class="c1"># Eastern boundary</span>
-    <span class="s1">'lat_min'</span><span class="p">:</span> <span class="mf">47.0</span><span class="p">,</span>  <span class="c1"># Southern boundary</span>
-    <span class="s1">'lat_max'</span><span class="p">:</span> <span class="mf">55.0</span>   <span class="c1"># Northern boundary</span>
-<span class="p">}</span>
-<span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">box</span><span class="o">=</span><span class="n">box</span><span class="p">)</span>
-
-<span class="c1"># View spatial data</span>
-<span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">ds</span>
-</pre></div>
-<div class="clipboard-copy-txt" id="cell-7">from climdata.datasets.CMIP_W5E5 import CMIPW5E5
-from climdata import ClimData
-
-# Configure for Central Europe region
-overrides = [
-    "dataset=cmip_w5e5",
-    "experiment_id=ssp126",              # Low emissions scenario
-    "source_id=gfdl-esm4",               # NOAA GFDL Earth System Model
-    "time_range.start_date=2050-01-01",
-    "time_range.end_date=2050-12-31",
-    "variables=[tas,pr]",
-    "data_dir=./data",
-]
-
-extractor = ClimData(overrides=overrides)
-cmip_w5e5 = CMIPW5E5(extractor.cfg)
-
-# Fetch and load
-cmip_w5e5.fetch()
-cmip_w5e5.load()
-
-# Extract for Central Europe bounding box
-box = {
-    'lon_min': 5.0,   # Western boundary
-    'lon_max': 15.0,  # Eastern boundary
-    'lat_min': 47.0,  # Southern boundary
-    'lat_max': 55.0   # Northern boundary
-}
-cmip_w5e5.extract(box=box)
-
-# View spatial data
-cmip_w5e5.ds</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f84bd311">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
-<div>
-<span class="notice" hidden="">Copied!</span>
-<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
-<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-</svg>
-</div>
-</clipboard-copy>
-</div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Plot a spatial map for a single day</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">hvplot.xarray</span>  <span class="c1"># noqa: F401</span>
-
-<span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">ds</span><span class="p">[</span><span class="s1">'tas'</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">hvplot</span><span class="p">(</span><span class="n">coastline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">geo</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</pre></div>
-<div class="clipboard-copy-txt" id="cell-8"># Plot a spatial map for a single day
-import hvplot.xarray  # noqa: F401
-
-cmip_w5e5.ds['tas'].isel(time=0).hvplot(coastline=True, geo=True)</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eedef83b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="example-6-save-data-to-file">Example 6: Save Data to File<a class="anchor-link" href="#example-6-save-data-to-file">¶</a></h2><p>Export extracted data to NetCDF or CSV format.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7ac33ccf">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
-<div>
-<span class="notice" hidden="">Copied!</span>
-<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
-<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-</svg>
-</div>
-</clipboard-copy>
-</div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">climdata.datasets.CMIP_W5E5</span><span class="w"> </span><span class="kn">import</span> <span class="n">CMIPW5E5</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClimData</span>
-
-<span class="c1"># Configure and extract</span>
-<span class="n">overrides</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"dataset=cmip_w5e5"</span><span class="p">,</span>
-    <span class="s2">"lat=52.52"</span><span class="p">,</span>
-    <span class="s2">"lon=13.40"</span><span class="p">,</span>
-    <span class="s2">"experiment_id=ssp370"</span><span class="p">,</span>
-    <span class="s2">"source_id=mpi-esm1-2-hr"</span><span class="p">,</span>
-    <span class="s2">"time_range.start_date=2080-01-01"</span><span class="p">,</span>
-    <span class="s2">"time_range.end_date=2080-12-31"</span><span class="p">,</span>
-    <span class="s2">"variables=[tas,pr,rsds]"</span><span class="p">,</span>
-    <span class="s2">"data_dir=./data"</span><span class="p">,</span>
-<span class="p">]</span>
-
-<span class="n">extractor</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="n">overrides</span><span class="p">)</span>
-<span class="n">cmip_w5e5</span> <span class="o">=</span> <span class="n">CMIPW5E5</span><span class="p">(</span><span class="n">extractor</span><span class="o">.</span><span class="n">cfg</span><span class="p">)</span>
-<span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">fetch</span><span class="p">()</span>
-<span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-<span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">point</span><span class="o">=</span><span class="p">(</span><span class="n">extractor</span><span class="o">.</span><span class="n">cfg</span><span class="o">.</span><span class="n">lon</span><span class="p">,</span> <span class="n">extractor</span><span class="o">.</span><span class="n">cfg</span><span class="o">.</span><span class="n">lat</span><span class="p">))</span>
-
-<span class="c1"># Save as NetCDF</span>
-<span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">save_netcdf</span><span class="p">(</span><span class="s1">'berlin_ssp370_2080.nc'</span><span class="p">)</span>
-
-<span class="c1"># Save as CSV</span>
-<span class="n">cmip_w5e5</span><span class="o">.</span><span class="n">save_csv</span><span class="p">(</span><span class="s1">'berlin_ssp370_2080.csv'</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Data saved successfully!"</span><span class="p">)</span>
-</pre></div>
-<div class="clipboard-copy-txt" id="cell-9">from climdata.datasets.CMIP_W5E5 import CMIPW5E5
-from climdata import ClimData
-
-# Configure and extract
-overrides = [
-    "dataset=cmip_w5e5",
-    "lat=52.52",
-    "lon=13.40",
-    "experiment_id=ssp370",
-    "source_id=mpi-esm1-2-hr",
-    "time_range.start_date=2080-01-01",
-    "time_range.end_date=2080-12-31",
-    "variables=[tas,pr,rsds]",
-    "data_dir=./data",
-]
-
-extractor = ClimData(overrides=overrides)
-cmip_w5e5 = CMIPW5E5(extractor.cfg)
-cmip_w5e5.fetch()
-cmip_w5e5.load()
-cmip_w5e5.extract(point=(extractor.cfg.lon, extractor.cfg.lat))
-
-# Save as NetCDF
-cmip_w5e5.save_netcdf('berlin_ssp370_2080.nc')
-
-# Save as CSV
-cmip_w5e5.save_csv('berlin_ssp370_2080.csv')
-
-print("✅ Data saved successfully!")</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a28e8b23">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="example-7-using-the-climdata-workflow">Example 7: Using the ClimData Workflow<a class="anchor-link" href="#example-7-using-the-climdata-workflow">¶</a></h2><p>Use the high-level <code>ClimData</code> workflow for end-to-end processing.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=dcf21da7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
-<div>
-<span class="notice" hidden="">Copied!</span>
-<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
-<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-</svg>
-</div>
-</clipboard-copy>
-</div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClimData</span>
-
-<span class="c1"># Configure with overrides</span>
-<span class="n">overrides</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"dataset=cmip_w5e5"</span><span class="p">,</span>
-    <span class="s2">"lat=12.89"</span><span class="p">,</span>
-    <span class="s2">"lon=24.25"</span><span class="p">,</span>
-    <span class="s2">"experiment_id=ssp585"</span><span class="p">,</span>
-    <span class="s2">"source_id=gfdl-esm4"</span><span class="p">,</span>
-    <span class="s2">"time_range.start_date=2050-01-01"</span><span class="p">,</span>
-    <span class="s2">"time_range.end_date=2050-12-31"</span><span class="p">,</span>
-    <span class="s2">"variables=[tasmin,tasmax,pr]"</span><span class="p">,</span>
-    <span class="s2">"data_dir=./data"</span><span class="p">,</span>
-<span class="p">]</span>
-
-<span class="c1"># Initialize extractor</span>
-<span class="n">extractor</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="n">overrides</span><span class="p">)</span>
-
-<span class="c1"># Extract data</span>
-<span class="n">ds</span> <span class="o">=</span> <span class="n">extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">()</span>
-
-<span class="c1"># Convert to DataFrame</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">extractor</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">()</span>
-
-<span class="c1"># Save results</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">extractor</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s1">'csv'</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Data extracted and saved to: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">filename</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-<div class="clipboard-copy-txt" id="cell-10">from climdata import ClimData
-
-# Configure with overrides
-overrides = [
-    "dataset=cmip_w5e5",
-    "lat=12.89",
-    "lon=24.25",
-    "experiment_id=ssp585",
-    "source_id=gfdl-esm4",
-    "time_range.start_date=2050-01-01",
-    "time_range.end_date=2050-12-31",
-    "variables=[tasmin,tasmax,pr]",
-    "data_dir=./data",
-]
-
-# Initialize extractor
-extractor = ClimData(overrides=overrides)
-
-# Extract data
-ds = extractor.extract()
-
-# Convert to DataFrame
-df = extractor.to_dataframe()
-
-# Save results
-result = extractor.save(format='csv')
-
-print(f"Data extracted and saved to: {result.filename}")
-df.head()</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d0515399">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="example-8-calculate-climate-indices">Example 8: Calculate Climate Indices<a class="anchor-link" href="#example-8-calculate-climate-indices">¶</a></h2><p>Compute extreme indices like frost days or heat waves from CMIP-W5E5 data.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=dab5a569">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
-<div>
-<span class="notice" hidden="">Copied!</span>
-<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
-<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-</svg>
-</div>
-</clipboard-copy>
-</div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">climdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClimData</span>
-
-<span class="c1"># Configure with climate index</span>
-<span class="n">overrides</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"dataset=cmip_w5e5"</span><span class="p">,</span>
-    <span class="s2">"lat=52.52"</span><span class="p">,</span>
-    <span class="s2">"lon=13.40"</span><span class="p">,</span>
-    <span class="s2">"experiment_id=ssp585"</span><span class="p">,</span>
-    <span class="s2">"source_id=gfdl-esm4"</span><span class="p">,</span>
-    <span class="s2">"time_range.start_date=2050-01-01"</span><span class="p">,</span>
-    <span class="s2">"time_range.end_date=2079-12-31"</span><span class="p">,</span>  <span class="c1"># 30 years for climate indices</span>
-    <span class="s2">"variables=[tasmin,tasmax,pr]"</span><span class="p">,</span>
-    <span class="s2">"index=tn10p"</span><span class="p">,</span>  <span class="c1"># Cold nights (10th percentile of minimum temperature)</span>
-    <span class="s2">"data_dir=./data"</span><span class="p">,</span>
-<span class="p">]</span>
-
-<span class="n">extractor</span> <span class="o">=</span> <span class="n">ClimData</span><span class="p">(</span><span class="n">overrides</span><span class="o">=</span><span class="n">overrides</span><span class="p">)</span>
-
-<span class="c1"># Extract base data</span>
-<span class="n">ds</span> <span class="o">=</span> <span class="n">extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">()</span>
-
-<span class="c1"># Calculate index</span>
-<span class="n">index_ds</span> <span class="o">=</span> <span class="n">extractor</span><span class="o">.</span><span class="n">calc_index</span><span class="p">()</span>
-
-<span class="c1"># View results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Climate index calculated:"</span><span class="p">)</span>
-<span class="n">index_ds</span>
-</pre></div>
-<div class="clipboard-copy-txt" id="cell-11">from climdata import ClimData
-
-# Configure with climate index
-overrides = [
-    "dataset=cmip_w5e5",
-    "lat=52.52",
-    "lon=13.40",
-    "experiment_id=ssp585",
-    "source_id=gfdl-esm4",
-    "time_range.start_date=2050-01-01",
-    "time_range.end_date=2079-12-31",  # 30 years for climate indices
-    "variables=[tasmin,tasmax,pr]",
-    "index=tn10p",  # Cold nights (10th percentile of minimum temperature)
-    "data_dir=./data",
-]
-
-extractor = ClimData(overrides=overrides)
-
-# Extract base data
-ds = extractor.extract()
-
-# Calculate index
-index_ds = extractor.calc_index()
-
-# View results
-print("Climate index calculated:")
-index_ds</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a301c480">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="key-features">Key Features<a class="anchor-link" href="#key-features">¶</a></h2><h3 id="scenarios-available">Scenarios Available<a class="anchor-link" href="#scenarios-available">¶</a></h3><ul>
-<li><strong>historical</strong>: Historical period (typically 1850-2014)</li>
-<li><strong>ssp126</strong>: Low emissions (sustainability pathway)</li>
-<li><strong>ssp245</strong>: Middle-of-the-road (moderate emissions)</li>
-<li><strong>ssp370</strong>: Medium-high emissions</li>
-<li><strong>ssp585</strong>: High emissions (fossil-fueled development)</li>
-</ul>
-<h3 id="models-available-in-isimip3b">Models Available in ISIMIP3b<a class="anchor-link" href="#models-available-in-isimip3b">¶</a></h3><ul>
-<li><strong>gfdl-esm4</strong>: NOAA Geophysical Fluid Dynamics Laboratory</li>
-<li><strong>ipsl-cm6a-lr</strong>: Institut Pierre-Simon Laplace</li>
-<li><strong>mpi-esm1-2-hr</strong>: Max Planck Institute for Meteorology</li>
-<li><strong>mri-esm2-0</strong>: Meteorological Research Institute</li>
-<li><strong>ukesm1-0-ll</strong>: UK Earth System Modeling</li>
-</ul>
-<h3 id="variables">Variables<a class="anchor-link" href="#variables">¶</a></h3><p>Standard CMIP6 variables are available:</p>
-<ul>
-<li><strong>tas</strong>: Near-surface air temperature (K)</li>
-<li><strong>tasmin</strong>: Daily minimum temperature (K)</li>
-<li><strong>tasmax</strong>: Daily maximum temperature (K)</li>
-<li><strong>pr</strong>: Precipitation (kg m⁻² s⁻¹)</li>
-<li><strong>rsds</strong>: Surface downwelling shortwave radiation (W m⁻²)</li>
-<li><strong>hurs</strong>: Near-surface relative humidity (%)</li>
-<li><strong>sfcWind</strong>: Near-surface wind speed (m s⁻¹)</li>
-<li><strong>ps</strong>: Surface air pressure (Pa)</li>
-</ul>
-<h2 id="notes">Notes<a class="anchor-link" href="#notes">¶</a></h2><ol>
-<li><strong>Data Size</strong>: CMIP6 files can be large. Start with short time periods for testing.</li>
-<li><strong>ISIMIP Client</strong>: Requires <code>isimip-client</code> package for data access.</li>
-<li><strong>Resolution</strong>: Data is provided at 0.5° (~55 km) spatial resolution.</li>
-<li><strong>Bias Adjustment</strong>: ISIMIP3b data is bias-adjusted to W5E5 observations.</li>
-<li><strong>Attribution</strong>: When using this data, cite both CMIP6 and ISIMIP appropriately.</li>
-</ol>
-<h2 id="references">References<a class="anchor-link" href="#references">¶</a></h2><ul>
-<li>ISIMIP: <a href="https://www.isimip.org/">https://www.isimip.org/</a></li>
-<li>CMIP6: <a href="https://www.wcrp-climate.org/wgcm-cmip/wgcm-cmip6">https://www.wcrp-climate.org/wgcm-cmip/wgcm-cmip6</a></li>
-<li>W5E5: <a href="https://doi.org/10.48364/ISIMIP.342217">https://doi.org/10.48364/ISIMIP.342217</a></li>
-</ul>
 </div>
 </div>
 </div>
@@ -3438,7 +2299,7 @@ index_ds</div>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="August 12, 2026 15:14:25 UTC"><span class="timeago" datetime="2026-08-12T15:14:25+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="August 12, 2026 15:14:25 UTC">2026-08-12</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 18:15:26 UTC">December 21, 2026</span>
   </span>
 
     
@@ -3448,7 +2309,7 @@ index_ds</div>
     <span class="md-icon" title="Created">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="January 22, 2026 14:21:38 UTC"><span class="timeago" datetime="2026-01-22T14:21:38+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="January 22, 2026 14:21:38 UTC">2026-01-22</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 22, 2026 14:21:38 UTC">January 22, 2026</span>
   </span>
 
     
@@ -3479,12 +2340,52 @@ index_ds</div>
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../wrapper_workflow/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Getting started">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Getting started
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../models_vs_observations/" class="md-footer__link md-footer__link--next" aria-label="Next: Models vs observations">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Models vs observations
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2024 - 2024 Kaushik Muduchuru
+      Copyright &copy; 2024–2026 Kaushik Muduchuru
     </div>
   
   
@@ -3508,14 +2409,10 @@ index_ds</div>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../../js/timeago.min.js"></script>
-      
-        <script src="../../../js/timeago_mkdocs_material.js"></script>
       
     
   </body>
