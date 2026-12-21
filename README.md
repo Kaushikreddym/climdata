@@ -45,8 +45,10 @@ pip install "climdata[grid]"     # Dask-parallel reprojection (odc-geo)
 pip install "climdata[full]"     # impute + grid + all ML backends
 ```
 
-PyTorch (for the neural imputation methods) and `pycatch22` are not pip extras.
-See [docs/installation.md](docs/installation.md) for how to install them.
+`climdata[impute]` provides SoftImpute, CDRec and XGBOOST gap filling. SoftImpute
+and CDRec run on Linux x86-64 and Apple Silicon Macs; on Linux they need
+OpenBLAS, which conda environments include. BRITS also needs PyTorch, which is
+not a pip extra. See [docs/installation.md](docs/installation.md#imputation-backends).
 
 ## Quick example
 
@@ -150,7 +152,7 @@ Code, vendored code and data are under different terms:
 - **climdata code:** MIT. See [LICENSE](LICENSE).
 - **Vendored code:** keeps its own licence.
   - `climdata/_vendor/isimip3basd` is AGPL-3.0, see its [LICENSE.txt](climdata/_vendor/isimip3basd/LICENSE.txt).
-  - `climdata/_vendor/imputegap` comes from the upstream ImputeGAP project and is under that project's licence.
+  - `climdata/_vendor/imputegap` is a trimmed copy of ImputeGAP 1.1.1 (MIT), see its [LICENSE.txt](climdata/_vendor/imputegap/LICENSE.txt) and [VENDORED.md](climdata/_vendor/imputegap/VENDORED.md).
 - **Data:** climdata only downloads data, and every dataset stays under its
   provider's licence and terms of use. You are responsible for following them.
   In particular:

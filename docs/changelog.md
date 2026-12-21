@@ -10,8 +10,25 @@
     `warnings.filterwarnings("ignore", category=Warning)`, which hid every
     warning in the whole Python session. You may now see warnings from xarray,
     dask and other libraries that were hidden before.
--   Optional imputation dependencies (`scikit-learn`, `toml`, `xlsxwriter`,
-    `ujson`) moved to the new `climdata[impute]` extra.
+-   Optional imputation dependencies (`scikit-learn`, `toml`, `ujson`,
+    `xgboost`) moved to the new `climdata[impute]` extra. `climdata[full]` no
+    longer installs ML backends that only the removed imputegap algorithms used
+    (mlflow, optuna, shap, lightgbm, ray and others).
+
+**Bug fixes**:
+
+-   Gap filling now works. The vendored imputegap imported the upstream
+    `imputegap` package and loaded its config and compiled libraries from there,
+    and those files were not in the repository. As a result `Imputer.impute()`
+    failed with `ModuleNotFoundError` for every method. The vendored copy is now
+    self-contained: it ships `default_values.toml` and the precompiled CDRec and
+    SoftImpute libraries (Linux x86-64, macOS arm64, byte-identical to upstream
+    1.1.1).
+-   `Imputer` flattened `(variable, time, lat, lon)` into series in the wrong
+    order, which mixed time steps across grid cells. It also undid the
+    normalisation with statistics that contained NaN, so any series with a gap
+    came back all-NaN. Both are fixed, and real end-to-end imputation tests were
+    added.
 
 **New features**:
 
@@ -22,8 +39,13 @@
 
 **Improvements**:
 
--   `import climdata` no longer loads the vendored imputegap or warns about
-    `pycatch22`. Imputation is imported only when it is used.
+-   `import climdata` no longer loads the vendored imputegap, and the
+    `pycatch22` warning is gone (nothing uses it). Imputation is imported only
+    when it is used.
+-   Vendored imputegap trimmed to the four methods climdata exposes (SoftImpute,
+    CDRec, XGBOOST, BRITS): 308 unused files (about 93 MB of datasets, notebooks,
+    slides, C++ sources and other algorithms) removed. The upstream MIT licence
+    and a `VENDORED.md` describing the changes were added.
 -   Runtime requirements now match the code. `netCDF4` and `h5netcdf` are
     declared, since several readers need them. Direct imports (`numpy`,
     `shapely`, `fsspec`, `cf_xarray`, `omegaconf`, `pyyaml`, `urllib3`) are

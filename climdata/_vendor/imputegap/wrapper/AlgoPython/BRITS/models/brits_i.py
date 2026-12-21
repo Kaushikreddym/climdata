@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 from torch.autograd import Variable
 
-from imputegap.wrapper.AlgoPython.BRITS.models import rits_i
+from climdata._vendor.imputegap.wrapper.AlgoPython.BRITS.models import rits_i
 
 SEQ_LEN = 36
 RNN_HID_SIZE = 64

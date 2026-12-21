@@ -51,12 +51,10 @@ cf_xarray
 #   conda install -c conda-forge xesmf
 
 # Optional extras (see pyproject.toml):
-#   pip install climdata[impute]   # vendored imputegap: scikit-learn, toml, xlsxwriter, ujson
+#   pip install climdata[impute]   # gap filling: scikit-learn, toml, ujson, xgboost
 #   pip install climdata[grid]     # dask-parallel reprojection (odc-geo)
-#   pip install climdata[full]     # impute + grid + ML backends
+#   pip install climdata[full]     # impute + grid
 #
 # Not installable as pip extras; install manually when needed:
-#   conda install -c conda-forge pycatch22
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
-#   pip install torch-cluster -f https://data.pyg.org/whl/torch-2.3.1+cpu.html
 # See docs/installation.md for the full imputation setup.

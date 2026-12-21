@@ -35,47 +35,34 @@ grid = [
 ]
 
 # pip install climdata[impute]
-# Base stack for the vendored imputegap (statistical and ML imputers).
-# NOTE: pycatch22 and PyTorch are NOT pip extras — install them separately:
-#   conda install -c conda-forge pycatch22
-#   pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu
-#   pip install torch-cluster -f https://data.pyg.org/whl/torch-2.3.1+cpu.html
+# Gap filling with the vendored imputegap: SoftImpute, CDRec, XGBOOST.
+# BRITS additionally needs PyTorch, which is NOT a pip extra; install it with:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
 impute = [
     "scikit-learn",
     "toml",
-    "xlsxwriter",
     "ujson",
+    "xgboost",
 ]
 
 # pip install climdata[full]
-# impute + grid + every optional ML backend used by the vendored imputegap.
 full = [
     "climdata[impute,grid]",
-    "mlflow",
-    "xgboost",
-    "optuna",
-    "shap",
-    "scikit-optimize",
-    "pyswarms",
-    "statsmodels",
-    "MissForest",
-    "lightgbm",
-    "einops",
-    "ray",
-    "fire",
-    "fastdtw",
-    "pytorch-lightning",
-    "torchmetrics",
 ]
 
 
 [tool]
 
 [tool.setuptools.packages.find]
-include = ["climdata*"]
+include = ["climdata", "climdata.*"]  # not "climdata*": that also matches climdata_gui
 # sdba_usecase holds the research scripts, notebooks and geopackage behind the
 # BCSD example. Kept in the repository for provenance, kept out of the wheel.
-exclude = ["docs*", "climdata.sdba_usecase*"]
+exclude = [
+    "docs*",
+    "climdata.sdba_usecase*",
+    # untracked leftovers of trimmed imputegap algorithms in local checkouts
+    "climdata._vendor.imputegap.wrapper.AlgoPython.GRIN*",
+]
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}
@@ -84,7 +71,15 @@ dependencies = {file = ["requirements.txt"]}
 include-package-data = true
 
 [tool.setuptools.package-data]
-climdata = ["conf/**/*"]
+climdata = [
+    "conf/**/*",
+    # vendored imputegap runtime files (CDRec / SoftImpute)
+    "_vendor/imputegap/env/default_values.toml",
+    "_vendor/imputegap/algorithms/lib/lib_cdrec.so",
+    "_vendor/imputegap/algorithms/lib/lib_cdrec.dylib",
+    "_vendor/imputegap/algorithms/lib/lib_soft_impute.so",
+    "_vendor/imputegap/algorithms/lib/lib_soft_impute.dylib",
+]
 
 [tool.bumpversion]
 current_version = "1.1.0"

@@ -1085,7 +1085,7 @@ class Imputation:
                 ----------
                 S. Papadimitriou, J. Sun, and C. Faloutsos. Streaming pattern discovery in multiple time-series. In Proceedings of the 31st International Conference on Very Large Data Bases, Trondheim, Norway, August 30 - September 2, 2005, pages 697–708, 2005.
                 """
-                from imputegap.algorithms.spirit import spirit
+                from climdata._vendor.imputegap.algorithms.spirit import spirit
 
                 if params is not None:
                     k, w, lambda_value = self._check_params(user_def, params)
@@ -1144,7 +1144,7 @@ class Imputation:
                 ----------
                 J. Cai, E. J. Candès, and Z. Shen. A singular value thresholding algorithm for matrix completion. SIAM Journal on Optimization, 20(4):1956–1982, 2010. [8] J. Cambronero, J. K. Feser, M. J. Smith, and
                 """
-                from imputegap.algorithms.svt import svt
+                from climdata._vendor.imputegap.algorithms.svt import svt
 
                 if params is not None:
                     tau = self._check_params(user_def, params)[0]
@@ -1219,7 +1219,7 @@ class Imputation:
                 ----------
                 H.-F. Yu, N. Rao, and I. S. Dhillon, "Temporal Regularized Matrix Factorization for High-dimensional Time Series Prediction," in *Advances in Neural Information Processing Systems*, vol. 29, 2016. [Online]. Available: https://proceedings.neurips.cc/paper_files/paper/2016/file/85422afb467e9456013a2a51d4dff702-Paper.pdf
                 """
-                from imputegap.algorithms.trmf import trmf
+                from climdata._vendor.imputegap.algorithms.trmf import trmf
 
                 if params is not None:
                     lags, K, lambda_f, lambda_x, lambda_w, eta, alpha, max_iter = self._check_params(user_def, params)
@@ -1309,7 +1309,7 @@ class Imputation:
                 https://github.com/yuenshingyan/MissForest
                 https://pypi.org/project/MissForest/
                 """
-                from imputegap.algorithms.miss_forest import miss_forest
+                from climdata._vendor.imputegap.algorithms.miss_forest import miss_forest
 
                 if params is not None:
                     n_estimators, max_iter, max_features, seed = self._check_params(user_def, params)
@@ -1374,7 +1374,7 @@ class Imputation:
                 S. F. Buck, (1960). “A Method of Estimation of Missing Values in Multivariate Data Suitable for use with an Electronic Computer”. Journal of the Royal Statistical Society 22(2): 302-306.
                 https://scikit-learn.org/stable/modules/generated/sklearn.impute.IterativeImputer.html#sklearn.impute.IterativeImputer
                 """
-                from imputegap.algorithms.mice import mice
+                from climdata._vendor.imputegap.algorithms.mice import mice
 
                 if params is not None:
                     max_iter, tol, initial_strategy, seed = self._check_params(user_def, params)
@@ -1433,7 +1433,7 @@ class Imputation:
                 https://dl.acm.org/doi/10.1145/2939672.2939785
                 https://medium.com/@tzhaonj/imputing-missing-data-using-xgboost-802757cace6d
                 """
-                from imputegap.algorithms.xgboost import xgboost
+                from climdata._vendor.imputegap.algorithms.xgboost import xgboost
 
                 if params is not None:
                     n_estimators, seed = self._check_params(user_def, params)
@@ -1491,7 +1491,7 @@ class Imputation:
                 A. Zhang, S. Song, Y. Sun and J. Wang, "Learning Individual Models for Imputation," 2019 IEEE 35th International Conference on Data Engineering (ICDE), Macao, China, 2019, pp. 160-171, doi: 10.1109/ICDE.2019.00023.
                 keywords: {Data models;Adaptation models;Computational modeling;Predictive models;Numerical models;Aggregates;Regression tree analysis;Missing values;Data imputation}
                 """
-                from imputegap.algorithms.iim import iim
+                from climdata._vendor.imputegap.algorithms.iim import iim
 
                 if params is not None:
                     learning_neighbours, algo_code = self._check_params(user_def, params)
@@ -1570,7 +1570,7 @@ class Imputation:
                 Yi, X., Zheng, Y., Zhang, J., & Li, T. ST-MVL: Filling Missing Values in Geo-Sensory Time Series Data.
                 School of Information Science and Technology, Southwest Jiaotong University; Microsoft Research; Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences.
                 """
-                from imputegap.algorithms.stmvl import stmvl
+                from climdata._vendor.imputegap.algorithms.stmvl import stmvl
 
                 if params is not None:
                     window_size, gamma, alpha = self._check_params(user_def, params)
@@ -1631,7 +1631,7 @@ class Imputation:
                 ----------
                 L. Li, J. McCann, N. S. Pollard, and C. Faloutsos. Dynammo: mining and summarization of coevolving sequences with missing values. In Proceedings of the 15th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, Paris, France, June 28 - July 1, 2009, pages 507–516, 2009.
                 """
-                from imputegap.algorithms.dynammo import dynammo
+                from climdata._vendor.imputegap.algorithms.dynammo import dynammo
 
                 if params is not None:
                     h, max_iteration, approximation = self._check_params(user_def, params)
@@ -1687,7 +1687,7 @@ class Imputation:
                 ----------
                 K. Wellenzohn, M. H. Böhlen, A. Dignös, J. Gamper, and H. Mitterer. Continuous imputation of missing values in streams of pattern-determining time series. In Proceedings of the 20th International Conference on Extending Database Technology, EDBT 2017, Venice, Italy, March 21-24, 2017., pages 330–341, 2017.
                 """
-                from imputegap.algorithms.tkcm import tkcm
+                from climdata._vendor.imputegap.algorithms.tkcm import tkcm
 
                 if params is not None:
                     rank = self._check_params(user_def, params)[0]
@@ -1782,7 +1782,7 @@ class Imputation:
                 ----------
                 J. Yoon, W. R. Zame and M. van der Schaar, "Estimating Missing Data in Temporal Data Streams Using Multi-Directional Recurrent Neural Networks," in IEEE Transactions on Biomedical Engineering, vol. 66, no. 5, pp. 1477-1490, May 2019, doi: 10.1109/TBME.2018.2874712. keywords: {Time measurement;Interpolation;Estimation;Medical diagnostic imaging;Correlation;Recurrent neural networks;Biomedical measurement;Missing data;temporal data streams;imputation;recurrent neural nets}
                 """
-                from imputegap.algorithms.mrnn import mrnn
+                from climdata._vendor.imputegap.algorithms.mrnn import mrnn
 
                 if not (self._check_dl_split(split_ratio=tr_ratio)):
                     self.recov_data = self.incomp_data
@@ -1855,7 +1855,7 @@ class Imputation:
                 ----------
                 Cao, W., Wang, D., Li, J., Zhou, H., Li, L. & Li, Y. BRITS: Bidirectional Recurrent Imputation for Time Series. Advances in Neural Information Processing Systems, 31 (2018). https://proceedings.neurips.cc/paper_files/paper/2018/file/734e6bfcd358e25ac1db0a4241b95651-Paper.pdf
                 """
-                from imputegap.algorithms.brits import brits
+                from climdata._vendor.imputegap.algorithms.brits import brits
 
                 if not (self._check_dl_split(split_ratio=0.8)):
                     self.recov_data = self.incomp_data
@@ -1924,7 +1924,7 @@ class Imputation:
                 P. Bansal, P. Deshpande, and S. Sarawagi. Missing value imputation on multidimensional time series. arXiv preprint arXiv:2103.01600, 2023
                 https://github.com/pbansal5/DeepMVI
                 """
-                from imputegap.algorithms.deep_mvi import deep_mvi
+                from climdata._vendor.imputegap.algorithms.deep_mvi import deep_mvi
 
                 if not (self._check_dl_split(split_ratio=0.8)):
                     self.recov_data = self.incomp_data
@@ -2004,7 +2004,7 @@ class Imputation:
                 Li, X., Li, H., Lu, H., Jensen, C.S., Pandey, V. & Markl, V. Missing Value Imputation for Multi-attribute Sensor Data Streams via Message Propagation (Extended Version). arXiv (2023). https://arxiv.org/abs/2311.07344
                 https://github.com/XLI-2020/MPIN
                 """
-                from imputegap.algorithms.mpin import mpin
+                from climdata._vendor.imputegap.algorithms.mpin import mpin
 
                 if params is not None:
                     incre_mode, window, k, learning_rate, weight_decay, epochs, num_of_iteration, threshold, base = self._check_params(user_def, params)
@@ -2075,7 +2075,7 @@ class Imputation:
                 M. Liu, H. Huang, H. Feng, L. Sun, B. Du and Y. Fu, "PriSTI: A Conditional Diffusion Framework for Spatiotemporal Imputation," 2023 IEEE 39th International Conference on Data Engineering (ICDE), Anaheim, CA, USA, 2023, pp. 1927-1939, doi: 10.1109/ICDE55515.2023.00150.
                 https://github.com/LMZZML/PriSTI
                 """
-                from imputegap.algorithms.pristi import pristi
+                from climdata._vendor.imputegap.algorithms.pristi import pristi
 
                 if params is not None:
                     target_strategy, unconditional, batch_size, embedding, num_workers, seed = self._check_params(user_def, params)
@@ -2146,7 +2146,7 @@ class Imputation:
                 Kohei Obata, Koki Kawabata, Yasuko Matsubara, and Yasushi Sakurai. 2024. Mining of Switching Sparse Networks for Missing Value Imputation in Multivariate Time Series. In Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '24). Association for Computing Machinery, New York, NY, USA, 2296–2306. https://doi.org/10.1145/3637528.3671760
                 https://github.com/KoheiObata/MissNet/tree/main
                 """
-                from imputegap.algorithms.miss_net import miss_net
+                from climdata._vendor.imputegap.algorithms.miss_net import miss_net
 
                 if params is not None:
                     alpha, beta, L, n_cl, max_iteration, tol, random_init = self._check_params(user_def, params)
@@ -2302,7 +2302,7 @@ class Imputation:
                 A. Cini, I. Marisca, and C. Alippi, "Multivariate Time Series Imputation by Graph Neural Networks," CoRR, vol. abs/2108.00298, 2021
                 https://github.com/Graph-Machine-Learning-Group/grin
                 """
-                from imputegap.algorithms.grin import grin
+                from climdata._vendor.imputegap.algorithms.grin import grin
 
                 if params is not None:
                     d_hidden, lr, batch_size, window, alpha, patience, epochs, workers = self._check_params(user_def, params)
@@ -2400,7 +2400,7 @@ class Imputation:
                 S. Fang, Q. Wen, Y. Luo, S. Zhe, and L. Sun, "BayOTIDE: Bayesian Online Multivariate Time Series Imputation with Functional Decomposition," CoRR, vol. abs/2308.14906, 2024. [Online]. Available: https://arxiv.org/abs/2308.14906.
                 https://github.com/xuangu-fang/BayOTIDE
                 """
-                from imputegap.algorithms.bayotide import bay_otide
+                from climdata._vendor.imputegap.algorithms.bayotide import bay_otide
 
                 if not (self._check_dl_split(split_ratio=0.8)):
                     self.recov_data = self.incomp_data
@@ -2477,7 +2477,7 @@ class Imputation:
                 L. Wang, S. Wu, T. Wu, X. Tao and J. Lu, "HKMF-T: Recover From Blackouts in Tagged Time Series With Hankel Matrix Factorization," in IEEE Transactions on Knowledge and Data Engineering, vol. 33, no. 11, pp. 3582-3593, 1 Nov. 2021, doi: 10.1109/TKDE.2020.2971190. keywords: {Time series analysis;Matrix decomposition;Market research;Meteorology;Sparse matrices;Indexes;Software;Tagged time series;missing value imputation;blackouts;hankel matrix factorization}
                 https://github.com/wangliang-cs/hkmf-t?tab=readme-ov-file
                 """
-                from imputegap.algorithms.hkmf_t import hkmf_t
+                from climdata._vendor.imputegap.algorithms.hkmf_t import hkmf_t
 
                 if params is not None:
                     tags, data_names, epoch = self._check_params(user_def, params)
@@ -2573,7 +2573,7 @@ class Imputation:
                 https://github.com/chenxiaodanhit/BiTGraph
                 """
 
-                from imputegap.algorithms.bit_graph import bit_graph
+                from climdata._vendor.imputegap.algorithms.bit_graph import bit_graph
 
                 if params is not None:
                     node_number, kernel_set, dropout, subgraph_size, node_dim, seq_len, lr, batch_size, epoch, num_workers, seed = self._check_params(user_def, params)
@@ -2681,7 +2681,7 @@ class Imputation:
                 https://github.com/Chengyui/NuwaTS/tree/master
                 """
 
-                from imputegap.algorithms.nuwats import nuwats
+                from climdata._vendor.imputegap.algorithms.nuwats import nuwats
 
                 if params is not None:
                     seq_length, patch_size, batch_size, pred_length, label_length, enc_in, dec_in, c_out, gpt_layers, num_workers, seed = self._check_params(user_def, params)
@@ -2786,7 +2786,7 @@ class Imputation:
                 https://github.com/Chengyui/NuwaTS/tree/master
                 """
 
-                from imputegap.algorithms.gpt4ts import gpt4ts
+                from climdata._vendor.imputegap.algorithms.gpt4ts import gpt4ts
 
                 if params is not None:
                     seq_length, patch_size, batch_size, pred_length, label_length, enc_in, dec_in, c_out, gpt_layers, num_workers, seed = self._check_params(user_def, params)

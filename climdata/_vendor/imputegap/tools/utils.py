@@ -32,7 +32,7 @@ def load_parameters(query: str = "default", algorithm: str = "cdrec", dataset: s
     """
     if query == "default":
         if path is None:
-            filepath = importlib.resources.files('imputegap.env').joinpath("./default_values.toml")
+            filepath = importlib.resources.files('climdata._vendor.imputegap').joinpath("env/default_values.toml")
             if not filepath.is_file():
                 filepath = "./env/default_values.toml"
         else:
@@ -43,7 +43,7 @@ def load_parameters(query: str = "default", algorithm: str = "cdrec", dataset: s
     elif query == "optimal":
         if path is None:
             filename = "./optimal_parameters_" + str(optimizer) + "_" + str(dataset) + "_" + str(algorithm) + ".toml"
-            filepath = importlib.resources.files('imputegap.params').joinpath(filename)
+            filepath = importlib.resources.files('climdata._vendor.imputegap').joinpath("params/" + filename[2:])
             if not filepath.is_file():
                 filepath = "./params/optimal_parameters_" + str(optimizer) + "_" + str(dataset) + "_" + str(algorithm) + ".toml"
         else:
@@ -462,8 +462,8 @@ def config_impute_algorithm(incomp_data, algorithm, verbose=True):
         Configured imputer instance with optimal parameters.
     """
 
-    from imputegap.recovery.imputation import Imputation
-    from imputegap.recovery.manager import TimeSeries
+    from climdata._vendor.imputegap.recovery.imputation import Imputation
+    from climdata._vendor.imputegap.recovery.manager import TimeSeries
 
     alg_low = algorithm.lower()
     alg = alg_low.replace('_', '').replace('-', '')
@@ -862,7 +862,7 @@ def config_contamination(ts, pattern, dataset_rate=0.4, series_rate=0.4, block_s
         TimeSeries object containing contaminated data.
     """
 
-    from imputegap.recovery.manager import TimeSeries
+    from climdata._vendor.imputegap.recovery.manager import TimeSeries
 
     pattern_low = pattern.lower()
     ptn = pattern_low.replace('_', '').replace('-', '')
@@ -907,7 +907,7 @@ def config_forecaster(model, params):
             Forecaster object for downstream analytics
         """
 
-        from imputegap.recovery.manager import TimeSeries
+        from climdata._vendor.imputegap.recovery.manager import TimeSeries
 
         model_low = model.lower()
         mdl = model_low.replace('_', '').replace('-', '')
@@ -1684,7 +1684,7 @@ def load_share_lib(name="lib_cdrec", lib=True, verbose=True):
         ext = ".so"
 
     if lib:
-        lib_path = importlib.resources.files('imputegap.algorithms.lib').joinpath("./" + str(name) + ext)
+        lib_path = importlib.resources.files('climdata._vendor.imputegap').joinpath("algorithms/lib/" + str(name) + ext)
     else:
         local_path_lin = './algorithms/lib/' + name + ext
 
@@ -1696,7 +1696,16 @@ def load_share_lib(name="lib_cdrec", lib=True, verbose=True):
     if verbose:
         print("\n(SYS) Wrapper files loaded for C++ : ", lib_path, "\n")
 
-    return ctypes.CDLL(lib_path)
+    try:
+        return ctypes.CDLL(str(lib_path))
+    except OSError as exc:
+        # climdata: name the likely causes instead of a bare dlopen error.
+        raise OSError(
+            f"Could not load the compiled imputegap library {lib_path}: {exc}. "
+            "Precompiled libraries ship for Linux x86-64 and macOS arm64 only, and "
+            "on Linux they need OpenBLAS (libopenblas.so.0), e.g. "
+            "`conda install -c conda-forge libopenblas`."
+        ) from exc
 
 
 

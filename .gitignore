@@ -139,3 +139,16 @@ docs/examples/**/data
 
 # Local PySide checkout used for GUI builds (was a broken gitlink)
 climdata_gui/pyside-setup/
+
+# Vendored imputegap: runtime files climdata ships (the generic env/, lib/ and
+# *.so rules above would otherwise drop them). Copied unchanged from upstream
+# imputegap 1.1.1 except default_values.toml (plot colours).
+!climdata/_vendor/imputegap/env/
+climdata/_vendor/imputegap/env/*
+!climdata/_vendor/imputegap/env/default_values.toml
+!climdata/_vendor/imputegap/algorithms/lib/
+climdata/_vendor/imputegap/algorithms/lib/*
+!climdata/_vendor/imputegap/algorithms/lib/lib_cdrec.so
+!climdata/_vendor/imputegap/algorithms/lib/lib_cdrec.dylib
+!climdata/_vendor/imputegap/algorithms/lib/lib_soft_impute.so
+!climdata/_vendor/imputegap/algorithms/lib/lib_soft_impute.dylib

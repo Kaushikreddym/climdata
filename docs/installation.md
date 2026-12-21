@@ -44,32 +44,30 @@ plotting stack (cartopy, matplotlib) are part of the base install.
 
 ### Imputation backends
 
-Install the base imputation stack with `pip install climdata[impute]`.
+climdata fills gaps with four methods from a vendored copy of
+[ImputeGAP](https://github.com/eXascaleInfolab/ImputeGAP) 1.1.1:
 
-The matrix-completion methods (`SoftImpute`, `CDRec` and the other C++-backed
-algorithms) load compiled libraries that are not shipped in the climdata wheel.
-They currently come from the upstream ImputeGAP package, so install that too:
-`pip install imputegap`.
+| Method | Needs | Platforms |
+|---|---|---|
+| `SoftImpute`, `CDRec` | `pip install climdata[impute]` | Linux x86-64, macOS arm64 (Apple Silicon) |
+| `XGBOOST` | `pip install climdata[impute]` | all |
+| `BRITS` | `climdata[impute]` + PyTorch | all |
 
-The neural methods need PyTorch, which climdata does not install by default
-because it is large and platform-specific:
+`SoftImpute` and `CDRec` use precompiled C++ libraries that ship with climdata.
+On Linux they need OpenBLAS (`libopenblas.so.0`). Conda environments already
+have it; otherwise run `conda install -c conda-forge libopenblas` or install
+your distribution's OpenBLAS package. They are not available on Windows or on
+Intel Macs; use `XGBOOST` or `BRITS` there.
+
+`BRITS` needs PyTorch, which climdata does not install because it is large and
+platform-specific:
 
 ```bash
-# CPU build, sufficient for most gap filling
-pip install torch torchvision torchaudio \
-    --index-url https://download.pytorch.org/whl/cpu
-
-pip install torch-cluster -f https://data.pyg.org/whl/torch-2.3.1+cpu.html
-pip install pytorch-lightning torchmetrics torchcde reformer-pytorch
-
-conda install -c conda-forge pycatch22       # feature extraction
+# CPU build, sufficient for gap filling
+pip install torch --index-url https://download.pytorch.org/whl/cpu
 ```
 
 For GPU builds see the [PyTorch installation guide](https://pytorch.org/get-started/locally/).
-
-`pip install climdata[full]` pulls the remaining ML backends (scikit-learn,
-xgboost, lightgbm, optuna and friends) but deliberately not PyTorch or
-`pycatch22` — install those as above.
 
 ## Credentials
 

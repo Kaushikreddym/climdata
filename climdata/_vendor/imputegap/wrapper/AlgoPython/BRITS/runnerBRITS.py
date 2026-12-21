@@ -13,12 +13,12 @@ import torch
 import torch.optim as optim
 
 import numpy as np
-import imputegap.wrapper.AlgoPython.BRITS.utils as utilsX
-import imputegap.wrapper.AlgoPython.BRITS.models as models
-import imputegap.wrapper.AlgoPython.BRITS.data_loader as data_loader
-from imputegap.tools import utils
+import climdata._vendor.imputegap.wrapper.AlgoPython.BRITS.utils as utilsX
+import climdata._vendor.imputegap.wrapper.AlgoPython.BRITS.models as models
+import climdata._vendor.imputegap.wrapper.AlgoPython.BRITS.data_loader as data_loader
+from climdata._vendor.imputegap.tools import utils
 
-from imputegap.wrapper.AlgoPython.BRITS.data_prep_tf import prepare_dat
+from climdata._vendor.imputegap.wrapper.AlgoPython.BRITS.data_prep_tf import prepare_dat
 
 
 def train(model, input, batch_size, epochs, num_workers=0, verbose=True):
