@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../overrides/catalogue.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1784,39 +1784,24 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </thead>
 <tbody>
 <tr>
+<td>Imputation</td>
+<td><code>pip install climdata[impute]</code></td>
+<td>Gap filling with the vendored imputegap</td>
+</tr>
+<tr>
 <td>Regridding (Dask)</td>
 <td><code>pip install climdata[grid]</code></td>
 <td>Parallel reprojection via <code>odc-geo</code></td>
 </tr>
 <tr>
-<td>Conservative regridding</td>
+<td>Everything optional</td>
+<td><code>pip install climdata[full]</code></td>
+<td><code>impute</code> + <code>grid</code> + all ML backends</td>
+</tr>
+<tr>
+<td>Conservative regridding (conda only)</td>
 <td><code>conda install -c conda-forge xesmf</code></td>
-<td>Area-weighted regridding, and BCSD</td>
-</tr>
-<tr>
-<td>Plotting</td>
-<td><code>conda install -c conda-forge cartopy matplotlib</code></td>
-<td><code>plot_map</code> and <code>extractor.plot</code></td>
-</tr>
-<tr>
-<td>CMIP6 cloud</td>
-<td><code>pip install intake intake-esm</code></td>
-<td><code>dataset=cmip</code></td>
-</tr>
-<tr>
-<td>ISIMIP</td>
-<td><code>pip install isimip-client</code></td>
-<td><code>w5e5</code>, <code>cmip_w5e5</code>, <code>agri_isimip</code></td>
-</tr>
-<tr>
-<td>DWD stations</td>
-<td><code>pip install wetterdienst</code></td>
-<td><code>dataset=dwd</code></td>
-</tr>
-<tr>
-<td>ERA5</td>
-<td><code>pip install cdsapi</code></td>
-<td><code>climdata.ERA5</code></td>
+<td>Area-weighted regridding, and BCSD. Not installable with pip: it needs the ESMF C library</td>
 </tr>
 <tr>
 <td>Bias correction</td>
@@ -1825,30 +1810,52 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </tr>
 </tbody>
 </table>
+<p>The provider clients (intake-esm, isimip-client, wetterdienst, cdsapi) and the
+plotting stack (cartopy, matplotlib) are part of the base install.</p>
 <h3 id="imputation-backends">Imputation backends<a class="headerlink" href="#imputation-backends" title="Permanent link">&para;</a></h3>
-<p>Gap filling with the matrix-completion methods (<code>SoftImpute</code>, <code>CDRec</code>) works out
-of the box. The neural methods need PyTorch, which climdata does not install by
-default because it is large and platform-specific:</p>
+<p>climdata fills gaps with four methods from a vendored copy of
+<a href="https://github.com/eXascaleInfolab/ImputeGAP">ImputeGAP</a> 1.1.1:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Needs</th>
+<th>Platforms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SoftImpute</code>, <code>CDRec</code></td>
+<td><code>pip install climdata[impute]</code></td>
+<td>Linux x86-64</td>
+</tr>
+<tr>
+<td><code>XGBOOST</code></td>
+<td><code>pip install climdata[impute]</code></td>
+<td>all (macOS: <code>brew install libomp</code>)</td>
+</tr>
+<tr>
+<td><code>BRITS</code></td>
+<td><code>climdata[impute]</code> + PyTorch</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<p><code>SoftImpute</code> and <code>CDRec</code> use precompiled C++ libraries that ship with climdata.
+On Linux they need OpenBLAS (<code>libopenblas.so.0</code>). Conda environments already
+have it; otherwise run <code>conda install -c conda-forge libopenblas</code> or install
+your distribution's OpenBLAS package (for example <code>apt install libopenblas0</code>).</p>
+<p>They are not available on Windows or macOS; use <code>XGBOOST</code> or <code>BRITS</code> there.
+The upstream macOS libraries are linked against Homebrew's armadillo 14, and
+Homebrew now ships armadillo 15, so they no longer load.</p>
+<p>On macOS, <code>XGBOOST</code> needs the OpenMP runtime: <code>brew install libomp</code>.</p>
+<p><code>BRITS</code> needs PyTorch, which climdata does not install because it is large and
+platform-specific:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># CPU build, sufficient for most gap filling</span>
-pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> </span>torchvision<span class="w"> </span>torchaudio<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cpu
-
-pip<span class="w"> </span>install<span class="w"> </span>torch-cluster<span class="w"> </span>-f<span class="w"> </span>https://data.pyg.org/whl/torch-2.3.1+cpu.html
-pip<span class="w"> </span>install<span class="w"> </span>pytorch-lightning<span class="w"> </span>torchmetrics<span class="w"> </span>torchcde<span class="w"> </span>reformer-pytorch
-
-conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>pycatch22<span class="w">       </span><span class="c1"># feature extraction</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># CPU build, sufficient for gap filling</span>
+pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cpu
 </code></pre></div></td></tr></table></div>
 <p>For GPU builds see the <a href="https://pytorch.org/get-started/locally/">PyTorch installation guide</a>.</p>
-<p><code>pip install climdata[full]</code> pulls the remaining ML backends (scikit-learn,
-xgboost, lightgbm, optuna and friends) but deliberately not PyTorch or
-<code>pycatch22</code> — install those as above.</p>
 <h2 id="credentials">Credentials<a class="headerlink" href="#credentials" title="Permanent link">&para;</a></h2>
 <p>Three providers need an account. The rest need nothing.</p>
 <h3 id="mswx-google-drive-service-account">MSWX — Google Drive service account<a class="headerlink" href="#mswx-google-drive-service-account" title="Permanent link">&para;</a></h3>
@@ -1936,7 +1943,7 @@ themselves when <code>CI</code> is set.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="August 28, 2026 17:39:25 UTC"><span class="timeago" datetime="2026-08-28T17:39:25+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="August 28, 2026 17:39:25 UTC">2026-08-28</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 21, 2026 13:42:38 UTC"><span class="timeago" datetime="2026-12-21T13:42:38+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 21, 2026 13:42:38 UTC">2026-12-21</span>
   </span>
 
     
