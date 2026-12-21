@@ -305,11 +305,11 @@ POWER:
     full_name: NASA POWER Agroclimatology
     type: Observation (Reanalysis-derived)
     coverage: Global
-    resolution: point / 0.5°
+    resolution: point / 0.5° × 0.625° grid
     frequency: daily
     time_range: 1981-01-01 to present
     source: NASA POWER REST API
-    notes: Point queries; no credentials required.
+    notes: Point or box (regional API); no credentials required.
   
   # Data access configuration
   community: AG

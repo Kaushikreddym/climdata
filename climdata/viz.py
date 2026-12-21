@@ -123,7 +123,11 @@ def plot_map(
         ax: Existing Cartopy ``GeoAxes`` to draw on. If ``None``, one is created.
         projection: A ``cartopy.crs`` projection for a new axis (default ``PlateCarree``).
         figsize (tuple): Figure size when creating a new figure.
-        coastlines, borders, gridlines, land, ocean (bool): Map features to add.
+        coastlines (bool): Draw coastlines.
+        borders (bool): Draw country borders.
+        gridlines (bool): Draw labelled gridlines.
+        land (bool): Fill land.
+        ocean (bool): Fill ocean.
         add_colorbar (bool): Whether to draw a colorbar.
         robust (bool): Use 2nd/98th percentiles for color limits (passed to xarray).
         cmap (str, optional): Matplotlib colormap name.

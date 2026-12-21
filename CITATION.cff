@@ -17,7 +17,7 @@ url: "https://Kaushikreddym.github.io/climdata"
 repository: "https://github.com/Kaushikreddym/climdata"
 documentation: "https://Kaushikreddym.github.io/climdata"
 license: MIT
-version: 1.1.0
+version: 1.2.0
 date-released: "2026-12-21"
 identifiers:
   - description: "DOI for Zenodo archive"
@@ -63,5 +63,5 @@ preferred-citation:
       given-names: Kaushik
   year: 2026
   url: "https://github.com/Kaushikreddym/climdata"
-  version: 1.1.0
+  version: 1.2.0
   doi: "10.5281/zenodo.19554926"

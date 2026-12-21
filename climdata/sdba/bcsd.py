@@ -353,8 +353,10 @@ class BiasCorrection:
         detrend (bool): Detrend before correction.
         adjust_p_values (bool): Adjust p-values for perfect match in the reference
             period.
-        lower_bound, lower_threshold, upper_bound, upper_threshold (float, optional):
-            Physical bounds / thresholds.
+        lower_bound (float, optional): Physical lower bound.
+        lower_threshold (float, optional): Values below this count as the lower bound.
+        upper_bound (float, optional): Physical upper bound.
+        upper_threshold (float, optional): Values above this count as the upper bound.
         halfwin_upper_bound_climatology (int): Half-window for upper bound climatology
             (0 = disabled).
         n_processes (int, optional): Parallel worker count. Defaults to all CPUs.
@@ -771,8 +773,11 @@ class StatisticalDownscaling:
         n_processes (int, optional): Parallel worker count.
         n_iterations (int): MBCn iterations (default 20).
         randomization_seed (int, optional): RNG seed.
-        lower_bound, lower_threshold, upper_bound, upper_threshold (float, optional):
-            Physical bounds / thresholds (defaults from BiasCorrection.DEFAULT_CONFIGS).
+        lower_bound (float, optional): Physical lower bound. Defaults from
+            ``BiasCorrection.DEFAULT_CONFIGS``, as do the next three.
+        lower_threshold (float, optional): Values below this count as the lower bound.
+        upper_bound (float, optional): Physical upper bound.
+        upper_threshold (float, optional): Values above this count as the upper bound.
         load_obs_in_memory (bool): Read ``obs_fine`` into memory once before
             the year loop instead of re-reading it lazily for every coarse
             cell of every year (default True). Needs RAM for one variable's

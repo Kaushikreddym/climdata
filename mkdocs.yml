@@ -1,125 +1,130 @@
 site_name: climdata
-site_description: This project automates the fetching, extraction and processing of weather data from multiple sources — such as MSWX, DWD HYRAS, ERA5-Land, NASA-NEX-GDDP, and more — for a given location and time range.
-site_author: Kaushikreddym
+site_description: One configuration-driven API for climate data from observations, reanalyses and CMIP6 projections, with xclim indices and tabular export.
+site_author: Kaushik Muduchuru
 site_url: https://Kaushikreddym.github.io/climdata
 repo_url: https://github.com/Kaushikreddym/climdata
+repo_name: Kaushikreddym/climdata
+edit_uri: edit/main/docs/
 
-copyright: "Copyright &copy; 2024 - 2024 Kaushik Muduchuru"
+copyright: "Copyright &copy; 2024–2026 Kaushik Muduchuru"
 
 # Running the example notebooks leaves working artifacts beside them: a conf/
-# copy dropped by _ensure_local_conf(), and data/ holding the downloads (HYRAS
-# alone is several GB). Both are gitignored, but mkdocs copies anything under
-# docs/ into the site verbatim — which fills the build disk and takes minutes.
-# Excluding them here is what keeps `mkdocs build` fast and small.
+# copy and data/ holding the downloads (several GB). Both are gitignored, but
+# mkdocs copies anything under docs/ into the site verbatim.
 exclude_docs: |
   examples/**/data
   examples/**/conf/
+  examples/**/*.nc
+  examples/**/*.csv
+  examples/**/*_crate/
   examples/climdata_cli.py
 
 theme:
-    palette:
-        - scheme: default
-          primary: light green
-        #   toggle:
-        #       icon: material/toggle-switch-off-outline
-        #       name: Switch to dark mode
-        # - scheme: slate
-        #   primary: light green
-        #   accent: indigo
-        #   toggle:
-        #       icon: material/toggle-switch
-        #       name: Switch to light mode
-    name: material
-    logo: assets/climdata_logo.png
-    icon:
-        repo: fontawesome/brands/github
-    custom_dir: "docs/overrides"
-    font:
-        text: Google Sans
-        code: Regular
-    features:
-        - navigation.instant
-        - navigation.tracking
-        - navigation.top
-        - search.highlight
-        - search.share
+  name: material
+  custom_dir: docs/overrides
+  logo: assets/climdata_logo.png
+  icon:
+    repo: fontawesome/brands/github
+  font:
+    text: Source Sans 3
+    code: Source Code Pro
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: green
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: light green
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - toc.follow
+    - content.code.copy
+    - search.highlight
+    - search.suggest
 
 extra_css:
-    - overrides/assets.css
-    - overrides/catalogue.css
+  - overrides/assets.css
 
 plugins:
-    - search
-    - mkdocstrings:
-        handlers:
-            python:
-                docstring_style: google
-                options:
-                    show_root_heading: true
-    - git-revision-date
-    - git-revision-date-localized:
-          enable_creation_date: true
-          type: timeago
-    - mkdocs-jupyter:
-          include_source: true
-          ignore_h1_titles: true
-          execute: false
-          allow_errors: false
-          ignore: ["conf.py"]
-          execute_ignore: ["*ignore.ipynb"]
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: google
+            docstring_options:
+              warn_missing_types: false
+            show_root_heading: true
+            show_source: false
+            members_order: source
+            show_signature_annotations: true
+            merge_init_into_class: true
+  - mkdocs-jupyter:
+      include_source: true
+      ignore_h1_titles: true
+      execute: false
+      allow_errors: false
+      ignore: ["conf.py"]
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+      fallback_to_build_date: true
 
 markdown_extensions:
-    - admonition
-    - abbr
-    - attr_list
-    - def_list
-    - footnotes
-    - meta
-    - md_in_html
-    - tables
-    - pymdownx.details
-    - pymdownx.superfences
-    - pymdownx.tabbed:
-          alternate_style: true
-    - pymdownx.highlight:
-          linenums: true
-    - pymdownx.emoji:
-          emoji_index: !!python/name:material.extensions.emoji.twemoji
-          emoji_generator: !!python/name:material.extensions.emoji.to_svg
-    - toc:
-          permalink: true
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: true
 
 nav:
-    - Home: index.md
-    - Installation: installation.md
-    - Usage: usage.md
-    - Datasets:
-        - Overview: datasets.md
-        - Dataset Catalogue: dataset_catalogue.md
-        - MSWX Guide: MSWX_guide.md
-        - DWD Export Format: dwd_format_guide.md
-    - Bias Correction: bcsd_guide.md
-    - Examples:
-        - Workflow Tutorial: examples/wrapper_workflow.ipynb
-        - Datasets:
-            - MSWX: examples/datasets/mswx_example.ipynb
-            - CMIP6 bias-adjusted (0.5 deg): examples/datasets/cmip_w5e5_example.ipynb
-        - Extreme Indices:
-            - Heat Waves over Germany: examples/indices/heatwave_germany.ipynb
-        - Grids:
-            - Resolution & Projection Transformation: examples/grid/reprojection.ipynb
-        - Provenance:
-            - FAIR Data Crates: examples/fair/fair_provenance.ipynb
-        - Advanced:
-            - Multi-Dataset Comparison: examples/datasets/multi_dataset_comparison.ipynb
-            - CMIP vs Observations: examples/advanced/cmip_obs_comparison.ipynb
-            - Bias Correction & Downscaling: examples/sdba/sdba.ipynb
-        - Climate Assistant (LLM):
-            - Testing the Assistant: examples/llm/climate_assistant_test.ipynb
-    - Reference:
-        - API: api.md
-        - Concepts: common.md
-        - FAQ: faq.md
-    - Contributing: contributing.md
-    - Changelog: changelog.md
-    - Report Issues: https://github.com/Kaushikreddym/climdata/issues
+  - Home: index.md
+  - Installation: installation.md
+  - Datasets: datasets.md
+  - Workflow:
+      - Overview: workflow.md
+      - Bias correction & downscaling: bcsd_guide.md
+      - Crop-model export: crop_model_export.md
+  - Configuration: configuration.md
+  - Indices: indices.md
+  - Examples:
+      - Overview: examples.md
+      - Getting started: examples/wrapper_workflow.ipynb
+      - CMIP6 bias-adjusted (W5E5): examples/datasets/cmip_w5e5_example.ipynb
+      - Models vs observations: examples/datasets/models_vs_observations.ipynb
+      - Heat waves over Germany: examples/indices/heatwave_germany.ipynb
+      - Reprojection: examples/grid/reprojection.ipynb
+      - FAIR provenance: examples/fair/fair_provenance.ipynb
+      - Bias correction & downscaling: examples/sdba/sdba.ipynb
+      - Climate assistant (LLM): examples/llm/orchestrator_demo.ipynb
+  - API reference: api.md
+  - Citing & licence: citing.md
+  - FAIRagro: fairagro.md
+  - Project:
+      - Contributing: contributing.md
+      - Changelog: changelog.md
+      - Issues: https://github.com/Kaushikreddym/climdata/issues

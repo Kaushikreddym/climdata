@@ -1,13 +1,8 @@
-# API Reference
+# API reference
 
-Generated from the source. For task-oriented documentation see
-[Usage](usage.md); for provider specifics see [Datasets](datasets.md).
+Generated from the docstrings.
 
 ## Workflow
-
-`ClimData` is the main entry point — an alias for `ClimateExtractor`. It
-composes the configuration, drives each provider, and carries a dataset between
-steps.
 
 ::: climdata.utils.wrapper_workflow.ClimateExtractor
 
@@ -15,11 +10,7 @@ steps.
 
 ::: climdata.utils.config.load_config
 
----
-
 ## Discovery
-
-Browsing the catalogue without downloading anything.
 
 ::: climdata.explore.list_available_data
 
@@ -39,13 +30,7 @@ Browsing the catalogue without downloading anything.
 
 ::: climdata.explore.DatasetRegistry
 
----
-
 ## Providers
-
-Each class can be used directly when the workflow wrapper is more than you need.
-All follow a `fetch` → `load` → `extract` lifecycle, with the per-provider
-deviations noted in each docstring.
 
 ### Observations, global
 
@@ -75,21 +60,11 @@ deviations noted in each docstring.
 
 ::: climdata.datasets.AGRI_ISIMIP.AGRI_ISIMIP
 
----
-
 ## Extreme indices
-
-Indices are declared in `conf/mappings/indices.yaml` and evaluated through
-xclim.
 
 ::: climdata.extremes.indices.extreme_index
 
----
-
 ## Grid transformation
-
-Reprojection and resampling, plus the resolution/CRS compatibility gate. See the
-[worked example](examples/grid/reprojection.ipynb).
 
 ::: climdata.grid.reproject.reproject
 
@@ -119,11 +94,7 @@ Reprojection and resampling, plus the resolution/CRS compatibility gate. See the
 
 ::: climdata.grid.crs.normalize_longitude
 
----
-
 ## Bias correction and downscaling
-
-The ISIMIP3BASD method, wrapped for xarray. See the [BCSD guide](bcsd_guide.md).
 
 ::: climdata.sdba.BCSD
 
@@ -137,13 +108,9 @@ The ISIMIP3BASD method, wrapped for xarray. See the [BCSD guide](bcsd_guide.md).
 
 ::: climdata.sdba.utils.smooth_fft
 
----
-
 ## Imputation
 
 ::: climdata.impute.impute_xarray.Imputer
-
----
 
 ## Visualisation
 

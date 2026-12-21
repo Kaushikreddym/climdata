@@ -22,14 +22,14 @@ class DatasetRegistry:
     Attributes:
         keys: Bound method returning the canonical dataset abbreviations.
 
-    Example:
+    Examples:
         >>> from climdata.explore import DatasetRegistry
         >>> reg = DatasetRegistry()
         >>> reg                                    # doctest: +SKIP
         AVAILABLE CLIMATE DATASETS ...
-        >>> reg.explore("ERA5")                    # doctest: +SKIP
-        >>> reg["era5"]["resolution"]              # dict-style, case-insensitive
-        '0.25°'
+        >>> reg.explore("HYRAS")                   # doctest: +SKIP
+        >>> reg["mswx"]["resolution"]              # dict-style, case-insensitive
+        '0.1°'
     """
 
     def __init__(self) -> None:
