@@ -44,7 +44,7 @@ omegaconf
 pyyaml
 
 # Climate science
-xclim
+xclim>=0.56,<1.0  # 1.0 renamed xclim.indices to xclim.compute
 xsdba
 cf_xarray
 # xesmf is conda-only (needs the ESMF C library, which pip cannot provide):
