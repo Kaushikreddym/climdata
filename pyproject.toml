@@ -110,6 +110,8 @@ replace = '"version": "{new_version}"'
 [tool.ruff]
 line-length = 88
 extend-exclude = [
+    "build",
+    "dist",
     "climdata/_vendor",
     "climdata/sdba_usecase",
     "climdata_gui/pyside-setup",

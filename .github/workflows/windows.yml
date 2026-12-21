@@ -14,17 +14,21 @@ jobs:
         runs-on: windows-latest
         steps:
             - uses: actions/checkout@v4
-            - name: Install miniconda
-              uses: conda-incubator/setup-miniconda@v2
+
+            - name: Set up Python
+              uses: actions/setup-python@v5
               with:
-                  auto-activate-base: true
                   python-version: "3.11"
 
             - name: Install dependencies
               run: |
                   python -m pip install --upgrade pip
-                  pip install --no-cache-dir Cython
-                  pip install numpy
-                  pip install -r requirements.txt
-                  pip install .
-                  # Optional: pip install torch to enable BRITS/GRIN/BayOTIDE/DeepMVI imputation
+                  pip install pytest
+                  pip install ".[impute]"
+
+            - name: CLI smoke test
+              run: climdata --version
+
+            # CDRec / SoftImpute have no Windows library; their tests skip.
+            - name: PKG-TEST
+              run: pytest -q --ignore=tests/test_datasets_extraction.py

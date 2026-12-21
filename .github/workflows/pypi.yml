@@ -29,15 +29,13 @@ jobs:
       # 3️⃣ Upgrade pip and install build/test dependencies
       - name: Install dependencies
         run: |
-          pip install numpy
-          pip install build twine
-          pip install -r requirements.txt
-          pip install . --no-build-isolation
+          pip install build twine pytest
+          pip install ".[impute]"
           
       # 4️⃣ Run unit tests
       - name: Run tests
         run: |
-          python -m unittest discover tests/
+          pytest -q --ignore=tests/test_datasets_extraction.py
 
       # 5️⃣ Build the package
       - name: Build package

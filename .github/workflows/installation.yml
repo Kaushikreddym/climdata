@@ -6,6 +6,8 @@ on:
 
 name: Linux installation
 
+# Installs only the declared runtime dependencies (no dev tools), to catch
+# anything climdata imports but requirements.txt does not list.
 jobs:
   test-ubuntu:
     runs-on: ubuntu-latest
@@ -13,26 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Free disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet
-          sudo rm -rf /usr/local/lib/android
-          sudo rm -rf /opt/ghc
-          sudo apt-get clean
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Upgrade pip
-        run: pip install --upgrade pip
-
       - name: Install package
         run: |
-          pip install numpy
-          pip install -r requirements.txt
-          pip install . --no-build-isolation
+          python -m pip install --upgrade pip
+          pip install .
 
-      - name: Test import
-        run: python -c "import climdata; print('climdata import successful')"
+      - name: Test import and CLI
+        run: |
+          python -c "import climdata; print('climdata', climdata.__version__)"
+          climdata --version

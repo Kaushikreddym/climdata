@@ -28,9 +28,17 @@ jobs:
             uses: actions/setup-python@v5
             with:
               python-version: ${{ matrix.python-version}}
+
           - name: Install dependencies
             run: |
                 python -m pip install --upgrade pip
-                pip install --no-cache-dir Cython
-                pip install -r requirements.txt
-                pip install .
+                pip install pytest
+                pip install ".[impute]"
+
+          - name: CLI smoke test
+            run: climdata --version
+
+          # test_impute_methods skips CDRec/SoftImpute if the arm64 library
+          # cannot be loaded on the runner.
+          - name: PKG-TEST
+            run: pytest -q --ignore=tests/test_datasets_extraction.py
