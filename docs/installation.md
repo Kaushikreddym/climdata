@@ -36,7 +36,7 @@ Most providers work with the base install. These add capability:
 | Imputation | `pip install climdata[impute]` | Gap filling with the vendored imputegap |
 | Regridding (Dask) | `pip install climdata[grid]` | Parallel reprojection via `odc-geo` |
 | Everything optional | `pip install climdata[full]` | `impute` + `grid` + all ML backends |
-| Conservative regridding | `conda install -c conda-forge xesmf` | Area-weighted regridding, and BCSD; pip's `xesmf` needs ESMF, which conda provides |
+| Conservative regridding (conda only) | `conda install -c conda-forge xesmf` | Area-weighted regridding, and BCSD. Not installable with pip: it needs the ESMF C library |
 | Bias correction | `conda install -c conda-forge iris` | `climdata.sdba` |
 
 The provider clients (intake-esm, isimip-client, wetterdienst, cdsapi) and the

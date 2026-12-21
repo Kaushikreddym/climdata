@@ -47,7 +47,8 @@ pyyaml
 xclim
 xsdba
 cf_xarray
-xesmf
+# xesmf is conda-only (needs the ESMF C library, which pip cannot provide):
+#   conda install -c conda-forge xesmf
 
 # Optional extras (see pyproject.toml):
 #   pip install climdata[impute]   # vendored imputegap: scikit-learn, toml, xlsxwriter, ujson

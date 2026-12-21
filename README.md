@@ -26,10 +26,16 @@ climdata needs Python 3.10 or newer.
 conda create -n climdata python=3.11 -y
 conda activate climdata
 
+# conda-only: xesmf needs the ESMF C library, which pip cannot install
+conda install -c conda-forge xesmf
+
 pip install climdata                # from PyPI
 # or, from a clone of this repository:
 pip install -e .
 ```
+
+`xesmf` is used for conservative regridding and BCSD bias correction
+(`climdata.sdba`). Everything else works without it.
 
 Optional extras:
 

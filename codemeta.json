@@ -14,7 +14,12 @@
       "@type": "Person",
       "givenName": "Kaushik",
       "familyName": "Muduchuru",
-      "email": "kaushik.reddy.m@gmail.com"
+      "email": "kaushik.reddy.m@gmail.com",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Leibniz Centre for Agricultural Landscape Research (ZALF)",
+        "address": "Eberswalder Str. 84, 15374 Müncheberg, Germany"
+      }
     }
   ],
   "keywords": [

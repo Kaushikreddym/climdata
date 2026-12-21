@@ -6,6 +6,11 @@ authors:
   - family-names: Muduchuru
     given-names: Kaushik
     email: kaushik.reddy.m@gmail.com
+    affiliation: "Leibniz Centre for Agricultural Landscape Research (ZALF)"
+    address: "Eberswalder Str. 84"
+    post-code: "15374"
+    city: "Müncheberg"
+    country: DE
     orcid: "https://orcid.org/0000-0002-8967-7872"
 repository-code: "https://github.com/Kaushikreddym/climdata"
 url: "https://Kaushikreddym.github.io/climdata"
