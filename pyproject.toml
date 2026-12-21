@@ -10,8 +10,12 @@ requires-python = ">=3.10"
 keywords = [
     "climdata",
 ]
-license = "MIT"
-license-files = ["LICENSE"]
+license = "MIT AND AGPL-3.0-or-later"  # climdata is MIT; climdata/_vendor/isimip3basd is AGPL
+license-files = [
+    "LICENSE",
+    "climdata/_vendor/isimip3basd/LICENSE.txt",
+    "climdata/_vendor/imputegap/LICENSE.txt",
+]
 authors = [
   {name = "Kaushik Muduchuru", email = "kaushik.reddy.m@gmail.com"},
 ]

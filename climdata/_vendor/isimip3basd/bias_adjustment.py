@@ -14,6 +14,13 @@
 #
 # You should have received a copy of the GNU Affero General Public License
 # along with ISIMIP3BASD. If not, see <http://www.gnu.org/licenses/>.
+#
+# MODIFIED by climdata (https://github.com/Kaushikreddym/climdata), as
+# permitted by AGPL-3.0 section 5. This is not the original ISIMIP3BASD file.
+#   2026-05-22  Call .compute() only on lazy (dask) chunks.
+#   2026-06-11  Replace multiprocessing.Pool with ProcessPoolExecutor; set
+#               shared globals in the parent process; report progress.
+# See README.md in this directory for details.
 
 
 

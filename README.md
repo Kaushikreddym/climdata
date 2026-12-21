@@ -42,7 +42,7 @@ df = ex.to_dataframe(ex.calc_index(ds))    # long-form pandas
 ## Citation and licence
 
 Cite DOI [10.5281/zenodo.19554926](https://doi.org/10.5281/zenodo.19554926) ([CITATION.cff](CITATION.cff)).
-Code is MIT; vendored `isimip3basd` is AGPL-3.0. Data keep their providers' licences, and **MSWX is CC BY-NC 4.0 (non-commercial only)**.
+Code is MIT, except the vendored and modified `isimip3basd` (used by `climdata.sdba`), which is AGPL-3.0-or-later; the package as a whole is `MIT AND AGPL-3.0-or-later`. Data keep their providers' licences, and **MSWX is CC BY-NC 4.0 (non-commercial only)**.
 See [Citing & licence](https://Kaushikreddym.github.io/climdata/citing/).
 
 Developed within [FAIRagro](https://fairagro.net), funded by the DFG (project 501899475).
