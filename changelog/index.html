@@ -796,10 +796,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#v130-2026-12-21" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        v1.3.0 - 2026-12-21
       
     </span>
   </a>
@@ -888,10 +888,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#v130-2026-12-21" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        v1.3.0 - 2026-12-21
       
     </span>
   </a>
@@ -933,13 +933,28 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
-<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="v130-2026-12-21">v1.3.0 - 2026-12-21<a class="headerlink" href="#v130-2026-12-21" title="Permanent link">&para;</a></h2>
+<p><strong>Licence</strong>:</p>
+<ul>
+<li>The package is now declared <code>MIT AND AGPL-3.0-or-later</code>. climdata's own
+    code stays MIT; the vendored ISIMIP3BASD used by <code>climdata.sdba</code> is
+    AGPL-3.0-or-later. Its two modified files now carry dated modification
+    notices, its README lists every change, and all three licence files ship
+    in the wheel. <code>CITATION.cff</code> and <code>codemeta.json</code> list both licences.</li>
+</ul>
 <p><strong>Bug fixes</strong>:</p>
 <ul>
-<li>NASA POWER accepts a bounding box, <code>region</code> or polygon <code>aoi</code>. It used to
+<li>
+<p><code>xclim</code> capped below 1.0. xclim 1.0 (Python 3.11+) renamed
+    <code>xclim.indices</code> to <code>xclim.compute</code>, so <code>calc_index</code> failed on fresh
+    installs with <code>ModuleNotFoundError</code>.</p>
+</li>
+<li>
+<p>NASA POWER accepts a bounding box, <code>region</code> or polygon <code>aoi</code>. It used to
     send <code>latitude=None</code> to the point API and fail with HTTP 422. Boxes use
     the regional endpoint (one request per variable, tiled at 10°); boxes under
-    its 2° minimum are widened for the request and clipped back.</li>
+    its 2° minimum are widened for the request and clipped back.</p>
+</li>
 </ul>
 <p><strong>Documentation</strong>:</p>
 <ul>
@@ -955,8 +970,12 @@
     cells tagged <code>requires-credentials</code>.</li>
 <li>Fixed MSWX key overrides in the notebooks (<code>dsinfo.MSWX</code>, not
     <code>dsinfo.mswx</code>, which Hydra rejects).</li>
-<li>CI: <code>mkdocs build --strict</code>; new <code>notebooks</code> workflow lints all notebooks,
-    checks credential tags, and executes the reprojection and FAIR notebooks.</li>
+<li>API reference split into one page per module group, with a new page for
+    the climate assistant (<code>climdata.LLM</code>); sidebar sections now collapse.</li>
+<li>Cite the Zenodo concept DOI 10.5281/zenodo.19554925, which always resolves
+    to the latest release.</li>
+<li>CI: <code>mkdocs build --strict</code>. <code>scripts/check_notebooks.py</code> checks notebooks
+    for outputs, local paths and credential tags.</li>
 </ul>
 <h2 id="v110-2026-12-21">v1.1.0 - 2026-12-21<a class="headerlink" href="#v110-2026-12-21" title="Permanent link">&para;</a></h2>
 <p><strong>Breaking changes</strong>:</p>
@@ -1055,7 +1074,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 18:15:26 UTC">December 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 19:27:08 UTC">December 21, 2026</span>
   </span>
 
     
