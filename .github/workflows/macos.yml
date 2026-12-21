@@ -29,19 +29,14 @@ jobs:
             with:
               python-version: ${{ matrix.python-version}}
 
-          - name: Install dependencies
+          - name: Install package
             run: |
                 python -m pip install --upgrade pip
-                pip install pytest
-                pip install ".[impute]"
+                pip install .
 
-          # xgboost's macOS wheel needs the OpenMP runtime
-          - name: Install libomp
-            run: brew install libomp
-
-          - name: CLI smoke test
-            run: climdata --version
-
-          # CDRec/SoftImpute are Linux-only; test_impute_methods skips them here.
-          - name: PKG-TEST
-            run: pytest -q --ignore=tests/test_datasets_extraction.py
+          # The full test suite runs on Linux (ubuntu.yml); here we only check
+          # that the package installs, imports and the CLI starts.
+          - name: Import and CLI smoke test
+            run: |
+                python -c "import climdata; print('climdata', climdata.__version__)"
+                climdata --version

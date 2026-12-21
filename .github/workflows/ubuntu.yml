@@ -14,8 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         config:
+          # oldest supported, and newest (gets xclim 1.x / pandas 3)
           - { os: ubuntu-latest, py: "3.10" }
-          - { os: ubuntu-latest, py: "3.11" }
           - { os: ubuntu-latest, py: "3.12" }
 
     steps:

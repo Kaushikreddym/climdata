@@ -39,9 +39,5 @@ jobs:
         run: |
           codespell --skip="*.csv,*.geojson,*.json,*.js,*.css,*.html,*cff,*.pdf,*.yaml,*.ipynb,*.spec,./.git,./build,./dist,*.egg-info,./climdata/_vendor,./climdata_gui/resources" --ignore-words-list="aci,acount,hist,nd,datas" || true
 
-      - name: PKG-TEST
-        run: |
-          pytest -q --ignore=tests/test_datasets_extraction.py
-
       - name: Deploy docs
         run: mkdocs gh-deploy --force
