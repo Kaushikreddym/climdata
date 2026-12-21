@@ -106,7 +106,7 @@ def explore(dataset: str) -> None:
             print(f"    • {m}")
 
     if meta.get("variables"):
-        print(f"\n  Variables stored:")
+        print("\n  Variables stored:")
         print(sep2)
         print(f"  {'Variable':<12} {'Long Name':<46} {'Units'}")
         print(sep2)

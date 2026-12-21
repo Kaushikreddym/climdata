@@ -313,7 +313,7 @@ class CMIPCloud:
         if start_year < valid_start or end_year > valid_end:
             print(f"⚠️  Warning: Requested time range {start_year}-{end_year} extends beyond")
             print(f"   the typical {period_name} period ({valid_start}-{valid_end}).")
-            print(f"   Data availability may be limited.")
+            print("   Data availability may be limited.")
     def fetch(self):
         """Collect intake catalog subsets for each variable.
 

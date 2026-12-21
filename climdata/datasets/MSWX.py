@@ -19,7 +19,6 @@ Example:
 
 import geopandas as gpd
 import os
-import warnings
 from datetime import datetime, timedelta
 import xarray as xr
 from omegaconf import DictConfig, OmegaConf
@@ -35,7 +34,6 @@ from climdata.utils.utils_download import list_drive_files, download_drive_file
 from shapely.geometry import mapping
 import cf_xarray  # noqa: F401 — registers the .cf accessor used by _fix_coords
 
-warnings.filterwarnings("ignore", category=Warning)
 
 class MSWXmirror:
     """Download and load MSWX daily data, one variable at a time.

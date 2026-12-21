@@ -242,7 +242,6 @@ def test_smooth_fft_preserves_the_mean():
 
 
 def test_more_harmonics_follow_the_signal_more_closely():
-    rng = np.random.default_rng(0)
     doy = np.arange(365)
     x = 10 * np.sin(2 * np.pi * doy / 365) + 3 * np.sin(6 * np.pi * doy / 365)
     err = lambda n: np.abs(smooth_fft(x, n_harmonics=n) - x).mean()

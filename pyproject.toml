@@ -24,7 +24,7 @@ classifiers = [
 ]
 
 [project.entry-points."console_scripts"]
-climdata = "climdata.main:run"
+climdata = "climdata.cli:run"
 
 [project.optional-dependencies]
 # pip install climdata[grid]

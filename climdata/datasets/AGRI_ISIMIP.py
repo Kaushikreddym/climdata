@@ -25,10 +25,8 @@ import xarray as xr
 from pathlib import Path
 from omegaconf import DictConfig
 from typing import Optional, Tuple, Dict, List, Set
-import warnings
 import re
 
-warnings.filterwarnings("ignore", category=Warning)
 
 
 class AGRI_ISIMIP:
@@ -276,7 +274,7 @@ class AGRI_ISIMIP:
         """
         path = f'ISIMIP3b/OutputData/agriculture/{impact_model}/{climate_forcing}/{period}'
         
-        print(f"\n🔍 Listing AGRI-ISIMIP files:")
+        print("\n🔍 Listing AGRI-ISIMIP files:")
         print(f"   Path: {path}")
         if crop:
             print(f"   Crop: {crop}")
@@ -515,7 +513,7 @@ class AGRI_ISIMIP:
                             print(f"   ✅ Converted time coordinates (reference year: {start.year})")
                 except Exception as time_error:
                     print(f"   ⚠️  Could not decode custom time format: {str(time_error)}")
-                    print(f"   Keeping original time values")
+                    print("   Keeping original time values")
             
             print(f"✅ Loaded dataset with dimensions: {dict(self.ds.dims)}")
             return self.ds
@@ -585,11 +583,10 @@ class AGRI_ISIMIP:
         elif self._extract_mode == "box":
             from climdata.utils.geo import select_box_dict
             extracted = select_box_dict(self.ds, self._extract_params)
-            print(f"✅ Extracted box data")
+            print("✅ Extracted box data")
             return extracted
         
         elif self._extract_mode == "shapefile":
-            # TODO: Implement shapefile extraction
             raise NotImplementedError("Shapefile extraction not yet implemented")
         
         else:

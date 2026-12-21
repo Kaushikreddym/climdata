@@ -14,9 +14,7 @@ from pathlib import Path
 from datetime import datetime
 from omegaconf import DictConfig
 from typing import Optional, Tuple, Dict, List
-import warnings
 
-warnings.filterwarnings("ignore", category=Warning)
 
 class W5E5:
     """Download and assemble W5E5 climate data from the ISIMIP repository.

@@ -189,7 +189,6 @@ def _geo_bounds(da):
 
 def get_overlay_meta(result):
     try:
-        import numpy as np
         ds = result.dataset
         print(f"[DEBUG get_overlay_meta] dataset={ds}", flush=True)
         if ds is None:
@@ -236,7 +235,6 @@ def render_variable(ds, var_name: str, colormap: str = "RdYlBu_r",
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
-        import matplotlib as mpl
         import numpy as np
     except ImportError:
         return None
@@ -253,7 +251,6 @@ def render_variable(ds, var_name: str, colormap: str = "RdYlBu_r",
         mean = da.mean(dim="time") if "time" in da.dims else da
         # projected dim coords (used only for image orientation)
         lats_proj = mean[lat_dim].values.astype(float)
-        lons_proj = mean[lon_dim].values.astype(float)
 
         vals = mean.values
         if mean.dims[0] != lat_dim:

@@ -29,11 +29,9 @@ from pathlib import Path
 from datetime import datetime
 from omegaconf import DictConfig
 from typing import Optional, Tuple, Dict, List
-import warnings
 import requests
 import time
 
-warnings.filterwarnings("ignore", category=Warning)
 
 
 class NEXGDDP:
@@ -232,7 +230,7 @@ class NEXGDDP:
         if start_year < valid_start or end_year > valid_end:
             print(f"⚠️  Warning: Requested time range {start_year}-{end_year} extends beyond")
             print(f"   the typical {period_name} period ({valid_start}-{valid_end}).")
-            print(f"   Data availability may be limited.")
+            print("   Data availability may be limited.")
     
     def _auto_discover_metadata(self):
         """Probe the THREDDS server for this model's realisation and grid label.
@@ -308,7 +306,7 @@ class NEXGDDP:
         else:
             test_year = 2050
         
-        print(f"   Checking available realizations...")
+        print("   Checking available realizations...")
         
         for member_id in common_members:
             # Try common grid labels (gr1 is used by many models)
@@ -448,7 +446,7 @@ class NEXGDDP:
                 connections.  Keep this ≤ 8 to avoid triggering NASA THREDDS rate-
                 limiting / 503 errors.
         """
-        print(f"🔍 Downloading NEX-GDDP-CMIP6 data from NASA THREDDS...")
+        print("🔍 Downloading NEX-GDDP-CMIP6 data from NASA THREDDS...")
         print(f"   Model: {self.source_id}, Experiment: {self.experiment_id}")
 
         start_date = datetime.fromisoformat(self.cfg.time_range.start_date)
@@ -685,7 +683,7 @@ class NEXGDDP:
             ds = select_box_dict(ds, self._extract_params)
 
         elif self._extract_mode == "shapefile":
-            import rioxarray
+            import rioxarray  # noqa: F401 — registers the .rio accessor
             from shapely.geometry import mapping as shape_mapping
             gdf = self._extract_params
             ds = ds.rio.set_spatial_dims(x_dim="lon", y_dim="lat")
@@ -905,7 +903,7 @@ class NEXGDDP:
             self.ds = select_box_dict(self.ds, box, lat=lat_name, lon=lon_name)
         
         elif self._extract_mode == "shapefile":
-            import rioxarray
+            import rioxarray  # noqa: F401 — registers the .rio accessor
             from shapely.geometry import mapping
             
             gdf = self._extract_params
