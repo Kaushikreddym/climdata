@@ -29,7 +29,7 @@ exported for direct use when the workflow wrapper is more than you need.
 
 __author__ = """Kaushik Muduchuru"""
 __email__ = "kaushik.reddy.m@gmail.com"
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 from .utils.config import load_config
 from .datasets.DWD import DWDmirror as DWD
