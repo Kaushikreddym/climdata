@@ -8,20 +8,20 @@ The entry point for most work is :class:`ClimData`, which drives an entire
 workflow from a Hydra configuration:
 
     >>> import climdata as cd
-    >>> extractor = cd.ClimData(overrides=[        # doctest: +SKIP
+    >>> extractor = cd.ClimData(overrides=[
     ...     "dataset=mswx", "lat=52.5", "lon=13.4",
     ...     "variables=[tasmin,tasmax,pr]",
     ...     "time_range.start_date=2014-01-01",
     ...     "time_range.end_date=2014-12-31",
     ... ])
-    >>> ds = extractor.extract()                   # doctest: +SKIP
-    >>> df = extractor.to_dataframe()              # doctest: +SKIP
+    >>> ds = extractor.extract()
+    >>> df = extractor.to_dataframe()
 
 To see what is available before extracting anything:
 
-    >>> cd.list_available_data()                   # doctest: +SKIP
-    >>> cd.explore("NEXGDDP")                      # doctest: +SKIP
-    >>> cd.find(variable="pr", frequency="daily")  # doctest: +SKIP
+    >>> cd.list_available_data()
+    >>> cd.explore("NEXGDDP")
+    >>> cd.find(variable="pr", frequency="daily")
 
 The provider classes (:class:`MSWX`, :class:`CMIP`, :class:`HYRAS`, …) are also
 exported for direct use when the workflow wrapper is more than you need.

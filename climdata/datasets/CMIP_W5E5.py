@@ -9,10 +9,10 @@ CMIP6 from :class:`~climdata.datasets.CMIPCloud.CMIPCloud`.
 ISIMIP names models in lowercase (``gfdl-esm4``), unlike the CMIP6 catalogue's
 uppercase (``GFDL-ESM4``).
 
-Example:
-    >>> cmip = CMIPW5E5(cfg)                                  # doctest: +SKIP
-    >>> cmip.fetch(); cmip.load()                             # doctest: +SKIP
-    >>> cmip.extract(point=(13.4, 52.5))                      # doctest: +SKIP
+Examples:
+    >>> cmip = CMIPW5E5(cfg)
+    >>> cmip.fetch(); cmip.load()
+    >>> cmip.extract(point=(13.4, 52.5))
 """
 
 import xarray as xr
@@ -40,9 +40,9 @@ class CMIPW5E5:
         member_id (str): Realisation, e.g. ``"r1i1p1f1"``.
         downloaded_files (list[str]): Local paths accumulated by :meth:`fetch`.
 
-    Example:
-        >>> cmip = CMIPW5E5(cfg)                                  # doctest: +SKIP
-        >>> cmip.get_source_ids("ssp585")                         # doctest: +SKIP
+    Examples:
+        >>> cmip = CMIPW5E5(cfg)
+        >>> cmip.get_source_ids("ssp585")
         ['gfdl-esm4', 'ipsl-cm6a-lr', 'mpi-esm1-2-hr', ...]
     """
 

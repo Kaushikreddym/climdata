@@ -31,7 +31,7 @@ def smooth_fft(x, n_harmonics: int = 3):
     Returns:
         numpy.ndarray: Smoothed series, the same shape and dtype-kind as ``x``.
 
-    Example:
+    Examples:
         >>> import numpy as np
         >>> doy = np.arange(365)
         >>> raw = 10 * np.sin(2 * np.pi * doy / 365) + np.random.default_rng(0).normal(size=365)
@@ -60,9 +60,9 @@ def compute_daily_climatology(data: xr.DataArray, n_harmonics: int = 3) -> xr.Da
     Returns:
         xr.DataArray: The climatology, with ``time`` replaced by ``dayofyear``.
 
-    Example:
-        >>> clim = compute_daily_climatology(ds.tasmax)     # doctest: +SKIP
-        >>> clim.dims                                       # doctest: +SKIP
+    Examples:
+        >>> clim = compute_daily_climatology(ds.tasmax)
+        >>> clim.dims
         ('dayofyear', 'lat', 'lon')
     """
     doy_clim = data.groupby("time.dayofyear").mean("time")

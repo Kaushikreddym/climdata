@@ -56,10 +56,10 @@ class ERA5Mirror:
             default, but any fsspec target (S3, GCS) works.
         metadata (dict): The journal of downloaded chunks.
 
-    Example:
+    Examples:
         >>> import datetime
-        >>> mirror = ERA5Mirror("./era5")                        # doctest: +SKIP
-        >>> paths = mirror.download(                             # doctest: +SKIP
+        >>> mirror = ERA5Mirror("./era5")
+        >>> paths = mirror.download(
         ...     ["2m_temperature", ("temperature", 500)],
         ...     (datetime.date(2020, 1, 1), datetime.date(2020, 3, 1)),
         ... )

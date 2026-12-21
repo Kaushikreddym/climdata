@@ -8,9 +8,9 @@ dataset is indexed by ``station_id``, so it has no regular ``lat``/``lon`` axes
 and cannot be plotted as a map or fed to :func:`climdata.reproject` without
 being gridded first.
 
-Example:
-    >>> dwd = DWDmirror(cfg)                                   # doctest: +SKIP
-    >>> ds = dwd.extract(variable="pr", point=(13.4, 52.5))    # doctest: +SKIP
+Examples:
+    >>> dwd = DWDmirror(cfg)
+    >>> ds = dwd.extract(variable="pr", point=(13.4, 52.5))
 """
 
 import pandas as pd
@@ -42,9 +42,9 @@ class DWDmirror:
         df (pd.DataFrame | None): Long-form frame, set by :meth:`load` or :meth:`format`.
         dataset (xr.Dataset | None): The extracted dataset, set by :meth:`extract`.
 
-    Example:
-        >>> dwd = DWDmirror(cfg)                                     # doctest: +SKIP
-        >>> ds = dwd.extract(variable="pr", point=(13.4, 52.5),      # doctest: +SKIP
+    Examples:
+        >>> dwd = DWDmirror(cfg)
+        >>> ds = dwd.extract(variable="pr", point=(13.4, 52.5),
         ...                  buffer_km=30)
     """
 

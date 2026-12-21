@@ -24,9 +24,9 @@ def list_available_data() -> None:
     Returns:
         None: The table is written to stdout.
 
-    Example:
+    Examples:
         >>> import climdata as cd
-        >>> cd.list_available_data()                       # doctest: +SKIP
+        >>> cd.list_available_data()
     """
     col_abbr  = 12
     col_name  = 44
@@ -73,9 +73,9 @@ def explore(dataset: str) -> None:
     Returns:
         None: The profile is written to stdout.
 
-    Example:
+    Examples:
         >>> import climdata as cd
-        >>> cd.explore(dataset="NEXGDDP")                  # doctest: +SKIP
+        >>> cd.explore(dataset="NEXGDDP")
     """
     key = resolve_dataset_key(dataset)
     if key is None:
@@ -148,10 +148,10 @@ def find(
     Returns:
         None: Matches are written to stdout.
 
-    Example:
+    Examples:
         >>> import climdata as cd
-        >>> cd.find(variable="pr", frequency="daily")      # doctest: +SKIP
-        >>> cd.find(type_filter="ESM")                     # doctest: +SKIP
+        >>> cd.find(variable="pr", frequency="daily")
+        >>> cd.find(type_filter="ESM")
     """
     matches = []
     for key, meta in REGISTRY.items():
@@ -207,9 +207,9 @@ def inspect(dataset: str, variable: str) -> None:
     Returns:
         None: The report is written to stdout.
 
-    Example:
+    Examples:
         >>> import climdata as cd
-        >>> cd.inspect("ERA5", variable="tp")              # doctest: +SKIP
+        >>> cd.inspect("ERA5", variable="tp")
     """
     key = resolve_dataset_key(dataset)
     if key is None:
@@ -267,9 +267,9 @@ def list_esm_experiments(dataset: str) -> None:
     Returns:
         None: The list is written to stdout.
 
-    Example:
+    Examples:
         >>> import climdata as cd
-        >>> cd.list_esm_experiments("CMIP")                # doctest: +SKIP
+        >>> cd.list_esm_experiments("CMIP")
     """
     key = resolve_dataset_key(dataset)
     if key is None:
@@ -321,10 +321,10 @@ def list_esm_models(dataset: str, experiment: Optional[str] = None) -> None:
     Returns:
         None: The list is written to stdout.
 
-    Example:
+    Examples:
         >>> import climdata as cd
-        >>> cd.list_esm_models("NEXGDDP")                          # doctest: +SKIP
-        >>> cd.list_esm_models("CMIP", experiment="ssp585")        # doctest: +SKIP
+        >>> cd.list_esm_models("NEXGDDP")
+        >>> cd.list_esm_models("CMIP", experiment="ssp585")
     """
     key = resolve_dataset_key(dataset)
     if key is None:

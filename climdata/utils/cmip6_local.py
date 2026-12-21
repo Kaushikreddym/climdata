@@ -32,12 +32,12 @@ depths:
   :func:`open_cmip6` resolves grid, version and member down to one set of files
   before opening anything.
 
-Example:
+Examples:
     >>> from climdata.utils.cmip6_local import index_cmip6, open_cmip6
-    >>> df = index_cmip6(table_id="day")                      # doctest: +SKIP
-    >>> sorted(df.source_id.unique())                          # doctest: +SKIP
+    >>> df = index_cmip6(table_id="day")
+    >>> sorted(df.source_id.unique())
     ['ACCESS-ESM1-5', 'IPSL-CM6A-LR', 'MIROC6', 'MRI-ESM2-0']
-    >>> ds = open_cmip6("MIROC6", "hist-GHG",                  # doctest: +SKIP
+    >>> ds = open_cmip6("MIROC6", "hist-GHG",
     ...                 ["pr", "tas"], index=df)
 """
 

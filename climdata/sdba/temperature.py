@@ -108,7 +108,7 @@ def enforce_temperature_order(
         cell-days (``n_valid``), those whose ``dtr`` was raised (``n_dtr_raised``),
         and those whose ``tasmin`` was moved (``n_tasmin_adjusted``).
 
-    Example:
+    Examples:
         >>> import numpy as np
         >>> tmin, tmax, st = enforce_temperature_order(
         ...     np.array([10.0, 10.0]), np.array([5.0, 11.0]), np.array([8.0, 8.0]))

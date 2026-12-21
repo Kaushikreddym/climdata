@@ -16,11 +16,11 @@ projection returns somewhat more area than asked for.
 Which variables are available depends on ``cfg.dsinfo.HOSTRADA.variables``;
 ``rsds`` (surface downwelling shortwave radiation) is the reference entry.
 
-Example:
-    >>> mirror = HOSTRADAmirror(cfg)                             # doctest: +SKIP
-    >>> mirror.extract(box={"lat_min": 47, "lat_max": 55,        # doctest: +SKIP
+Examples:
+    >>> mirror = HOSTRADAmirror(cfg)
+    >>> mirror.extract(box={"lat_min": 47, "lat_max": 55,
     ...                     "lon_min": 6, "lon_max": 15})
-    >>> ds = mirror.load("rsds")                                 # doctest: +SKIP
+    >>> ds = mirror.load("rsds")
 """
 
 from __future__ import annotations
@@ -158,11 +158,11 @@ class HOSTRADAmirror:
         variables (list[str]): ``cfg.variables``.
         dataset (xr.Dataset | None): The loaded dataset, set by :meth:`load`.
 
-    Example:
-        >>> mirror = HOSTRADAmirror(cfg)                          # doctest: +SKIP
-        >>> mirror.extract(box={"lat_min": 47, "lat_max": 55,     # doctest: +SKIP
+    Examples:
+        >>> mirror = HOSTRADAmirror(cfg)
+        >>> mirror.extract(box={"lat_min": 47, "lat_max": 55,
         ...                     "lon_min": 6, "lon_max": 15})
-        >>> ds = mirror.load("rsds", chunking={"time": "auto"})   # doctest: +SKIP
+        >>> ds = mirror.load("rsds", chunking={"time": "auto"})
     """
 
     def __init__(self, cfg: DictConfig) -> None:

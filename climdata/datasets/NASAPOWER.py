@@ -5,11 +5,11 @@ agro-climatology time series on a 0.5° × 0.625° grid. A point request
 (``lat``/``lon``) returns one series; a box (``box.*``, ``region`` or a polygon
 ``aoi``) goes to the regional endpoint and returns a ``(time, lat, lon)`` grid.
 
-Example:
-    >>> power = POWER(cfg)          # doctest: +SKIP
-    >>> power.fetch()               # doctest: +SKIP
-    >>> power.load()                # doctest: +SKIP
-    >>> power.ds                    # doctest: +SKIP
+Examples:
+    >>> power = POWER(cfg)
+    >>> power.fetch()
+    >>> power.load()
+    >>> power.ds
 """
 
 import math

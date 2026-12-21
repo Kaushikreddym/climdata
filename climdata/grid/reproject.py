@@ -250,9 +250,9 @@ def reproject(
         ValueError: If ``like`` is combined with an explicit target, or if inputs
             cannot be interpreted.
 
-    Example:
-        >>> out = reproject(ds, "EPSG:3035", "10 km")            # doctest: +SKIP
-        >>> out = reproject(ds, "EPSG:4326", "0.1 deg",          # doctest: +SKIP
+    Examples:
+        >>> out = reproject(ds, "EPSG:3035", "10 km")
+        >>> out = reproject(ds, "EPSG:4326", "0.1 deg",
         ...                 method={"pr": "average", "tas": "bilinear"})
     """
     if like is not None and (target_projection is not None or target_resolution is not None):

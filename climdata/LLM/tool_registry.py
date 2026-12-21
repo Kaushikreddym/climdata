@@ -64,9 +64,9 @@ class ToolRegistry:
     The module-level :data:`REGISTRY` is the instance everything shares; there is
     rarely a reason to construct another.
 
-    Example:
+    Examples:
         >>> from climdata.LLM.tool_registry import REGISTRY
-        >>> @REGISTRY.diagnostic("cold_days", intent="extremes",       # doctest: +SKIP
+        >>> @REGISTRY.diagnostic("cold_days", intent="extremes",
         ...                      required_roles=["observation"])
         ... def cold_days(roles, variable=None):
         ...     return {"cold_days": 12}

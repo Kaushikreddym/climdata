@@ -4,9 +4,9 @@ Composes existing libraries rather than reimplementing them: unit parsing comes 
 :mod:`xclim.core.units` (pint), CRS handling from :mod:`pyproj`, and warping plus grid
 alignment from :mod:`rasterio` / :mod:`rioxarray`.
 
-Example:
-    >>> import climdata                                          # doctest: +SKIP
-    >>> out = climdata.reproject(ds, "EPSG:3035", "10 km")       # doctest: +SKIP
+Examples:
+    >>> import climdata
+    >>> out = climdata.reproject(ds, "EPSG:3035", "10 km")
 """
 
 from .crs import (

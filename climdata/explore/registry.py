@@ -131,9 +131,9 @@ def get_registry() -> dict[str, dict]:
         abbreviation. The copy protects the top level only — the per-dataset
         metadata dicts are shared, so do not mutate them.
 
-    Example:
+    Examples:
         >>> from climdata.explore import get_registry
-        >>> sorted(get_registry())[:3]                     # doctest: +SKIP
+        >>> sorted(get_registry())[:3]
         ['AGRI_ISIMIP', 'CMIP', 'CMIP_W5E5']
     """
     return REGISTRY.copy()
@@ -150,7 +150,7 @@ def resolve_dataset_key(name: str) -> Optional[str]:
         matches. Callers report the miss themselves rather than catching an
         exception.
 
-    Example:
+    Examples:
         >>> from climdata.explore import resolve_dataset_key
         >>> resolve_dataset_key("nexgddp")
         'NEXGDDP'

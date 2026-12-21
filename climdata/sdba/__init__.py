@@ -5,9 +5,9 @@ the ISIMIP3BASD method: :class:`BiasCorrection` adjusts a simulation towards an
 observational reference on a coarse grid, :class:`StatisticalDownscaling` maps
 the corrected coarse field onto a fine grid, and :class:`BCSD` chains the two.
 
-Example:
-    >>> from climdata.sdba import BCSD                     # doctest: +SKIP
-    >>> out = BCSD(obs_fine, sim_hist, sim_fut).run()      # doctest: +SKIP
+Examples:
+    >>> from climdata.sdba import BCSD
+    >>> out = BCSD(obs_fine, sim_hist, sim_fut).run()
 """
 
 from .bcsd import BCSD, BiasCorrection, StatisticalDownscaling, regrid_to_coarse

@@ -13,11 +13,11 @@ the ``AVAILABLE_*`` properties raise until it has run.
 
 More info: https://www.isimip.org/
 
-Example:
-    >>> agri = AGRI_ISIMIP(cfg)                                  # doctest: +SKIP
-    >>> agri.explore()             # what exists for this config  # doctest: +SKIP
-    >>> agri.fetch()                                             # doctest: +SKIP
-    >>> ds = agri.load("yield-mai-noirr")                        # doctest: +SKIP
+Examples:
+    >>> agri = AGRI_ISIMIP(cfg)
+    >>> agri.explore()             # what exists for this config
+    >>> agri.fetch()
+    >>> ds = agri.load("yield-mai-noirr")
 """
 
 import pandas as pd
@@ -48,10 +48,10 @@ class AGRI_ISIMIP:
         ds (xr.Dataset | None): The loaded dataset, set by :meth:`load`.
         downloaded_files (list[str]): Local paths accumulated by :meth:`fetch`.
 
-    Example:
-        >>> agri = AGRI_ISIMIP(cfg)                                    # doctest: +SKIP
+    Examples:
+        >>> agri = AGRI_ISIMIP(cfg)
         >>> agri.query_available_metadata("LPJmL", "gfdl-esm4", "future")
-        >>> sorted(agri.AVAILABLE_CROPS)[:3]                           # doctest: +SKIP
+        >>> sorted(agri.AVAILABLE_CROPS)[:3]
         ['mai', 'ri1', 'soy']
     """
 

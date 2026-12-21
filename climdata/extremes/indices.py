@@ -6,10 +6,10 @@ dataset variables to feed it, and any literal keyword arguments. Optional
 ``link`` blocks build intermediate inputs — a day-of-year percentile, say —
 before the index itself is evaluated.
 
-Example:
+Examples:
     >>> from climdata.extremes.indices import extreme_index
-    >>> indices = extreme_index(cfg, ds)          # doctest: +SKIP
-    >>> tn10p = indices.calculate("tn10p")        # doctest: +SKIP
+    >>> indices = extreme_index(cfg, ds)
+    >>> tn10p = indices.calculate("tn10p")
 """
 
 import importlib
@@ -38,9 +38,9 @@ class extreme_index:
         climate_data (xr.Dataset): Dataset supplying the input variables. Linked
             intermediate variables are written back into it as they are built.
 
-    Example:
-        >>> indices = extreme_index(cfg, ds)              # doctest: +SKIP
-        >>> da = indices.calculate("tx90p")               # doctest: +SKIP
+    Examples:
+        >>> indices = extreme_index(cfg, ds)
+        >>> da = indices.calculate("tx90p")
     """
 
     def __init__(self, cfg, climate_data):
@@ -86,9 +86,9 @@ class extreme_index:
             NotImplementedError: If a ``postprocess`` block names an unsupported
                 operation.
 
-        Example:
-            >>> indices = extreme_index(cfg, ds)          # doctest: +SKIP
-            >>> indices.calculate("tn10p").compute()      # doctest: +SKIP
+        Examples:
+            >>> indices = extreme_index(cfg, ds)
+            >>> indices.calculate("tn10p").compute()
         """
         index_cfg = self.cfg.extinfo.indices[index]
         args = dict(index_cfg.args)

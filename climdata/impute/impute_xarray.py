@@ -10,10 +10,10 @@ The deep-learning methods (BRITS, GRIN, BayOTIDE, DeepMVI) need PyTorch, which
 climdata does not install by default; the matrix-completion and tree methods
 (SoftImpute, CDRec, XGBOOST) do not.
 
-Example:
-    >>> imputer = Imputer(ds, method="SoftImpute")     # doctest: +SKIP
-    >>> filled = imputer.impute()                      # doctest: +SKIP
-    >>> imputer.summary()                              # doctest: +SKIP
+Examples:
+    >>> imputer = Imputer(ds, method="SoftImpute")
+    >>> filled = imputer.impute()
+    >>> imputer.summary()
 """
 
 import warnings
@@ -64,11 +64,11 @@ class Imputer:
         variables (list[str]): Data variables that will be imputed.
         recovered_ds (xr.Dataset | None): Result of the last :meth:`impute`.
 
-    Example:
-        >>> imputer = Imputer(ds, method="CDRec")          # doctest: +SKIP
-        >>> imputer.missing_fraction()["global"]           # doctest: +SKIP
+    Examples:
+        >>> imputer = Imputer(ds, method="CDRec")
+        >>> imputer.missing_fraction()["global"]
         0.043
-        >>> filled = imputer.impute()                      # doctest: +SKIP
+        >>> filled = imputer.impute()
     """
 
     # Methods that require PyTorch (BRITS, GRIN, BayOTIDE, DeepMVI)

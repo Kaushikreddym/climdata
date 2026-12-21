@@ -26,10 +26,10 @@ Reference:
     downscaling with ISIMIP3BASD (v1.0). Geoscientific Model Development,
     12(7), 3055-3070. https://doi.org/10.5194/gmd-12-3055-2019
 
-Example:
-    >>> from climdata.sdba import BCSD                             # doctest: +SKIP
-    >>> bcsd = BCSD(variable="tas")                                # doctest: +SKIP
-    >>> paths = bcsd.run(obs_fine, sim_hist_coarse, sim_fut_coarse)  # doctest: +SKIP
+Examples:
+    >>> from climdata.sdba import BCSD
+    >>> bcsd = BCSD(variable="tas")
+    >>> paths = bcsd.run(obs_fine, sim_hist_coarse, sim_fut_coarse)
 """
 
 import xarray as xr
@@ -364,7 +364,7 @@ class BiasCorrection:
         n_iterations (int): MBCn iterations (default 20; 0 = univariate, no MBCn).
         randomization_seed (int, optional): RNG seed for reproducibility.
 
-    Example:
+    Examples:
         >>> bc = BiasCorrection(variable='tas', distribution='normal',
         ...                     trend_preservation='additive', detrend=True)
         >>> tas_corrected = bc.correct(obs_hist=obs_ds, sim_hist=gcm_hist_ds,
@@ -787,7 +787,7 @@ class StatisticalDownscaling:
             chunk is downscaled in one call; output is still one file per year.
             Short windows (e.g. 1 year) bias pr high and inflate variance.
 
-    Example:
+    Examples:
         >>> sd = StatisticalDownscaling(variable='tas', n_iterations=20)
         >>> paths = sd.downscale(obs_fine=obs_fine_ds, sim_coarse=gcm_corrected_ds,
         ...                      output_path='./downscaled/', model='ACCESS', scenario='ssp585')
@@ -1091,7 +1091,7 @@ class BCSD:
         downscaling (StatisticalDownscaling or None): The single downscaler, or
             None for a multivariate pipeline (use :attr:`downscalers`).
 
-    Example:
+    Examples:
         >>> bcsd = BCSD(variable='tas',
         ...             bias_correction_kwargs={'detrend': True},
         ...             downscaling_kwargs={'n_iterations': 20})
@@ -1105,8 +1105,8 @@ class BCSD:
         ...             bias_correction_kwargs={'n_iterations': 20})
         >>> paths = bcsd.run(obs_fine=obs_025deg,
         ...                  sim_hist_coarse=gcm_hist_1deg,
-        ...                  sim_fut_coarse=gcm_fut_1deg)     # doctest: +SKIP
-        >>> sorted(paths)                                      # doctest: +SKIP
+        ...                  sim_fut_coarse=gcm_fut_1deg)
+        >>> sorted(paths)
         ['pr', 'tas', 'tasmax', 'tasmin']
     """
 

@@ -35,11 +35,11 @@ class W5E5:
         client (ISIMIPClient): ISIMIP API client, created in :meth:`__init__`.
         downloaded_files (list[str]): Local paths accumulated by :meth:`fetch`.
 
-    Example:
-        >>> w5e5 = W5E5(cfg)                                  # doctest: +SKIP
-        >>> w5e5.fetch()                                      # doctest: +SKIP
-        >>> w5e5.load()                                       # doctest: +SKIP
-        >>> w5e5.extract(point=(13.4, 52.5))                  # doctest: +SKIP
+    Examples:
+        >>> w5e5 = W5E5(cfg)
+        >>> w5e5.fetch()
+        >>> w5e5.load()
+        >>> w5e5.extract(point=(13.4, 52.5))
     """
     
     def __init__(self, cfg: DictConfig):

@@ -11,10 +11,10 @@ Downloading requires a Google service-account key, supplied through
 ``cfg.dsinfo.MSWX.params.google_service_account``. Data already on disk is
 served without one.
 
-Example:
-    >>> mswx = MSWXmirror(cfg)                              # doctest: +SKIP
-    >>> mswx.extract(point=(13.4, 52.5))                    # doctest: +SKIP
-    >>> ds = mswx.load("tasmax")                            # doctest: +SKIP
+Examples:
+    >>> mswx = MSWXmirror(cfg)
+    >>> mswx.extract(point=(13.4, 52.5))
+    >>> ds = mswx.load("tasmax")
 """
 
 import geopandas as gpd
@@ -53,11 +53,11 @@ class MSWXmirror:
         variables (list[str]): ``cfg.variables``, used to shape long-form output.
         dataset (xr.Dataset | None): The loaded dataset, set by :meth:`load`.
 
-    Example:
-        >>> mswx = MSWXmirror(cfg)                                # doctest: +SKIP
-        >>> mswx.extract(box={"lat_min": 47, "lat_max": 55,       # doctest: +SKIP
+    Examples:
+        >>> mswx = MSWXmirror(cfg)
+        >>> mswx.extract(box={"lat_min": 47, "lat_max": 55,
         ...                   "lon_min": 5, "lon_max": 15})
-        >>> ds = mswx.load("pr")                                  # doctest: +SKIP
+        >>> ds = mswx.load("pr")
     """
 
     def __init__(self, cfg: DictConfig):

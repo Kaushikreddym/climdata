@@ -25,9 +25,9 @@ class DatasetRegistry:
     Examples:
         >>> from climdata.explore import DatasetRegistry
         >>> reg = DatasetRegistry()
-        >>> reg                                    # doctest: +SKIP
+        >>> reg
         AVAILABLE CLIMATE DATASETS ...
-        >>> reg.explore("HYRAS")                   # doctest: +SKIP
+        >>> reg.explore("HYRAS")
         >>> reg["mswx"]["resolution"]              # dict-style, case-insensitive
         '0.1°'
     """

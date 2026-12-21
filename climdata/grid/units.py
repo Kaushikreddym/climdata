@@ -160,7 +160,7 @@ def parse_resolution(value: Any) -> Resolution:
             tuple are of different kinds.
         TypeError: If ``value`` is of an unsupported type.
 
-    Example:
+    Examples:
         >>> parse_resolution("10 km")
         Resolution(x=10000.0, y=10000.0, kind='linear', unit='m')
         >>> parse_resolution("0.1 deg").as_tuple()
@@ -266,7 +266,7 @@ def resolution_in_crs_units(
         ResolutionCRSMismatch: For a linear resolution with a geographic CRS, or an
             angular resolution with a projected CRS.
 
-    Example:
+    Examples:
         >>> resolution_in_crs_units("10 km", "EPSG:3035")
         (10000.0, 10000.0)
         >>> resolution_in_crs_units("10 km", "EPSG:4326")
@@ -316,7 +316,7 @@ def to_angular(value: Any, latitude: float) -> Resolution:
     Raises:
         ValueError: If ``value`` is not a linear resolution.
 
-    Example:
+    Examples:
         >>> res = to_angular("10 km", latitude=50.0)
         >>> round(res.x, 4), round(res.y, 4)
         (0.1395, 0.0899)

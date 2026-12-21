@@ -13,11 +13,11 @@ is opened rather than after concatenation.
 More info:
 https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6
 
-Example:
-    >>> nex = NEXGDDP(cfg)                                     # doctest: +SKIP
-    >>> nex.fetch()                                            # doctest: +SKIP
-    >>> nex.extract(point=(13.4, 52.5))   # before load        # doctest: +SKIP
-    >>> nex.load()                                             # doctest: +SKIP
+Examples:
+    >>> nex = NEXGDDP(cfg)
+    >>> nex.fetch()
+    >>> nex.extract(point=(13.4, 52.5))   # before load
+    >>> nex.load()
 """
 
 import os
@@ -59,9 +59,9 @@ class NEXGDDP:
         base_url (str): NASA THREDDS HTTP file server root.
         downloaded_files (list[str]): Local paths accumulated by :meth:`fetch`.
 
-    Example:
-        >>> nex = NEXGDDP(cfg)                                    # doctest: +SKIP
-        >>> nex.get_source_ids()[:3]                              # doctest: +SKIP
+    Examples:
+        >>> nex = NEXGDDP(cfg)
+        >>> nex.get_source_ids()[:3]
         ['ACCESS-CM2', 'ACCESS-ESM1-5', 'BCC-CSM2-MR']
     """
     

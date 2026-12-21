@@ -38,11 +38,11 @@ class CMIPCloud:
         ds (xr.Dataset | None): The loaded dataset, set by :meth:`load`.
         col_subsets (list): Per-variable catalogue subsets, set by :meth:`fetch`.
 
-    Example:
-        >>> cmip = CMIPCloud(cfg)                             # doctest: +SKIP
-        >>> cmip.fetch()                                      # doctest: +SKIP
-        >>> cmip.load()                                       # doctest: +SKIP
-        >>> ds = cmip.extract(point=(13.4, 52.5))             # doctest: +SKIP
+    Examples:
+        >>> cmip = CMIPCloud(cfg)
+        >>> cmip.fetch()
+        >>> cmip.load()
+        >>> ds = cmip.extract(point=(13.4, 52.5))
     """
 
     # Catalogue lookups are classmethods so callers that only want to browse
@@ -175,8 +175,8 @@ class CMIPCloud:
             ValueError: If no variable is common to every combination — including
                 the case where a model/experiment pair publishes nothing at all.
 
-        Example:
-            >>> CMIPCloud(cfg).get_variables(                      # doctest: +SKIP
+        Examples:
+            >>> CMIPCloud(cfg).get_variables(
             ...     experiment_id="historical", source_id="GFDL-ESM4")
             ['hurs', 'pr', 'sfcWind', 'tas', 'tasmax', 'tasmin']
         """

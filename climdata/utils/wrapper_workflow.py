@@ -11,10 +11,10 @@ State is threaded between steps by two decorators, :func:`update_ds` and
 ``self.current_ds`` / ``self.current_df``. That is what lets ``calc_index()``
 follow ``extract()`` with no argument passing.
 
-Example:
+Examples:
     >>> import climdata as cd
-    >>> ex = cd.ClimData(overrides=["dataset=mswx", "lat=52.5", "lon=13.4"])   # doctest: +SKIP
-    >>> result = ex.run_workflow(actions=["extract", "calc_index", "to_nc"])   # doctest: +SKIP
+    >>> ex = cd.ClimData(overrides=["dataset=mswx", "lat=52.5", "lon=13.4"])
+    >>> result = ex.run_workflow(actions=["extract", "calc_index", "to_nc"])
 """
 
 import os
@@ -289,7 +289,7 @@ class ClimateExtractor:
         current_df (pd.DataFrame): The most recently produced long-form DataFrame.
         filename_csv/filename_nc/filename_zarr (str): Generated output filename templates/paths.
 
-    Example:
+    Examples:
         extractor = ClimateExtractor(overrides=['dataset=cmip', 'region=europe'])
         extractor.extract()
         idx_ds = extractor.calc_index()
@@ -1973,7 +1973,7 @@ class ClimateExtractor:
             ValueError: If ``ds`` is ``None`` and ``self.current_ds`` is not set.
             ResolutionCRSMismatch: If the resolution units contradict the target CRS.
 
-        Example:
+        Examples:
             extractor = ClimData(overrides=[
                 "target_projection=EPSG:3035", "target_resolution=10 km",
             ])

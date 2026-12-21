@@ -13,10 +13,10 @@ be a coordinate slice; it is resolved to integer indices through a k-d tree
 (:func:`find_nearest_xy`) or a rasterised mask, computed once from a sample file
 and reused for every file in the request.
 
-Example:
-    >>> hyras = HYRASmirror(cfg)                                  # doctest: +SKIP
-    >>> hyras.extract(point=(13.4, 52.5))                         # doctest: +SKIP
-    >>> ds = hyras.load("pr", chunking={"time": "auto"})          # doctest: +SKIP
+Examples:
+    >>> hyras = HYRASmirror(cfg)
+    >>> hyras.extract(point=(13.4, 52.5))
+    >>> ds = hyras.load("pr", chunking={"time": "auto"})
 """
 
 import os
@@ -547,11 +547,11 @@ class HYRASmirror:
         files (list[str]): Local paths resolved by the last :meth:`fetch`.
         dataset (xr.Dataset | None): The loaded dataset, set by :meth:`load`.
 
-    Example:
-        >>> hyras = HYRASmirror(cfg)                                 # doctest: +SKIP
-        >>> hyras.extract(box={"lat_min": 47, "lat_max": 55,         # doctest: +SKIP
+    Examples:
+        >>> hyras = HYRASmirror(cfg)
+        >>> hyras.extract(box={"lat_min": 47, "lat_max": 55,
         ...                    "lon_min": 6, "lon_max": 15})
-        >>> ds = hyras.load("pr")                                    # doctest: +SKIP
+        >>> ds = hyras.load("pr")
     """
 
     def __init__(self, cfg: DictConfig):
