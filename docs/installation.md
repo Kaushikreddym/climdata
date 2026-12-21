@@ -33,20 +33,26 @@ Most providers work with the base install. These add capability:
 
 | Extra | Command | Enables |
 |---|---|---|
+| Imputation | `pip install climdata[impute]` | Gap filling with the vendored imputegap |
 | Regridding (Dask) | `pip install climdata[grid]` | Parallel reprojection via `odc-geo` |
-| Conservative regridding | `conda install -c conda-forge xesmf` | Area-weighted regridding, and BCSD |
-| Plotting | `conda install -c conda-forge cartopy matplotlib` | `plot_map` and `extractor.plot` |
-| CMIP6 cloud | `pip install intake intake-esm` | `dataset=cmip` |
-| ISIMIP | `pip install isimip-client` | `w5e5`, `cmip_w5e5`, `agri_isimip` |
-| DWD stations | `pip install wetterdienst` | `dataset=dwd` |
-| ERA5 | `pip install cdsapi` | `climdata.ERA5` |
+| Everything optional | `pip install climdata[full]` | `impute` + `grid` + all ML backends |
+| Conservative regridding | `conda install -c conda-forge xesmf` | Area-weighted regridding, and BCSD; pip's `xesmf` needs ESMF, which conda provides |
 | Bias correction | `conda install -c conda-forge iris` | `climdata.sdba` |
+
+The provider clients (intake-esm, isimip-client, wetterdienst, cdsapi) and the
+plotting stack (cartopy, matplotlib) are part of the base install.
 
 ### Imputation backends
 
-Gap filling with the matrix-completion methods (`SoftImpute`, `CDRec`) works out
-of the box. The neural methods need PyTorch, which climdata does not install by
-default because it is large and platform-specific:
+Install the base imputation stack with `pip install climdata[impute]`.
+
+The matrix-completion methods (`SoftImpute`, `CDRec` and the other C++-backed
+algorithms) load compiled libraries that are not shipped in the climdata wheel.
+They currently come from the upstream ImputeGAP package, so install that too:
+`pip install imputegap`.
+
+The neural methods need PyTorch, which climdata does not install by default
+because it is large and platform-specific:
 
 ```bash
 # CPU build, sufficient for most gap filling

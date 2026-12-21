@@ -6,15 +6,14 @@ authors:
   - family-names: Muduchuru
     given-names: Kaushik
     email: kaushik.reddy.m@gmail.com
-    affiliation: "Research Institution"
-    orcid: "https://orcid.org/0000-0002-8967-7872"  # Add your ORCID if available
+    orcid: "https://orcid.org/0000-0002-8967-7872"
 repository-code: "https://github.com/Kaushikreddym/climdata"
 url: "https://Kaushikreddym.github.io/climdata"
 repository: "https://github.com/Kaushikreddym/climdata"
 documentation: "https://Kaushikreddym.github.io/climdata"
 license: MIT
-version: 0.5.0
-date-released: "2024-04-13"
+version: 1.1.0
+date-released: "2026-12-21"
 identifiers:
   - description: "DOI for Zenodo archive"
     type: doi
@@ -41,7 +40,7 @@ references:
     year: 2017
     url: "https://openreview.net/forum?id=HyEKx-_0Z"
   - type: article
-    title: "Bias correction and downscaling of climate models for climate change impact assessment: A bootstrap approach for structural equation modeling"
+    title: "Trend-preserving bias adjustment and statistical downscaling with ISIMIP3BASD (v1.0)"
     authors:
       - family-names: Lange
         given-names: Stefan
@@ -57,6 +56,7 @@ preferred-citation:
   authors:
     - family-names: Muduchuru
       given-names: Kaushik
-  year: 2024
+  year: 2026
   url: "https://github.com/Kaushikreddym/climdata"
-  version: 0.5.0
+  version: 1.1.0
+  doi: "10.5281/zenodo.19554926"

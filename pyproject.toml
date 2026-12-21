@@ -1,6 +1,6 @@
 [project]
 name = "climdata"
-version = "1.0.1"
+version = "1.1.0"
 dynamic = [
     "dependencies",
 ]
@@ -10,13 +10,13 @@ requires-python = ">=3.10"
 keywords = [
     "climdata",
 ]
-license = {text = "MIT License"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
   {name = "Kaushik Muduchuru", email = "kaushik.reddy.m@gmail.com"},
 ]
 classifiers = [
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -87,7 +87,7 @@ include-package-data = true
 climdata = ["conf/**/*"]
 
 [tool.bumpversion]
-current_version = "1.0.1"
+current_version = "1.1.0"
 commit = true
 tag = true
 
@@ -100,6 +100,16 @@ replace = 'version = "{new_version}"'
 filename = "climdata/__init__.py"
 search = '__version__ = "{current_version}"'
 replace = '__version__ = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "CITATION.cff"
+search = "version: {current_version}"
+replace = "version: {new_version}"
+
+[[tool.bumpversion.files]]
+filename = "codemeta.json"
+search = '"version": "{current_version}"'
+replace = '"version": "{new_version}"'
 
 
 [tool.ruff]
@@ -123,5 +133,5 @@ DOI = "https://doi.org/10.5281/zenodo.19554926"
 Zenodo = "https://zenodo.org/record/19554926"
 
 [build-system]
-requires = ["setuptools>=64", "setuptools_scm>=8"]
+requires = ["setuptools>=77", "setuptools_scm>=8"]
 build-backend = "setuptools.build_meta"
