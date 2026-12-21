@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3.1 - 2026-12-21
+
+**Bug fixes**:
+
+-   `CITATION.cff` gives a single licence (`MIT`) so Zenodo can archive the
+    release; it rejected the v1.3.0 list. The abstract states that the
+    vendored ISIMIP3BASD is AGPL-3.0-or-later. No code changes.
+
 ## v1.3.0 - 2026-12-21
 
 **Licence**:
