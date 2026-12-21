@@ -386,6 +386,139 @@ def test_power_extract_without_bounds_is_a_noop():
     assert power.ds is before
 
 
+def _power_cfg(**loc):
+    return OmegaConf.create({
+        "lat": None, "lon": None, "region": None,
+        "box": {"lat_min": None, "lat_max": None, "lon_min": None, "lon_max": None},
+        "bounds": {"germany": {"lat_min": 47.0, "lat_max": 55.5,
+                               "lon_min": 5.9, "lon_max": 15.0}},
+        "variables": ["tasmax"],
+        "time_range": {"start_date": "2020-01-01", "end_date": "2020-01-02"},
+        "dsinfo": {"POWER": {"variables": {"tasmax": {
+            "api_id": "T2M_MAX", "long_name": "max temp", "units": "degC"}}}},
+        **loc,
+    })
+
+
+class _FakePower:
+    """Stands in for requests.get: answers like the POWER API, records calls."""
+
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, url, params=None, **kw):
+        self.calls.append((url, dict(params)))
+        self._url, self._params = url, params
+        return self
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        p = self._params
+        day = {d: 1.0 for d in (p["start"], p["end"])}
+        if self._url.endswith("/point"):
+            return {"properties": {"parameter": {"T2M_MAX": day}}}
+        lats = np.arange(np.ceil(p["latitude-min"] * 2) / 2, p["latitude-max"] + 1e-9, 0.5)
+        lons = np.arange(np.ceil(p["longitude-min"] / 0.625) * 0.625,
+                         p["longitude-max"] + 1e-9, 0.625)
+        return {"features": [
+            {"geometry": {"coordinates": [float(lo), float(la), 0.0]},
+             "properties": {"parameter": {"T2M_MAX": day}}}
+            for la in lats for lo in lons]}
+
+
+@pytest.fixture
+def fake_power(monkeypatch):
+    import climdata.datasets.NASAPOWER as mod
+
+    fake = _FakePower()
+    monkeypatch.setattr(mod.requests, "get", fake)
+    return fake
+
+
+def test_power_point_uses_point_endpoint(fake_power):
+    from climdata.datasets.NASAPOWER import POWER
+
+    power = POWER(_power_cfg(lat=52.5, lon=13.4))
+    power.fetch()
+    power.load()
+    (url, params), = fake_power.calls
+    assert url.endswith("/point") and params["latitude"] == 52.5
+    assert power.ds.tasmax.dims == ("time",)
+
+
+def test_power_small_box_is_widened_then_clipped(fake_power):
+    """Märkisch-Oderland is < 2 deg wide: request 2 deg, return only cells inside."""
+    from climdata.datasets.NASAPOWER import POWER
+
+    box = {"lat_min": 52.2, "lat_max": 53.55, "lon_min": 13.6, "lon_max": 15.25}
+    power = POWER(_power_cfg(box=box))
+    power.fetch()
+    power.load()
+    (url, params), = fake_power.calls
+    assert url.endswith("/regional")
+    assert params["latitude-max"] - params["latitude-min"] >= 2
+    assert params["longitude-max"] - params["longitude-min"] >= 2
+    ds = power.ds
+    assert ds.tasmax.dims == ("time", "lat", "lon")
+    assert ds.lat.min() >= 52.2 and ds.lat.max() <= 53.55
+    assert ds.lon.min() >= 13.6 and ds.lon.max() <= 15.25
+    assert ds.tasmax.notnull().all()
+
+
+def test_power_box_without_grid_cell_keeps_nearest(fake_power):
+    from climdata.datasets.NASAPOWER import POWER
+
+    box = {"lat_min": 52.1, "lat_max": 52.2, "lon_min": 13.2, "lon_max": 13.3}
+    power = POWER(_power_cfg(box=box))
+    power.fetch()
+    power.load()
+    assert power.ds.sizes["lat"] == 1 and power.ds.sizes["lon"] == 1
+
+
+def test_power_region_and_large_box_are_tiled(fake_power):
+    """Germany fits one tile; a 25 x 25 deg box needs 3 x 3 tiles of <= 10 deg."""
+    from climdata.datasets.NASAPOWER import POWER
+
+    POWER(_power_cfg(region="germany")).fetch()
+    assert len(fake_power.calls) == 1
+
+    fake_power.calls.clear()
+    big = {"lat_min": 30.0, "lat_max": 55.0, "lon_min": -5.0, "lon_max": 20.0}
+    power = POWER(_power_cfg(box=big))
+    power.fetch()
+    assert len(fake_power.calls) == 9
+    for _, p in fake_power.calls:
+        assert 2 <= p["latitude-max"] - p["latitude-min"] <= 10
+        assert 2 <= p["longitude-max"] - p["longitude-min"] <= 10
+    power.load()
+    lat = power.ds.lat.values
+    assert len(lat) == len(np.unique(lat)), "tile edges must not duplicate cells"
+
+
+def test_power_long_box_request_is_split_by_year(fake_power):
+    """The regional endpoint refuses more than 366 days per request."""
+    from climdata.datasets.NASAPOWER import POWER
+
+    cfg = _power_cfg(region="germany")
+    cfg.time_range = {"start_date": "2019-03-01", "end_date": "2021-02-01"}
+    power = POWER(cfg)
+    power.fetch()
+    spans = [(p["start"], p["end"]) for _, p in fake_power.calls]
+    assert spans == [("20190301", "20191231"), ("20200101", "20201231"),
+                     ("20210101", "20210201")]
+    power.load()
+    assert power.ds.sizes["time"] == 6       # both ends of each fake chunk
+
+
+def test_power_without_location_says_so():
+    from climdata.datasets.NASAPOWER import POWER
+
+    with pytest.raises(ValueError, match="needs a location"):
+        POWER(_power_cfg()).fetch()
+
+
 # ==========================================================================
 # NEXGDDP static metadata
 # ==========================================================================

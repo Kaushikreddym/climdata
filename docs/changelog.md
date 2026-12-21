@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+**Bug fixes**:
+
+-   NASA POWER accepts a bounding box, `region` or polygon `aoi`. It used to
+    send `latitude=None` to the point API and fail with HTTP 422. Boxes use
+    the regional endpoint (one request per variable, tiled at 10°); boxes under
+    its 2° minimum are widened for the request and clipped back.
+
 **Documentation**:
 
 -   Docs rewritten around ten sections (install, datasets, workflow,

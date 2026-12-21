@@ -9,7 +9,7 @@ Set the source with `dataset=<key>`; every source returns CF names and units.
 | CMIP6 bias-adjusted to W5E5 (ISIMIP3b) | `cmip_w5e5` | tas, tasmin, tasmax, pr, rsds, rlds, hurs, sfcWind, ps, psl | 0.5° / daily | Global, 1850–2100 | CC BY 4.0 | — |
 | NEX-GDDP-CMIP6 | `nexgddp` | tas, tasmin, tasmax, pr, rsds, rlds, hurs, huss, sfcWind | 0.25° / daily | Global, 1950–2100 | CC BY 4.0 / CC0 (per model) | — |
 | W5E5 | `w5e5` | tas, tasmin, tasmax, pr, rsds, rlds, hurs, huss, sfcWind, ps | 0.5° / daily | Global, 1979–2019 | CC BY 4.0 | — |
-| NASA POWER | `power` | tas, tasmin, tasmax, pr, rsds, sfcWind | point, 0.5° / daily | Global, 1981–present | NASA open data | — |
+| NASA POWER | `power` | tas, tasmin, tasmax, pr, rsds, sfcWind | 0.5° × 0.625°, point or box / daily | Global, 1981–present | NASA open data | — |
 | DWD stations | `dwd` | tas, tasmin, tasmax, pr, rsds, hurs, sfcWind | nearest station / daily, hourly | Germany | CC BY 4.0 | — |
 | HYRAS (DWD) | `hyras` | tas, tasmin, tasmax, pr, rsds, hurs, et0, evpot, soilMoist, soilTemp | 1 km / daily | Germany, 1951–present | CC BY 4.0 | — |
 | HOSTRADA (DWD) | `hostrada` | rsds, wspd | 1 km / hourly | Germany, 1995–present | CC BY 4.0 | — |
