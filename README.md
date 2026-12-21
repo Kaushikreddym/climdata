@@ -46,8 +46,8 @@ pip install "climdata[full]"     # impute + grid + all ML backends
 ```
 
 `climdata[impute]` provides SoftImpute, CDRec and XGBOOST gap filling. SoftImpute
-and CDRec run on Linux x86-64 and Apple Silicon Macs; on Linux they need
-OpenBLAS, which conda environments include. BRITS also needs PyTorch, which is
+and CDRec run on Linux x86-64 only and need OpenBLAS, which conda environments
+include. On macOS, XGBOOST needs `brew install libomp`. BRITS also needs PyTorch, which is
 not a pip extra. See [docs/installation.md](docs/installation.md#imputation-backends).
 
 ## Quick example

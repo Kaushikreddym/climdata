@@ -56,8 +56,13 @@ def gappy():
 
 @pytest.mark.parametrize("method", ["SoftImpute", "CDRec", "XGBOOST"])
 def test_impute_fills_gaps_and_keeps_observations(gappy, method):
-    if method == "XGBOOST" and importlib.util.find_spec("xgboost") is None:
-        pytest.skip("xgboost not installed")
+    if method == "XGBOOST":
+        if importlib.util.find_spec("xgboost") is None:
+            pytest.skip("xgboost not installed")
+        try:
+            import xgboost  # noqa: F401
+        except Exception as exc:  # e.g. missing libomp on macOS
+            pytest.skip(f"xgboost cannot load its native library: {exc}")
     if method in needs_lib and not _lib_loads(needs_lib[method]):
         pytest.skip(f"compiled {method} library not loadable on this platform")
 

@@ -22,7 +22,10 @@ Only what climdata's `Imputer` needs for its four methods, **SoftImpute**,
 - `algorithms/lib/lib_cdrec.{so,dylib}` and `lib_soft_impute.{so,dylib}`. These
   are the precompiled libraries from the upstream 1.1.1 wheel, byte-identical,
   for Linux x86-64 and macOS arm64. On Linux they need OpenBLAS
-  (`libopenblas.so.0`).
+  (`libopenblas.so.0`). The macOS libraries are linked against Homebrew's
+  `armadillo` 14, `arpack` and `openblas` under `/opt/homebrew`. Homebrew now
+  ships armadillo 15, so they do not load; rebuilding them from the upstream
+  C++ sources on a Mac would restore macOS support.
 
 Upstream datasets, notebooks, slides, benchmark and optimisation tooling, the
 C++ sources and the other algorithms were removed in climdata 1.1.0.

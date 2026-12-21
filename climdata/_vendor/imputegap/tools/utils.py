@@ -1702,9 +1702,9 @@ def load_share_lib(name="lib_cdrec", lib=True, verbose=True):
         # climdata: name the likely causes instead of a bare dlopen error.
         raise OSError(
             f"Could not load the compiled imputegap library {lib_path}: {exc}. "
-            "Precompiled libraries ship for Linux x86-64 and macOS arm64 only, and "
-            "on Linux they need OpenBLAS (libopenblas.so.0), e.g. "
-            "`conda install -c conda-forge libopenblas`."
+            "The precompiled libraries work on Linux x86-64 only and need OpenBLAS "
+            "(libopenblas.so.0), e.g. `conda install -c conda-forge libopenblas`. "
+            "On Windows or macOS, use the XGBOOST or BRITS method instead."
         ) from exc
 
 

@@ -49,15 +49,20 @@ climdata fills gaps with four methods from a vendored copy of
 
 | Method | Needs | Platforms |
 |---|---|---|
-| `SoftImpute`, `CDRec` | `pip install climdata[impute]` | Linux x86-64, macOS arm64 (Apple Silicon) |
-| `XGBOOST` | `pip install climdata[impute]` | all |
+| `SoftImpute`, `CDRec` | `pip install climdata[impute]` | Linux x86-64 |
+| `XGBOOST` | `pip install climdata[impute]` | all (macOS: `brew install libomp`) |
 | `BRITS` | `climdata[impute]` + PyTorch | all |
 
 `SoftImpute` and `CDRec` use precompiled C++ libraries that ship with climdata.
 On Linux they need OpenBLAS (`libopenblas.so.0`). Conda environments already
 have it; otherwise run `conda install -c conda-forge libopenblas` or install
-your distribution's OpenBLAS package. They are not available on Windows or on
-Intel Macs; use `XGBOOST` or `BRITS` there.
+your distribution's OpenBLAS package (for example `apt install libopenblas0`).
+
+They are not available on Windows or macOS; use `XGBOOST` or `BRITS` there.
+The upstream macOS libraries are linked against Homebrew's armadillo 14, and
+Homebrew now ships armadillo 15, so they no longer load.
+
+On macOS, `XGBOOST` needs the OpenMP runtime: `brew install libomp`.
 
 `BRITS` needs PyTorch, which climdata does not install because it is large and
 platform-specific:

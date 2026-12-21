@@ -22,13 +22,19 @@
     and those files were not in the repository. As a result `Imputer.impute()`
     failed with `ModuleNotFoundError` for every method. The vendored copy is now
     self-contained: it ships `default_values.toml` and the precompiled CDRec and
-    SoftImpute libraries (Linux x86-64, macOS arm64, byte-identical to upstream
-    1.1.1).
+    SoftImpute libraries, byte-identical to upstream 1.1.1. They work on Linux
+    x86-64; on Windows and macOS use XGBOOST or BRITS.
 -   `Imputer` flattened `(variable, time, lat, lon)` into series in the wrong
     order, which mixed time steps across grid cells. It also undid the
     normalisation with statistics that contained NaN, so any series with a gap
     came back all-NaN. Both are fixed, and real end-to-end imputation tests were
     added.
+-   Compatibility with xclim 1.x: indicators now return a one-variable
+    `Dataset`, which `extreme_index` unwraps. The vendored XGBOOST imputer no
+    longer fails with pandas 3.
+-   The dataset catalogue (`list_available_data`, `explore`, `find`) was empty
+    on Windows: `parameters.yaml` was read with the system encoding (cp1252)
+    instead of UTF-8, and the error was swallowed.
 
 **New features**:
 

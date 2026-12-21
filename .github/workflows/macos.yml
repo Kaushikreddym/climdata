@@ -35,10 +35,13 @@ jobs:
                 pip install pytest
                 pip install ".[impute]"
 
+          # xgboost's macOS wheel needs the OpenMP runtime
+          - name: Install libomp
+            run: brew install libomp
+
           - name: CLI smoke test
             run: climdata --version
 
-          # test_impute_methods skips CDRec/SoftImpute if the arm64 library
-          # cannot be loaded on the runner.
+          # CDRec/SoftImpute are Linux-only; test_impute_methods skips them here.
           - name: PKG-TEST
             run: pytest -q --ignore=tests/test_datasets_extraction.py
